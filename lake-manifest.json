@@ -115,12 +115,12 @@
       "type": "git",
       "subDir": null,
       "scope": "",
-      "rev": "fa6c2ecf402abe1c48347b53d0d14cb66b2265df",
+      "rev": "2d06a3caba1e8a3183c9724845147193e0dc3291",
       "name": "enReleaseFoundation",
       "manifestFile": "lake-manifest.json",
-      "inputRev": "fa6c2ecf402abe1c48347b53d0d14cb66b2265df",
+      "inputRev": "2d06a3caba1e8a3183c9724845147193e0dc3291",
       "inherited": false,
-      "configFile": "lakefile.toml"
+      "configFile": "lakefile.lean"
     }
   ],
   "name": "enReleaseDegreeEvidence",
