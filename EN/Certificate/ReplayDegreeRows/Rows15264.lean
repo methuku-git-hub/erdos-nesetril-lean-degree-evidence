@@ -1,0 +1,1532 @@
+module
+
+public import EN.Certificate.ReplayDegreePattern
+public import EN.Certificate.ReplayObjectiveWitness
+public import EN.Certificate.ReplayVerifiedTerms
+public import EN.Certificate.ReplayCompactTargets
+public import EN.Certificate.ReplayDegreeMasks
+public import EN.Certificate.ReplayMin.Minimum6
+public import EN.Certificate.ReplayMin.Minimum7
+public import EN.Certificate.ReplayCompact.Counts6Part016
+public import EN.Certificate.ReplayDegreeMaskMoves.Rows15168
+public import EN.Certificate.ReplayDegreeMaskRows.Size6Mask05949
+public import EN.Certificate.ReplayPreparedTargets
+
+@[expose] public section
+
+namespace EN.Certificate.ReplayDegreeRows.Rows15264
+
+set_option maxRecDepth 30000
+set_option maxHeartbeats 20000000
+
+def keys0 : List PatternKey := [⟨6, 5949, 8, 9, #[0, 0, 0, 0, 0, 1]⟩, ⟨6, 5949, 8, 9, #[0, 0, 0, 0, 1, 0]⟩, ⟨6, 5949, 8, 9, #[0, 0, 0, 1, 0, 0]⟩, ⟨6, 5949, 8, 9, #[0, 0, 1, 0, 0, 0]⟩, ⟨6, 5949, 8, 12, #[0, 0, 0, 0, 0, 1]⟩, ⟨6, 5949, 8, 12, #[0, 0, 0, 0, 1, 0]⟩, ⟨6, 5949, 8, 12, #[0, 0, 1, 0, 0, 0]⟩, ⟨6, 5949, 8, 12, #[0, 1, 0, 0, 0, 0]⟩, ⟨6, 5949, 8, 12, #[1, 0, 0, 0, 0, 0]⟩, ⟨6, 5949, 9, 9, #[0, 0, 0, 0, 0, 1]⟩, ⟨6, 5949, 9, 9, #[0, 0, 0, 0, 1, 0]⟩, ⟨6, 5949, 9, 9, #[0, 0, 0, 1, 0, 0]⟩, ⟨6, 5949, 9, 9, #[0, 0, 1, 0, 0, 0]⟩, ⟨6, 5949, 9, 9, #[0, 1, 0, 0, 0, 0]⟩, ⟨6, 5949, 9, 9, #[1, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK0 : sharedTargetsWithActionsOK (5949 : ActiveMask 4) ReplayCompact.Counts6.actions131 keys0 = true := by
+  decide +kernel
+
+def targetPart0 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys0, sharedTargetsWithActionsOK_sound (5949 : ActiveMask 4)
+    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) ReplayCompact.Counts6.actions131 ReplayCompact.Counts6.actionsOK131 _ keysOK0⟩
+
+def keys1 : List PatternKey := [⟨7, 39549, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 39549, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK1 : sharedTargetsOK_seven (39549 : ActiveMask 5) keys1 = true := by
+  decide +kernel
+
+def targetPart1 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys1, sharedTargetsOK_seven_sound (39549 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK1⟩
+
+def keys2 : List PatternKey := [⟨7, 39673, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 39673, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK2 : sharedTargetsOK_seven (39673 : ActiveMask 5) keys2 = true := by
+  decide +kernel
+
+def targetPart2 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys2, sharedTargetsOK_seven_sound (39673 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK2⟩
+
+def keys3 : List PatternKey := [⟨7, 40573, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 40573, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK3 : sharedTargetsOK_seven (40573 : ActiveMask 5) keys3 = true := by
+  decide +kernel
+
+def targetPart3 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys3, sharedTargetsOK_seven_sound (40573 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK3⟩
+
+def keys4 : List PatternKey := [⟨7, 41966, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 41966, 2, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 41966, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK4 : sharedTargetsOK_seven (41966 : ActiveMask 5) keys4 = true := by
+  decide +kernel
+
+def targetPart4 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys4, sharedTargetsOK_seven_sound (41966 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK4⟩
+
+def keys5 : List PatternKey := [⟨7, 42494, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 42494, 7, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 42494, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK5 : sharedTargetsOK_seven (42494 : ActiveMask 5) keys5 = true := by
+  decide +kernel
+
+def targetPart5 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys5, sharedTargetsOK_seven_sound (42494 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK5⟩
+
+def keys6 : List PatternKey := [⟨7, 43885, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 43885, 2, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 43885, 3, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 43885, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 43885, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK6 : sharedTargetsOK_seven (43885 : ActiveMask 5) keys6 = true := by
+  decide +kernel
+
+def targetPart6 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys6, sharedTargetsOK_seven_sound (43885 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK6⟩
+
+def keys7 : List PatternKey := [⟨7, 44475, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 44475, 7, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 44475, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 44475, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 44475, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK7 : sharedTargetsOK_seven (44475 : ActiveMask 5) keys7 = true := by
+  decide +kernel
+
+def targetPart7 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys7, sharedTargetsOK_seven_sound (44475 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK7⟩
+
+def keys8 : List PatternKey := [⟨7, 44538, 4, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 44538, 4, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 44538, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 44538, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 44538, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK8 : sharedTargetsOK_seven (44538 : ActiveMask 5) keys8 = true := by
+  decide +kernel
+
+def targetPart8 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys8, sharedTargetsOK_seven_sound (44538 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK8⟩
+
+def keys9 : List PatternKey := [⟨7, 48049, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 48049, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 48049, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK9 : sharedTargetsOK_seven (48049 : ActiveMask 5) keys9 = true := by
+  decide +kernel
+
+def targetPart9 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys9, sharedTargetsOK_seven_sound (48049 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK9⟩
+
+def keys10 : List PatternKey := [⟨7, 48563, 4, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 48563, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 48563, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK10 : sharedTargetsOK_seven (48563 : ActiveMask 5) keys10 = true := by
+  decide +kernel
+
+def targetPart10 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys10, sharedTargetsOK_seven_sound (48563 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK10⟩
+
+def keys11 : List PatternKey := [⟨7, 48701, 9, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 48701, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 48701, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK11 : sharedTargetsOK_seven (48701 : ActiveMask 5) keys11 = true := by
+  decide +kernel
+
+def targetPart11 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys11, sharedTargetsOK_seven_sound (48701 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK11⟩
+
+def keys12 : List PatternKey := [⟨7, 48757, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 48757, 0, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 48757, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 48757, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 48757, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK12 : sharedTargetsOK_seven (48757 : ActiveMask 5) keys12 = true := by
+  decide +kernel
+
+def targetPart12 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys12, sharedTargetsOK_seven_sound (48757 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK12⟩
+
+def keys13 : List PatternKey := [⟨7, 48764, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 48764, 2, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 48764, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK13 : sharedTargetsOK_seven (48764 : ActiveMask 5) keys13 = true := by
+  decide +kernel
+
+def targetPart13 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys13, sharedTargetsOK_seven_sound (48764 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK13⟩
+
+def keys14 : List PatternKey := [⟨7, 48765, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 48765, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 48765, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK14 : sharedTargetsOK_seven (48765 : ActiveMask 5) keys14 = true := by
+  decide +kernel
+
+def targetPart14 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys14, sharedTargetsOK_seven_sound (48765 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK14⟩
+
+def keys15 : List PatternKey := [⟨7, 48821, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 48821, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 48821, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK15 : sharedTargetsOK_seven (48821 : ActiveMask 5) keys15 = true := by
+  decide +kernel
+
+def targetPart15 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys15, sharedTargetsOK_seven_sound (48821 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK15⟩
+
+def keys16 : List PatternKey := [⟨7, 48827, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 48827, 10, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 48827, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 48827, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 48827, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK16 : sharedTargetsOK_seven (48827 : ActiveMask 5) keys16 = true := by
+  decide +kernel
+
+def targetPart16 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys16, sharedTargetsOK_seven_sound (48827 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK16⟩
+
+def keys17 : List PatternKey := [⟨7, 59134, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 59134, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 59134, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 59134, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 59134, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK17 : sharedTargetsOK_seven (59134 : ActiveMask 5) keys17 = true := by
+  decide +kernel
+
+def targetPart17 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys17, sharedTargetsOK_seven_sound (59134 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK17⟩
+
+def keys18 : List PatternKey := [⟨7, 59326, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 59326, 7, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 59326, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK18 : sharedTargetsOK_seven (59326 : ActiveMask 5) keys18 = true := by
+  decide +kernel
+
+def targetPart18 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys18, sharedTargetsOK_seven_sound (59326 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK18⟩
+
+def keys19 : List PatternKey := [⟨7, 61180, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 61180, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 61180, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK19 : sharedTargetsOK_seven (61180 : ActiveMask 5) keys19 = true := by
+  decide +kernel
+
+def targetPart19 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys19, sharedTargetsOK_seven_sound (61180 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK19⟩
+
+def keys20 : List PatternKey := [⟨7, 111990, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 111990, 2, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 111990, 4, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 111990, 8, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 111990, 16, 16, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK20 : sharedTargetsOK_seven (111990 : ActiveMask 5) keys20 = true := by
+  decide +kernel
+
+def targetPart20 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys20, sharedTargetsOK_seven_sound (111990 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK20⟩
+
+def keys21 : List PatternKey := [⟨7, 113975, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 113975, 10, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 113975, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK21 : sharedTargetsOK_seven (113975 : ActiveMask 5) keys21 = true := by
+  decide +kernel
+
+def targetPart21 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys21, sharedTargetsOK_seven_sound (113975 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK21⟩
+
+def keys22 : List PatternKey := [⟨7, 113977, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 113977, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 113977, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK22 : sharedTargetsOK_seven (113977 : ActiveMask 5) keys22 = true := by
+  decide +kernel
+
+def targetPart22 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys22, sharedTargetsOK_seven_sound (113977 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK22⟩
+
+def keys23 : List PatternKey := [⟨7, 114037, 5, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114037, 5, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114037, 5, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114037, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114037, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK23 : sharedTargetsOK_seven (114037 : ActiveMask 5) keys23 = true := by
+  decide +kernel
+
+def targetPart23 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys23, sharedTargetsOK_seven_sound (114037 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK23⟩
+
+def keys24 : List PatternKey := [⟨7, 114045, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114045, 10, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114045, 10, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114045, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114045, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK24 : sharedTargetsOK_seven (114045 : ActiveMask 5) keys24 = true := by
+  decide +kernel
+
+def targetPart24 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys24, sharedTargetsOK_seven_sound (114045 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK24⟩
+
+def keys25 : List PatternKey := [⟨7, 114169, 5, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114169, 5, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 114169, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK25 : sharedTargetsOK_seven (114169 : ActiveMask 5) keys25 = true := by
+  decide +kernel
+
+def targetPart25 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys25, sharedTargetsOK_seven_sound (114169 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK25⟩
+
+def keys26 : List PatternKey := [⟨7, 120445, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120445, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120445, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120445, 14, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120445, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK26 : sharedTargetsOK_seven (120445 : ActiveMask 5) keys26 = true := by
+  decide +kernel
+
+def targetPart26 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys26, sharedTargetsOK_seven_sound (120445 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK26⟩
+
+def keys27 : List PatternKey := [⟨7, 120570, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120570, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120570, 5, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120570, 5, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120570, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK27 : sharedTargetsOK_seven (120570 : ActiveMask 5) keys27 = true := by
+  decide +kernel
+
+def targetPart27 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys27, sharedTargetsOK_seven_sound (120570 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK27⟩
+
+def keys28 : List PatternKey := [⟨7, 120700, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120700, 2, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120700, 2, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120700, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120700, 14, 14, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK28 : sharedTargetsOK_seven (120700 : ActiveMask 5) keys28 = true := by
+  decide +kernel
+
+def targetPart28 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys28, sharedTargetsOK_seven_sound (120700 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK28⟩
+
+def keys29 : List PatternKey := [⟨7, 120702, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120702, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120702, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120702, 10, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 120702, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK29 : sharedTargetsOK_seven (120702 : ActiveMask 5) keys29 = true := by
+  decide +kernel
+
+def targetPart29 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys29, sharedTargetsOK_seven_sound (120702 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK29⟩
+
+def keys30 : List PatternKey := [⟨7, 122681, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122681, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 122681, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK30 : sharedTargetsOK_seven (122681 : ActiveMask 5) keys30 = true := by
+  decide +kernel
+
+def targetPart30 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys30, sharedTargetsOK_seven_sound (122681 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK30⟩
+
+def keys31 : List PatternKey := [⟨7, 128892, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128892, 2, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 128892, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK31 : sharedTargetsOK_seven (128892 : ActiveMask 5) keys31 = true := by
+  decide +kernel
+
+def targetPart31 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys31, sharedTargetsOK_seven_sound (128892 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK31⟩
+
+def keys32 : List PatternKey := [⟨7, 375917, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 375917, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 375917, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK32 : sharedTargetsOK_seven (375917 : ActiveMask 5) keys32 = true := by
+  decide +kernel
+
+def targetPart32 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys32, sharedTargetsOK_seven_sound (375917 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK32⟩
+
+def keys33 : List PatternKey := [⟨7, 375933, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 375933, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 375933, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK33 : sharedTargetsOK_seven (375933 : ActiveMask 5) keys33 = true := by
+  decide +kernel
+
+def targetPart33 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys33, sharedTargetsOK_seven_sound (375933 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK33⟩
+
+def keys34 : List PatternKey := [⟨7, 376057, 5, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 376057, 5, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 376057, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK34 : sharedTargetsOK_seven (376057 : ActiveMask 5) keys34 = true := by
+  decide +kernel
+
+def targetPart34 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys34, sharedTargetsOK_seven_sound (376057 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK34⟩
+
+def keys35 : List PatternKey := [⟨7, 376059, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 376059, 10, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 376059, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK35 : sharedTargetsOK_seven (376059 : ActiveMask 5) keys35 = true := by
+  decide +kernel
+
+def targetPart35 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys35, sharedTargetsOK_seven_sound (376059 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK35⟩
+
+def keys36 : List PatternKey := [⟨7, 378107, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 378107, 6, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 378107, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK36 : sharedTargetsOK_seven (378107 : ActiveMask 5) keys36 = true := by
+  decide +kernel
+
+def targetPart36 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys36, sharedTargetsOK_seven_sound (378107 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK36⟩
+
+def keys37 : List PatternKey := [⟨7, 378358, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 378358, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 378358, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK37 : sharedTargetsOK_seven (378358 : ActiveMask 5) keys37 = true := by
+  decide +kernel
+
+def targetPart37 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys37, sharedTargetsOK_seven_sound (378358 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK37⟩
+
+def keys38 : List PatternKey := [⟨7, 378366, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 378366, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 378366, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK38 : sharedTargetsOK_seven (378366 : ActiveMask 5) keys38 = true := by
+  decide +kernel
+
+def targetPart38 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys38, sharedTargetsOK_seven_sound (378366 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK38⟩
+
+def keys39 : List PatternKey := [⟨7, 380279, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 380279, 10, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 380279, 10, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 380279, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 380279, 18, 18, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK39 : sharedTargetsOK_seven (380279 : ActiveMask 5) keys39 = true := by
+  decide +kernel
+
+def targetPart39 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys39, sharedTargetsOK_seven_sound (380279 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK39⟩
+
+def keys40 : List PatternKey := [⟨7, 380410, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 380410, 6, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 380410, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 380410, 10, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 380410, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK40 : sharedTargetsOK_seven (380410 : ActiveMask 5) keys40 = true := by
+  decide +kernel
+
+def targetPart40 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys40, sharedTargetsOK_seven_sound (380410 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK40⟩
+
+def keys41 : List PatternKey := [⟨7, 380411, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 380411, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 380411, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 380411, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 380411, 16, 16, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK41 : sharedTargetsOK_seven (380411 : ActiveMask 5) keys41 = true := by
+  decide +kernel
+
+def targetPart41 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys41, sharedTargetsOK_seven_sound (380411 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK41⟩
+
+def keys42 : List PatternKey := [⟨7, 380731, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 380731, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 380731, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK42 : sharedTargetsOK_seven (380731 : ActiveMask 5) keys42 = true := by
+  decide +kernel
+
+def targetPart42 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys42, sharedTargetsOK_seven_sound (380731 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK42⟩
+
+def keys43 : List PatternKey := [⟨7, 380795, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 380795, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 380795, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK43 : sharedTargetsOK_seven (380795 : ActiveMask 5) keys43 = true := by
+  decide +kernel
+
+def targetPart43 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys43, sharedTargetsOK_seven_sound (380795 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK43⟩
+
+def keys44 : List PatternKey := [⟨7, 380796, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 380796, 3, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 380796, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK44 : sharedTargetsOK_seven (380796 : ActiveMask 5) keys44 = true := by
+  decide +kernel
+
+def targetPart44 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys44, sharedTargetsOK_seven_sound (380796 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK44⟩
+
+def keys45 : List PatternKey := [⟨7, 380797, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 380797, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 380797, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK45 : sharedTargetsOK_seven (380797 : ActiveMask 5) keys45 = true := by
+  decide +kernel
+
+def targetPart45 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys45, sharedTargetsOK_seven_sound (380797 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK45⟩
+
+def keys46 : List PatternKey := [⟨7, 380798, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 380798, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 380798, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK46 : sharedTargetsOK_seven (380798 : ActiveMask 5) keys46 = true := by
+  decide +kernel
+
+def targetPart46 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys46, sharedTargetsOK_seven_sound (380798 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK46⟩
+
+def keys47 : List PatternKey := [⟨7, 380799, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 380799, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, ⟨7, 380799, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩]
+
+theorem keysOK47 : sharedTargetsOK_seven (380799 : ActiveMask 5) keys47 = true := by
+  decide +kernel
+
+def targetPart47 : {l : List PatternKey // ∀ k ∈ l, ∃ K, serialize K = k} :=
+  ⟨keys47, sharedTargetsOK_seven_sound (380799 : ActiveMask 5)
+    (ReplayMin.Minimum7.minimum _ (by decide +kernel)) _ keysOK47⟩
+
+def target0 : VerifiedReplayKey :=
+  ⟨⟨6, 5949, 8, 9, #[0, 0, 0, 0, 0, 1]⟩, targetPart0.property _
+    (List.mem_of_getElem? (show keys0[0]? = some ⟨6, 5949, 8, 9, #[0, 0, 0, 0, 0, 1]⟩ from rfl))⟩
+
+def target1 : VerifiedReplayKey :=
+  ⟨⟨6, 5949, 8, 9, #[0, 0, 0, 0, 1, 0]⟩, targetPart0.property _
+    (List.mem_of_getElem? (show keys0[1]? = some ⟨6, 5949, 8, 9, #[0, 0, 0, 0, 1, 0]⟩ from rfl))⟩
+
+def target2 : VerifiedReplayKey :=
+  ⟨⟨6, 5949, 8, 9, #[0, 0, 0, 1, 0, 0]⟩, targetPart0.property _
+    (List.mem_of_getElem? (show keys0[2]? = some ⟨6, 5949, 8, 9, #[0, 0, 0, 1, 0, 0]⟩ from rfl))⟩
+
+def target3 : VerifiedReplayKey :=
+  ⟨⟨6, 5949, 8, 9, #[0, 0, 1, 0, 0, 0]⟩, targetPart0.property _
+    (List.mem_of_getElem? (show keys0[3]? = some ⟨6, 5949, 8, 9, #[0, 0, 1, 0, 0, 0]⟩ from rfl))⟩
+
+def target4 : VerifiedReplayKey :=
+  ⟨⟨6, 5949, 8, 12, #[0, 0, 0, 0, 0, 1]⟩, targetPart0.property _
+    (List.mem_of_getElem? (show keys0[4]? = some ⟨6, 5949, 8, 12, #[0, 0, 0, 0, 0, 1]⟩ from rfl))⟩
+
+def target5 : VerifiedReplayKey :=
+  ⟨⟨6, 5949, 8, 12, #[0, 0, 0, 0, 1, 0]⟩, targetPart0.property _
+    (List.mem_of_getElem? (show keys0[5]? = some ⟨6, 5949, 8, 12, #[0, 0, 0, 0, 1, 0]⟩ from rfl))⟩
+
+def target6 : VerifiedReplayKey :=
+  ⟨⟨6, 5949, 8, 12, #[0, 0, 1, 0, 0, 0]⟩, targetPart0.property _
+    (List.mem_of_getElem? (show keys0[6]? = some ⟨6, 5949, 8, 12, #[0, 0, 1, 0, 0, 0]⟩ from rfl))⟩
+
+def target7 : VerifiedReplayKey :=
+  ⟨⟨6, 5949, 8, 12, #[0, 1, 0, 0, 0, 0]⟩, targetPart0.property _
+    (List.mem_of_getElem? (show keys0[7]? = some ⟨6, 5949, 8, 12, #[0, 1, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target8 : VerifiedReplayKey :=
+  ⟨⟨6, 5949, 8, 12, #[1, 0, 0, 0, 0, 0]⟩, targetPart0.property _
+    (List.mem_of_getElem? (show keys0[8]? = some ⟨6, 5949, 8, 12, #[1, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target9 : VerifiedReplayKey :=
+  ⟨⟨6, 5949, 9, 9, #[0, 0, 0, 0, 0, 1]⟩, targetPart0.property _
+    (List.mem_of_getElem? (show keys0[9]? = some ⟨6, 5949, 9, 9, #[0, 0, 0, 0, 0, 1]⟩ from rfl))⟩
+
+def target10 : VerifiedReplayKey :=
+  ⟨⟨6, 5949, 9, 9, #[0, 0, 0, 0, 1, 0]⟩, targetPart0.property _
+    (List.mem_of_getElem? (show keys0[10]? = some ⟨6, 5949, 9, 9, #[0, 0, 0, 0, 1, 0]⟩ from rfl))⟩
+
+def target11 : VerifiedReplayKey :=
+  ⟨⟨6, 5949, 9, 9, #[0, 0, 0, 1, 0, 0]⟩, targetPart0.property _
+    (List.mem_of_getElem? (show keys0[11]? = some ⟨6, 5949, 9, 9, #[0, 0, 0, 1, 0, 0]⟩ from rfl))⟩
+
+def target12 : VerifiedReplayKey :=
+  ⟨⟨6, 5949, 9, 9, #[0, 0, 1, 0, 0, 0]⟩, targetPart0.property _
+    (List.mem_of_getElem? (show keys0[12]? = some ⟨6, 5949, 9, 9, #[0, 0, 1, 0, 0, 0]⟩ from rfl))⟩
+
+def target13 : VerifiedReplayKey :=
+  ⟨⟨6, 5949, 9, 9, #[0, 1, 0, 0, 0, 0]⟩, targetPart0.property _
+    (List.mem_of_getElem? (show keys0[13]? = some ⟨6, 5949, 9, 9, #[0, 1, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target14 : VerifiedReplayKey :=
+  ⟨⟨6, 5949, 9, 9, #[1, 0, 0, 0, 0, 0]⟩, targetPart0.property _
+    (List.mem_of_getElem? (show keys0[14]? = some ⟨6, 5949, 9, 9, #[1, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target15 : VerifiedReplayKey :=
+  ⟨⟨7, 39549, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart1.property _
+    (List.mem_of_getElem? (show keys1[0]? = some ⟨7, 39549, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target16 : VerifiedReplayKey :=
+  ⟨⟨7, 39549, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart1.property _
+    (List.mem_of_getElem? (show keys1[1]? = some ⟨7, 39549, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target17 : VerifiedReplayKey :=
+  ⟨⟨7, 39673, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart2.property _
+    (List.mem_of_getElem? (show keys2[0]? = some ⟨7, 39673, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target18 : VerifiedReplayKey :=
+  ⟨⟨7, 39673, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart2.property _
+    (List.mem_of_getElem? (show keys2[1]? = some ⟨7, 39673, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target19 : VerifiedReplayKey :=
+  ⟨⟨7, 40573, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart3.property _
+    (List.mem_of_getElem? (show keys3[0]? = some ⟨7, 40573, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target20 : VerifiedReplayKey :=
+  ⟨⟨7, 40573, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart3.property _
+    (List.mem_of_getElem? (show keys3[1]? = some ⟨7, 40573, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target21 : VerifiedReplayKey :=
+  ⟨⟨7, 41966, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart4.property _
+    (List.mem_of_getElem? (show keys4[0]? = some ⟨7, 41966, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target22 : VerifiedReplayKey :=
+  ⟨⟨7, 41966, 2, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart4.property _
+    (List.mem_of_getElem? (show keys4[1]? = some ⟨7, 41966, 2, 13, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target23 : VerifiedReplayKey :=
+  ⟨⟨7, 41966, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart4.property _
+    (List.mem_of_getElem? (show keys4[2]? = some ⟨7, 41966, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target24 : VerifiedReplayKey :=
+  ⟨⟨7, 42494, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart5.property _
+    (List.mem_of_getElem? (show keys5[0]? = some ⟨7, 42494, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target25 : VerifiedReplayKey :=
+  ⟨⟨7, 42494, 7, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart5.property _
+    (List.mem_of_getElem? (show keys5[1]? = some ⟨7, 42494, 7, 13, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target26 : VerifiedReplayKey :=
+  ⟨⟨7, 42494, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart5.property _
+    (List.mem_of_getElem? (show keys5[2]? = some ⟨7, 42494, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target27 : VerifiedReplayKey :=
+  ⟨⟨7, 43885, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart6.property _
+    (List.mem_of_getElem? (show keys6[0]? = some ⟨7, 43885, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target28 : VerifiedReplayKey :=
+  ⟨⟨7, 43885, 2, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart6.property _
+    (List.mem_of_getElem? (show keys6[1]? = some ⟨7, 43885, 2, 13, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target29 : VerifiedReplayKey :=
+  ⟨⟨7, 43885, 3, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart6.property _
+    (List.mem_of_getElem? (show keys6[2]? = some ⟨7, 43885, 3, 13, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target30 : VerifiedReplayKey :=
+  ⟨⟨7, 43885, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart6.property _
+    (List.mem_of_getElem? (show keys6[3]? = some ⟨7, 43885, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target31 : VerifiedReplayKey :=
+  ⟨⟨7, 43885, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart6.property _
+    (List.mem_of_getElem? (show keys6[4]? = some ⟨7, 43885, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target32 : VerifiedReplayKey :=
+  ⟨⟨7, 44475, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart7.property _
+    (List.mem_of_getElem? (show keys7[0]? = some ⟨7, 44475, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target33 : VerifiedReplayKey :=
+  ⟨⟨7, 44475, 7, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart7.property _
+    (List.mem_of_getElem? (show keys7[1]? = some ⟨7, 44475, 7, 13, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target34 : VerifiedReplayKey :=
+  ⟨⟨7, 44475, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart7.property _
+    (List.mem_of_getElem? (show keys7[2]? = some ⟨7, 44475, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target35 : VerifiedReplayKey :=
+  ⟨⟨7, 44475, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart7.property _
+    (List.mem_of_getElem? (show keys7[3]? = some ⟨7, 44475, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target36 : VerifiedReplayKey :=
+  ⟨⟨7, 44475, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart7.property _
+    (List.mem_of_getElem? (show keys7[4]? = some ⟨7, 44475, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target37 : VerifiedReplayKey :=
+  ⟨⟨7, 44538, 4, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart8.property _
+    (List.mem_of_getElem? (show keys8[0]? = some ⟨7, 44538, 4, 7, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target38 : VerifiedReplayKey :=
+  ⟨⟨7, 44538, 4, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart8.property _
+    (List.mem_of_getElem? (show keys8[1]? = some ⟨7, 44538, 4, 8, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target39 : VerifiedReplayKey :=
+  ⟨⟨7, 44538, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart8.property _
+    (List.mem_of_getElem? (show keys8[2]? = some ⟨7, 44538, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target40 : VerifiedReplayKey :=
+  ⟨⟨7, 44538, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart8.property _
+    (List.mem_of_getElem? (show keys8[3]? = some ⟨7, 44538, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target41 : VerifiedReplayKey :=
+  ⟨⟨7, 44538, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart8.property _
+    (List.mem_of_getElem? (show keys8[4]? = some ⟨7, 44538, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target42 : VerifiedReplayKey :=
+  ⟨⟨7, 48049, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart9.property _
+    (List.mem_of_getElem? (show keys9[0]? = some ⟨7, 48049, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target43 : VerifiedReplayKey :=
+  ⟨⟨7, 48049, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart9.property _
+    (List.mem_of_getElem? (show keys9[1]? = some ⟨7, 48049, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target44 : VerifiedReplayKey :=
+  ⟨⟨7, 48049, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart9.property _
+    (List.mem_of_getElem? (show keys9[2]? = some ⟨7, 48049, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target45 : VerifiedReplayKey :=
+  ⟨⟨7, 48563, 4, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart10.property _
+    (List.mem_of_getElem? (show keys10[0]? = some ⟨7, 48563, 4, 7, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target46 : VerifiedReplayKey :=
+  ⟨⟨7, 48563, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart10.property _
+    (List.mem_of_getElem? (show keys10[1]? = some ⟨7, 48563, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target47 : VerifiedReplayKey :=
+  ⟨⟨7, 48563, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart10.property _
+    (List.mem_of_getElem? (show keys10[2]? = some ⟨7, 48563, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target48 : VerifiedReplayKey :=
+  ⟨⟨7, 48701, 9, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart11.property _
+    (List.mem_of_getElem? (show keys11[0]? = some ⟨7, 48701, 9, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target49 : VerifiedReplayKey :=
+  ⟨⟨7, 48701, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart11.property _
+    (List.mem_of_getElem? (show keys11[1]? = some ⟨7, 48701, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target50 : VerifiedReplayKey :=
+  ⟨⟨7, 48701, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart11.property _
+    (List.mem_of_getElem? (show keys11[2]? = some ⟨7, 48701, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target51 : VerifiedReplayKey :=
+  ⟨⟨7, 48757, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart12.property _
+    (List.mem_of_getElem? (show keys12[0]? = some ⟨7, 48757, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target52 : VerifiedReplayKey :=
+  ⟨⟨7, 48757, 0, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart12.property _
+    (List.mem_of_getElem? (show keys12[1]? = some ⟨7, 48757, 0, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target53 : VerifiedReplayKey :=
+  ⟨⟨7, 48757, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart12.property _
+    (List.mem_of_getElem? (show keys12[2]? = some ⟨7, 48757, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target54 : VerifiedReplayKey :=
+  ⟨⟨7, 48757, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart12.property _
+    (List.mem_of_getElem? (show keys12[3]? = some ⟨7, 48757, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target55 : VerifiedReplayKey :=
+  ⟨⟨7, 48757, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart12.property _
+    (List.mem_of_getElem? (show keys12[4]? = some ⟨7, 48757, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target56 : VerifiedReplayKey :=
+  ⟨⟨7, 48764, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart13.property _
+    (List.mem_of_getElem? (show keys13[0]? = some ⟨7, 48764, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target57 : VerifiedReplayKey :=
+  ⟨⟨7, 48764, 2, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart13.property _
+    (List.mem_of_getElem? (show keys13[1]? = some ⟨7, 48764, 2, 9, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target58 : VerifiedReplayKey :=
+  ⟨⟨7, 48764, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart13.property _
+    (List.mem_of_getElem? (show keys13[2]? = some ⟨7, 48764, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target59 : VerifiedReplayKey :=
+  ⟨⟨7, 48765, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart14.property _
+    (List.mem_of_getElem? (show keys14[0]? = some ⟨7, 48765, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target60 : VerifiedReplayKey :=
+  ⟨⟨7, 48765, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart14.property _
+    (List.mem_of_getElem? (show keys14[1]? = some ⟨7, 48765, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target61 : VerifiedReplayKey :=
+  ⟨⟨7, 48765, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart14.property _
+    (List.mem_of_getElem? (show keys14[2]? = some ⟨7, 48765, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target62 : VerifiedReplayKey :=
+  ⟨⟨7, 48821, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart15.property _
+    (List.mem_of_getElem? (show keys15[0]? = some ⟨7, 48821, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target63 : VerifiedReplayKey :=
+  ⟨⟨7, 48821, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart15.property _
+    (List.mem_of_getElem? (show keys15[1]? = some ⟨7, 48821, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target64 : VerifiedReplayKey :=
+  ⟨⟨7, 48821, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart15.property _
+    (List.mem_of_getElem? (show keys15[2]? = some ⟨7, 48821, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target65 : VerifiedReplayKey :=
+  ⟨⟨7, 48827, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart16.property _
+    (List.mem_of_getElem? (show keys16[0]? = some ⟨7, 48827, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target66 : VerifiedReplayKey :=
+  ⟨⟨7, 48827, 10, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart16.property _
+    (List.mem_of_getElem? (show keys16[1]? = some ⟨7, 48827, 10, 12, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target67 : VerifiedReplayKey :=
+  ⟨⟨7, 48827, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart16.property _
+    (List.mem_of_getElem? (show keys16[2]? = some ⟨7, 48827, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target68 : VerifiedReplayKey :=
+  ⟨⟨7, 48827, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart16.property _
+    (List.mem_of_getElem? (show keys16[3]? = some ⟨7, 48827, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target69 : VerifiedReplayKey :=
+  ⟨⟨7, 48827, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart16.property _
+    (List.mem_of_getElem? (show keys16[4]? = some ⟨7, 48827, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target70 : VerifiedReplayKey :=
+  ⟨⟨7, 59134, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart17.property _
+    (List.mem_of_getElem? (show keys17[0]? = some ⟨7, 59134, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target71 : VerifiedReplayKey :=
+  ⟨⟨7, 59134, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart17.property _
+    (List.mem_of_getElem? (show keys17[1]? = some ⟨7, 59134, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target72 : VerifiedReplayKey :=
+  ⟨⟨7, 59134, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart17.property _
+    (List.mem_of_getElem? (show keys17[2]? = some ⟨7, 59134, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target73 : VerifiedReplayKey :=
+  ⟨⟨7, 59134, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart17.property _
+    (List.mem_of_getElem? (show keys17[3]? = some ⟨7, 59134, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target74 : VerifiedReplayKey :=
+  ⟨⟨7, 59134, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart17.property _
+    (List.mem_of_getElem? (show keys17[4]? = some ⟨7, 59134, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target75 : VerifiedReplayKey :=
+  ⟨⟨7, 59326, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart18.property _
+    (List.mem_of_getElem? (show keys18[0]? = some ⟨7, 59326, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target76 : VerifiedReplayKey :=
+  ⟨⟨7, 59326, 7, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart18.property _
+    (List.mem_of_getElem? (show keys18[1]? = some ⟨7, 59326, 7, 13, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target77 : VerifiedReplayKey :=
+  ⟨⟨7, 59326, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart18.property _
+    (List.mem_of_getElem? (show keys18[2]? = some ⟨7, 59326, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target78 : VerifiedReplayKey :=
+  ⟨⟨7, 61180, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart19.property _
+    (List.mem_of_getElem? (show keys19[0]? = some ⟨7, 61180, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target79 : VerifiedReplayKey :=
+  ⟨⟨7, 61180, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart19.property _
+    (List.mem_of_getElem? (show keys19[1]? = some ⟨7, 61180, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target80 : VerifiedReplayKey :=
+  ⟨⟨7, 61180, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart19.property _
+    (List.mem_of_getElem? (show keys19[2]? = some ⟨7, 61180, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target81 : VerifiedReplayKey :=
+  ⟨⟨7, 111990, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart20.property _
+    (List.mem_of_getElem? (show keys20[0]? = some ⟨7, 111990, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target82 : VerifiedReplayKey :=
+  ⟨⟨7, 111990, 2, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart20.property _
+    (List.mem_of_getElem? (show keys20[1]? = some ⟨7, 111990, 2, 8, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target83 : VerifiedReplayKey :=
+  ⟨⟨7, 111990, 4, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart20.property _
+    (List.mem_of_getElem? (show keys20[2]? = some ⟨7, 111990, 4, 8, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target84 : VerifiedReplayKey :=
+  ⟨⟨7, 111990, 8, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart20.property _
+    (List.mem_of_getElem? (show keys20[3]? = some ⟨7, 111990, 8, 16, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target85 : VerifiedReplayKey :=
+  ⟨⟨7, 111990, 16, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart20.property _
+    (List.mem_of_getElem? (show keys20[4]? = some ⟨7, 111990, 16, 16, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target86 : VerifiedReplayKey :=
+  ⟨⟨7, 113975, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart21.property _
+    (List.mem_of_getElem? (show keys21[0]? = some ⟨7, 113975, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target87 : VerifiedReplayKey :=
+  ⟨⟨7, 113975, 10, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart21.property _
+    (List.mem_of_getElem? (show keys21[1]? = some ⟨7, 113975, 10, 12, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target88 : VerifiedReplayKey :=
+  ⟨⟨7, 113975, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart21.property _
+    (List.mem_of_getElem? (show keys21[2]? = some ⟨7, 113975, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target89 : VerifiedReplayKey :=
+  ⟨⟨7, 113977, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart22.property _
+    (List.mem_of_getElem? (show keys22[0]? = some ⟨7, 113977, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target90 : VerifiedReplayKey :=
+  ⟨⟨7, 113977, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart22.property _
+    (List.mem_of_getElem? (show keys22[1]? = some ⟨7, 113977, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target91 : VerifiedReplayKey :=
+  ⟨⟨7, 113977, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart22.property _
+    (List.mem_of_getElem? (show keys22[2]? = some ⟨7, 113977, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target92 : VerifiedReplayKey :=
+  ⟨⟨7, 114037, 5, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart23.property _
+    (List.mem_of_getElem? (show keys23[0]? = some ⟨7, 114037, 5, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target93 : VerifiedReplayKey :=
+  ⟨⟨7, 114037, 5, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart23.property _
+    (List.mem_of_getElem? (show keys23[1]? = some ⟨7, 114037, 5, 12, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target94 : VerifiedReplayKey :=
+  ⟨⟨7, 114037, 5, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart23.property _
+    (List.mem_of_getElem? (show keys23[2]? = some ⟨7, 114037, 5, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target95 : VerifiedReplayKey :=
+  ⟨⟨7, 114037, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart23.property _
+    (List.mem_of_getElem? (show keys23[3]? = some ⟨7, 114037, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target96 : VerifiedReplayKey :=
+  ⟨⟨7, 114037, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart23.property _
+    (List.mem_of_getElem? (show keys23[4]? = some ⟨7, 114037, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target97 : VerifiedReplayKey :=
+  ⟨⟨7, 114045, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart24.property _
+    (List.mem_of_getElem? (show keys24[0]? = some ⟨7, 114045, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target98 : VerifiedReplayKey :=
+  ⟨⟨7, 114045, 10, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart24.property _
+    (List.mem_of_getElem? (show keys24[1]? = some ⟨7, 114045, 10, 13, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target99 : VerifiedReplayKey :=
+  ⟨⟨7, 114045, 10, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart24.property _
+    (List.mem_of_getElem? (show keys24[2]? = some ⟨7, 114045, 10, 16, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target100 : VerifiedReplayKey :=
+  ⟨⟨7, 114045, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart24.property _
+    (List.mem_of_getElem? (show keys24[3]? = some ⟨7, 114045, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target101 : VerifiedReplayKey :=
+  ⟨⟨7, 114045, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart24.property _
+    (List.mem_of_getElem? (show keys24[4]? = some ⟨7, 114045, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target102 : VerifiedReplayKey :=
+  ⟨⟨7, 114169, 5, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart25.property _
+    (List.mem_of_getElem? (show keys25[0]? = some ⟨7, 114169, 5, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target103 : VerifiedReplayKey :=
+  ⟨⟨7, 114169, 5, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart25.property _
+    (List.mem_of_getElem? (show keys25[1]? = some ⟨7, 114169, 5, 13, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target104 : VerifiedReplayKey :=
+  ⟨⟨7, 114169, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart25.property _
+    (List.mem_of_getElem? (show keys25[2]? = some ⟨7, 114169, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target105 : VerifiedReplayKey :=
+  ⟨⟨7, 120445, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart26.property _
+    (List.mem_of_getElem? (show keys26[0]? = some ⟨7, 120445, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target106 : VerifiedReplayKey :=
+  ⟨⟨7, 120445, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart26.property _
+    (List.mem_of_getElem? (show keys26[1]? = some ⟨7, 120445, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target107 : VerifiedReplayKey :=
+  ⟨⟨7, 120445, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart26.property _
+    (List.mem_of_getElem? (show keys26[2]? = some ⟨7, 120445, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target108 : VerifiedReplayKey :=
+  ⟨⟨7, 120445, 14, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart26.property _
+    (List.mem_of_getElem? (show keys26[3]? = some ⟨7, 120445, 14, 14, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target109 : VerifiedReplayKey :=
+  ⟨⟨7, 120445, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart26.property _
+    (List.mem_of_getElem? (show keys26[4]? = some ⟨7, 120445, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target110 : VerifiedReplayKey :=
+  ⟨⟨7, 120570, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart27.property _
+    (List.mem_of_getElem? (show keys27[0]? = some ⟨7, 120570, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target111 : VerifiedReplayKey :=
+  ⟨⟨7, 120570, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart27.property _
+    (List.mem_of_getElem? (show keys27[1]? = some ⟨7, 120570, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target112 : VerifiedReplayKey :=
+  ⟨⟨7, 120570, 5, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart27.property _
+    (List.mem_of_getElem? (show keys27[2]? = some ⟨7, 120570, 5, 5, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target113 : VerifiedReplayKey :=
+  ⟨⟨7, 120570, 5, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart27.property _
+    (List.mem_of_getElem? (show keys27[3]? = some ⟨7, 120570, 5, 16, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target114 : VerifiedReplayKey :=
+  ⟨⟨7, 120570, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart27.property _
+    (List.mem_of_getElem? (show keys27[4]? = some ⟨7, 120570, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target115 : VerifiedReplayKey :=
+  ⟨⟨7, 120700, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart28.property _
+    (List.mem_of_getElem? (show keys28[0]? = some ⟨7, 120700, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target116 : VerifiedReplayKey :=
+  ⟨⟨7, 120700, 2, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart28.property _
+    (List.mem_of_getElem? (show keys28[1]? = some ⟨7, 120700, 2, 10, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target117 : VerifiedReplayKey :=
+  ⟨⟨7, 120700, 2, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart28.property _
+    (List.mem_of_getElem? (show keys28[2]? = some ⟨7, 120700, 2, 14, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target118 : VerifiedReplayKey :=
+  ⟨⟨7, 120700, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart28.property _
+    (List.mem_of_getElem? (show keys28[3]? = some ⟨7, 120700, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target119 : VerifiedReplayKey :=
+  ⟨⟨7, 120700, 14, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart28.property _
+    (List.mem_of_getElem? (show keys28[4]? = some ⟨7, 120700, 14, 14, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target120 : VerifiedReplayKey :=
+  ⟨⟨7, 120702, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart29.property _
+    (List.mem_of_getElem? (show keys29[0]? = some ⟨7, 120702, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target121 : VerifiedReplayKey :=
+  ⟨⟨7, 120702, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart29.property _
+    (List.mem_of_getElem? (show keys29[1]? = some ⟨7, 120702, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target122 : VerifiedReplayKey :=
+  ⟨⟨7, 120702, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart29.property _
+    (List.mem_of_getElem? (show keys29[2]? = some ⟨7, 120702, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target123 : VerifiedReplayKey :=
+  ⟨⟨7, 120702, 10, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart29.property _
+    (List.mem_of_getElem? (show keys29[3]? = some ⟨7, 120702, 10, 16, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target124 : VerifiedReplayKey :=
+  ⟨⟨7, 120702, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart29.property _
+    (List.mem_of_getElem? (show keys29[4]? = some ⟨7, 120702, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target125 : VerifiedReplayKey :=
+  ⟨⟨7, 122681, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart30.property _
+    (List.mem_of_getElem? (show keys30[0]? = some ⟨7, 122681, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target126 : VerifiedReplayKey :=
+  ⟨⟨7, 122681, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart30.property _
+    (List.mem_of_getElem? (show keys30[1]? = some ⟨7, 122681, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target127 : VerifiedReplayKey :=
+  ⟨⟨7, 122681, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart30.property _
+    (List.mem_of_getElem? (show keys30[2]? = some ⟨7, 122681, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target128 : VerifiedReplayKey :=
+  ⟨⟨7, 128892, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart31.property _
+    (List.mem_of_getElem? (show keys31[0]? = some ⟨7, 128892, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target129 : VerifiedReplayKey :=
+  ⟨⟨7, 128892, 2, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart31.property _
+    (List.mem_of_getElem? (show keys31[1]? = some ⟨7, 128892, 2, 10, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target130 : VerifiedReplayKey :=
+  ⟨⟨7, 128892, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart31.property _
+    (List.mem_of_getElem? (show keys31[2]? = some ⟨7, 128892, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target131 : VerifiedReplayKey :=
+  ⟨⟨7, 375917, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart32.property _
+    (List.mem_of_getElem? (show keys32[0]? = some ⟨7, 375917, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target132 : VerifiedReplayKey :=
+  ⟨⟨7, 375917, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart32.property _
+    (List.mem_of_getElem? (show keys32[1]? = some ⟨7, 375917, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target133 : VerifiedReplayKey :=
+  ⟨⟨7, 375917, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart32.property _
+    (List.mem_of_getElem? (show keys32[2]? = some ⟨7, 375917, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target134 : VerifiedReplayKey :=
+  ⟨⟨7, 375933, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart33.property _
+    (List.mem_of_getElem? (show keys33[0]? = some ⟨7, 375933, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target135 : VerifiedReplayKey :=
+  ⟨⟨7, 375933, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart33.property _
+    (List.mem_of_getElem? (show keys33[1]? = some ⟨7, 375933, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target136 : VerifiedReplayKey :=
+  ⟨⟨7, 375933, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart33.property _
+    (List.mem_of_getElem? (show keys33[2]? = some ⟨7, 375933, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target137 : VerifiedReplayKey :=
+  ⟨⟨7, 376057, 5, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart34.property _
+    (List.mem_of_getElem? (show keys34[0]? = some ⟨7, 376057, 5, 11, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target138 : VerifiedReplayKey :=
+  ⟨⟨7, 376057, 5, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart34.property _
+    (List.mem_of_getElem? (show keys34[1]? = some ⟨7, 376057, 5, 12, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target139 : VerifiedReplayKey :=
+  ⟨⟨7, 376057, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart34.property _
+    (List.mem_of_getElem? (show keys34[2]? = some ⟨7, 376057, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target140 : VerifiedReplayKey :=
+  ⟨⟨7, 376059, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart35.property _
+    (List.mem_of_getElem? (show keys35[0]? = some ⟨7, 376059, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target141 : VerifiedReplayKey :=
+  ⟨⟨7, 376059, 10, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart35.property _
+    (List.mem_of_getElem? (show keys35[1]? = some ⟨7, 376059, 10, 18, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target142 : VerifiedReplayKey :=
+  ⟨⟨7, 376059, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart35.property _
+    (List.mem_of_getElem? (show keys35[2]? = some ⟨7, 376059, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target143 : VerifiedReplayKey :=
+  ⟨⟨7, 378107, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart36.property _
+    (List.mem_of_getElem? (show keys36[0]? = some ⟨7, 378107, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target144 : VerifiedReplayKey :=
+  ⟨⟨7, 378107, 6, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart36.property _
+    (List.mem_of_getElem? (show keys36[1]? = some ⟨7, 378107, 6, 18, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target145 : VerifiedReplayKey :=
+  ⟨⟨7, 378107, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart36.property _
+    (List.mem_of_getElem? (show keys36[2]? = some ⟨7, 378107, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target146 : VerifiedReplayKey :=
+  ⟨⟨7, 378358, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart37.property _
+    (List.mem_of_getElem? (show keys37[0]? = some ⟨7, 378358, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target147 : VerifiedReplayKey :=
+  ⟨⟨7, 378358, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart37.property _
+    (List.mem_of_getElem? (show keys37[1]? = some ⟨7, 378358, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target148 : VerifiedReplayKey :=
+  ⟨⟨7, 378358, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart37.property _
+    (List.mem_of_getElem? (show keys37[2]? = some ⟨7, 378358, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target149 : VerifiedReplayKey :=
+  ⟨⟨7, 378366, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart38.property _
+    (List.mem_of_getElem? (show keys38[0]? = some ⟨7, 378366, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target150 : VerifiedReplayKey :=
+  ⟨⟨7, 378366, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart38.property _
+    (List.mem_of_getElem? (show keys38[1]? = some ⟨7, 378366, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target151 : VerifiedReplayKey :=
+  ⟨⟨7, 378366, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart38.property _
+    (List.mem_of_getElem? (show keys38[2]? = some ⟨7, 378366, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target152 : VerifiedReplayKey :=
+  ⟨⟨7, 380279, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart39.property _
+    (List.mem_of_getElem? (show keys39[0]? = some ⟨7, 380279, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target153 : VerifiedReplayKey :=
+  ⟨⟨7, 380279, 10, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart39.property _
+    (List.mem_of_getElem? (show keys39[1]? = some ⟨7, 380279, 10, 16, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target154 : VerifiedReplayKey :=
+  ⟨⟨7, 380279, 10, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart39.property _
+    (List.mem_of_getElem? (show keys39[2]? = some ⟨7, 380279, 10, 18, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target155 : VerifiedReplayKey :=
+  ⟨⟨7, 380279, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart39.property _
+    (List.mem_of_getElem? (show keys39[3]? = some ⟨7, 380279, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target156 : VerifiedReplayKey :=
+  ⟨⟨7, 380279, 18, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart39.property _
+    (List.mem_of_getElem? (show keys39[4]? = some ⟨7, 380279, 18, 18, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target157 : VerifiedReplayKey :=
+  ⟨⟨7, 380410, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart40.property _
+    (List.mem_of_getElem? (show keys40[0]? = some ⟨7, 380410, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target158 : VerifiedReplayKey :=
+  ⟨⟨7, 380410, 6, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart40.property _
+    (List.mem_of_getElem? (show keys40[1]? = some ⟨7, 380410, 6, 18, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target159 : VerifiedReplayKey :=
+  ⟨⟨7, 380410, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart40.property _
+    (List.mem_of_getElem? (show keys40[2]? = some ⟨7, 380410, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target160 : VerifiedReplayKey :=
+  ⟨⟨7, 380410, 10, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart40.property _
+    (List.mem_of_getElem? (show keys40[3]? = some ⟨7, 380410, 10, 18, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target161 : VerifiedReplayKey :=
+  ⟨⟨7, 380410, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart40.property _
+    (List.mem_of_getElem? (show keys40[4]? = some ⟨7, 380410, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target162 : VerifiedReplayKey :=
+  ⟨⟨7, 380411, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart41.property _
+    (List.mem_of_getElem? (show keys41[0]? = some ⟨7, 380411, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target163 : VerifiedReplayKey :=
+  ⟨⟨7, 380411, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart41.property _
+    (List.mem_of_getElem? (show keys41[1]? = some ⟨7, 380411, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target164 : VerifiedReplayKey :=
+  ⟨⟨7, 380411, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart41.property _
+    (List.mem_of_getElem? (show keys41[2]? = some ⟨7, 380411, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target165 : VerifiedReplayKey :=
+  ⟨⟨7, 380411, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart41.property _
+    (List.mem_of_getElem? (show keys41[3]? = some ⟨7, 380411, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target166 : VerifiedReplayKey :=
+  ⟨⟨7, 380411, 16, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart41.property _
+    (List.mem_of_getElem? (show keys41[4]? = some ⟨7, 380411, 16, 16, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target167 : VerifiedReplayKey :=
+  ⟨⟨7, 380731, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart42.property _
+    (List.mem_of_getElem? (show keys42[0]? = some ⟨7, 380731, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target168 : VerifiedReplayKey :=
+  ⟨⟨7, 380731, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart42.property _
+    (List.mem_of_getElem? (show keys42[1]? = some ⟨7, 380731, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target169 : VerifiedReplayKey :=
+  ⟨⟨7, 380731, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart42.property _
+    (List.mem_of_getElem? (show keys42[2]? = some ⟨7, 380731, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target170 : VerifiedReplayKey :=
+  ⟨⟨7, 380795, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart43.property _
+    (List.mem_of_getElem? (show keys43[0]? = some ⟨7, 380795, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target171 : VerifiedReplayKey :=
+  ⟨⟨7, 380795, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart43.property _
+    (List.mem_of_getElem? (show keys43[1]? = some ⟨7, 380795, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target172 : VerifiedReplayKey :=
+  ⟨⟨7, 380795, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart43.property _
+    (List.mem_of_getElem? (show keys43[2]? = some ⟨7, 380795, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target173 : VerifiedReplayKey :=
+  ⟨⟨7, 380796, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart44.property _
+    (List.mem_of_getElem? (show keys44[0]? = some ⟨7, 380796, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target174 : VerifiedReplayKey :=
+  ⟨⟨7, 380796, 3, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart44.property _
+    (List.mem_of_getElem? (show keys44[1]? = some ⟨7, 380796, 3, 14, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target175 : VerifiedReplayKey :=
+  ⟨⟨7, 380796, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart44.property _
+    (List.mem_of_getElem? (show keys44[2]? = some ⟨7, 380796, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target176 : VerifiedReplayKey :=
+  ⟨⟨7, 380797, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart45.property _
+    (List.mem_of_getElem? (show keys45[0]? = some ⟨7, 380797, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target177 : VerifiedReplayKey :=
+  ⟨⟨7, 380797, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart45.property _
+    (List.mem_of_getElem? (show keys45[1]? = some ⟨7, 380797, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target178 : VerifiedReplayKey :=
+  ⟨⟨7, 380797, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart45.property _
+    (List.mem_of_getElem? (show keys45[2]? = some ⟨7, 380797, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target179 : VerifiedReplayKey :=
+  ⟨⟨7, 380798, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart46.property _
+    (List.mem_of_getElem? (show keys46[0]? = some ⟨7, 380798, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target180 : VerifiedReplayKey :=
+  ⟨⟨7, 380798, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart46.property _
+    (List.mem_of_getElem? (show keys46[1]? = some ⟨7, 380798, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target181 : VerifiedReplayKey :=
+  ⟨⟨7, 380798, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart46.property _
+    (List.mem_of_getElem? (show keys46[2]? = some ⟨7, 380798, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target182 : VerifiedReplayKey :=
+  ⟨⟨7, 380799, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart47.property _
+    (List.mem_of_getElem? (show keys47[0]? = some ⟨7, 380799, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target183 : VerifiedReplayKey :=
+  ⟨⟨7, 380799, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart47.property _
+    (List.mem_of_getElem? (show keys47[1]? = some ⟨7, 380799, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def target184 : VerifiedReplayKey :=
+  ⟨⟨7, 380799, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, targetPart47.property _
+    (List.mem_of_getElem? (show keys47[2]? = some ⟨7, 380799, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩ from rfl))⟩
+
+def pattern0 : Pattern :=
+  replayPatternAt 4 ⟨5949, (1, 5), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+
+def row0 : WeightedRow := ⟨mkRat (-351895) 67108864, #[(⟨6, 5949, 8, 9, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 5949, 8, 9, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨7, 41966, 2, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42494, 7, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48563, 4, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48765, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48757, 0, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 59134, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114037, 5, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114045, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48757, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 59134, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114037, 5, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114045, 10, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 375917, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 375933, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 376057, 5, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 376059, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48764, 2, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 59326, 7, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378358, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378366, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120570, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120702, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380410, 6, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380411, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120570, 5, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120702, 10, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380410, 10, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380411, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380796, 3, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380797, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380798, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380799, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+
+def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := [(target3, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove0), (target22, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove1), (target25, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove2), (target45, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove64), (target59, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove4), (target52, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove5), (target71, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove6), (target92, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove75), (target97, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove8), (target54, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove9), (target73, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove10), (target94, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove65), (target98, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove12), (target131, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove13), (target134, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove14), (target138, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove76), (target140, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove16), (target57, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove17), (target76, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove18), (target147, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove77), (target150, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove20), (target111, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove21), (target121, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove22), (target158, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove23), (target162, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove24), (target113, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove25), (target123, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove26), (target160, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove27), (target163, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove28), (target174, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove29), (target176, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove30), (target179, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove31), (target182, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove32)]
+
+theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
+
+theorem witnessOK0 :
+    degreeRowCachedMasksOK pattern0 sizeOK0 2 EN.Certificate.ReplayDegreeMaskRows.Size6Mask05949.vertex2 witnesses0 row0 = true := by
+  decide +kernel
+
+theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern0 sizeOK0 2 row0
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK0)
+
+def pattern1 : Pattern :=
+  replayPatternAt 4 ⟨5949, (1, 5), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+
+def row1 : WeightedRow := ⟨mkRat (-241667) 33554432, #[(⟨6, 5949, 8, 9, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 5949, 8, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨7, 43885, 2, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44475, 7, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44538, 4, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48827, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48757, 0, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 59134, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114037, 5, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114045, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48821, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 10, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 61180, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 5, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 375917, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 375933, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 376057, 5, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 376059, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111990, 2, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120445, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120700, 2, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380279, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120570, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120702, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380410, 6, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380411, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 122681, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380731, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 128892, 2, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380795, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380796, 3, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380797, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380798, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380799, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+
+def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := [(target2, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove0), (target28, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove33), (target33, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove34), (target38, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove35), (target65, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove36), (target52, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove5), (target71, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove6), (target92, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove75), (target97, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove8), (target64, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove37), (target87, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove38), (target79, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove39), (target103, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove40), (target131, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove13), (target134, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove14), (target138, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove76), (target140, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove16), (target82, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove41), (target106, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove42), (target116, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove68), (target152, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove44), (target111, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove21), (target121, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove22), (target158, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove23), (target162, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove24), (target127, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove45), (target167, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove46), (target129, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove47), (target170, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove48), (target174, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove29), (target176, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove30), (target179, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove31), (target182, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove32)]
+
+theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
+
+theorem witnessOK1 :
+    degreeRowCachedMasksOK pattern1 sizeOK1 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask05949.vertex3 witnesses1 row1 = true := by
+  decide +kernel
+
+theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern1 sizeOK1 3 row1
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK1)
+
+def pattern2 : Pattern :=
+  replayPatternAt 4 ⟨5949, (1, 5), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+
+def row2 : WeightedRow := ⟨mkRat (-432605) 67108864, #[(⟨6, 5949, 8, 9, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 5949, 8, 9, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨7, 43885, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44475, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44538, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48827, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48757, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 59134, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114037, 5, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114045, 10, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48821, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 10, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 61180, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 5, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 375917, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 375933, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 376057, 5, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 376059, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111990, 8, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120445, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120700, 2, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380279, 10, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120570, 5, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120702, 10, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380410, 10, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380411, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 122681, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380731, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 128892, 2, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380795, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380796, 3, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380797, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380798, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380799, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+
+def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := [(target1, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove0), (target30, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove49), (target35, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove50), (target39, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove51), (target67, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove52), (target54, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove9), (target73, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove10), (target94, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove65), (target98, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove12), (target64, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove37), (target87, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove38), (target79, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove39), (target103, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove40), (target131, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove13), (target134, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove14), (target138, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove76), (target140, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove16), (target84, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove53), (target109, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove54), (target117, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove55), (target154, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove56), (target113, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove25), (target123, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove26), (target160, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove27), (target163, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove28), (target127, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove45), (target167, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove46), (target129, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove47), (target170, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove48), (target174, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove29), (target176, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove30), (target179, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove31), (target182, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove32)]
+
+theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
+
+theorem witnessOK2 :
+    degreeRowCachedMasksOK pattern2 sizeOK2 4 EN.Certificate.ReplayDegreeMaskRows.Size6Mask05949.vertex4 witnesses2 row2 = true := by
+  decide +kernel
+
+theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern2 sizeOK2 4 row2
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK2)
+
+def pattern3 : Pattern :=
+  replayPatternAt 4 ⟨5949, (1, 5), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+
+def row3 : WeightedRow := ⟨mkRat (72619) 33554432, #[(⟨6, 5949, 8, 9, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 5949, 8, 9, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨7, 48049, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48701, 9, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113977, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378107, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48764, 2, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 59326, 7, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378358, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378366, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111990, 2, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120445, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120700, 2, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380279, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120570, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120702, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380410, 6, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380411, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111990, 8, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120445, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120700, 2, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380279, 10, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120570, 5, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120702, 10, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380410, 10, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380411, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 122681, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380731, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 128892, 2, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380795, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380796, 3, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380797, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380798, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380799, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+
+def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := [(target0, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove0), (target42, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove57), (target48, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove58), (target90, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove59), (target143, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove60), (target57, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove17), (target76, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove18), (target147, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove77), (target150, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove20), (target82, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove41), (target106, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove42), (target116, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove68), (target152, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove44), (target111, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove21), (target121, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove22), (target158, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove23), (target162, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove24), (target84, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove53), (target109, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove54), (target117, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove55), (target154, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove56), (target113, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove25), (target123, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove26), (target160, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove27), (target163, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove28), (target127, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove45), (target167, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove46), (target129, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove47), (target170, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove48), (target174, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove29), (target176, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove30), (target179, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove31), (target182, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove32)]
+
+theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
+
+theorem witnessOK3 :
+    degreeRowCachedMasksOK pattern3 sizeOK3 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask05949.vertex5 witnesses3 row3 = true := by
+  decide +kernel
+
+theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern3 sizeOK3 5 row3
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK3)
+
+def pattern4 : Pattern :=
+  replayPatternAt 4 ⟨5949, (1, 5), (3, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+
+def row4 : WeightedRow := ⟨mkRat (-781233) 33554432, #[(⟨6, 5949, 8, 12, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 5949, 8, 12, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39549, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 40573, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42494, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48765, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44475, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 48827, 10, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 59134, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114045, 10, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 113975, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 5, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 375933, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 376059, 10, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48701, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378107, 6, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 59326, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378366, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120445, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 380279, 10, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 120702, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 380411, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 380731, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380795, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380797, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380799, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+
+def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := [(target8, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove0), (target15, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove61), (target19, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove62), (target26, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove2), (target60, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove4), (target34, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove34), (target66, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove36), (target74, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove6), (target99, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove8), (target34, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove50), (target66, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove52), (target74, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove10), (target99, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove12), (target86, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove38), (target102, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove40), (target135, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove14), (target141, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove16), (target49, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove58), (target144, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove60), (target77, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove18), (target151, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove20), (target107, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove42), (target153, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove44), (target124, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove22), (target164, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove24), (target107, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove54), (target153, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove56), (target124, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove26), (target164, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove28), (target168, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove46), (target171, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove48), (target177, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove30), (target183, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove32)]
+
+theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
+
+theorem witnessOK4 :
+    degreeRowCachedMasksOK pattern4 sizeOK4 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask05949.vertex0 witnesses4 row4 = true := by
+  decide +kernel
+
+theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern4 sizeOK4 0 row4
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK4)
+
+def pattern5 : Pattern :=
+  replayPatternAt 4 ⟨5949, (1, 5), (3, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+
+def row5 : WeightedRow := ⟨mkRat (-308077) 33554432, #[(⟨6, 5949, 8, 12, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 5949, 8, 12, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨7, 39673, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 40573, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48563, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48765, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44538, 4, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 48827, 10, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114037, 5, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114045, 10, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 61180, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 5, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 376057, 5, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 376059, 10, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113977, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378107, 6, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378358, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378366, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120700, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 380279, 10, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 380410, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 380411, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 128892, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380795, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380798, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380799, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+
+def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := [(target7, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove0), (target17, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove63), (target19, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove62), (target46, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove64), (target60, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove4), (target37, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove35), (target66, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove36), (target93, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove75), (target99, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove8), (target37, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove51), (target66, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove52), (target93, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove65), (target99, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove12), (target78, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove39), (target102, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove40), (target137, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove76), (target141, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove16), (target89, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove59), (target144, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove60), (target148, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove77), (target151, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove20), (target115, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove68), (target153, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove44), (target161, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove23), (target164, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove24), (target115, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove55), (target153, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove56), (target161, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove27), (target164, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove28), (target128, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove47), (target171, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove48), (target180, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove31), (target183, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove32)]
+
+theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
+
+theorem witnessOK5 :
+    degreeRowCachedMasksOK pattern5 sizeOK5 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask05949.vertex1 witnesses5 row5 = true := by
+  decide +kernel
+
+theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern5 sizeOK5 1 row5
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK5)
+
+def pattern6 : Pattern :=
+  replayPatternAt 4 ⟨5949, (1, 5), (3, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+
+def row6 : WeightedRow := ⟨mkRat (-1201101) 67108864, #[(⟨6, 5949, 8, 12, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 5949, 8, 12, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨7, 41966, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42494, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48563, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48765, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48757, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 59134, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114037, 5, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114045, 10, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 375917, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 375933, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 376057, 5, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 376059, 10, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48764, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 59326, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378358, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378366, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120570, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 120702, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 380410, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 380411, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 380796, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380797, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380798, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380799, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+
+def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := [(target6, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove0), (target23, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove1), (target26, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove2), (target46, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove64), (target60, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove4), (target55, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove5), (target74, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove6), (target93, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove75), (target99, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove8), (target55, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove9), (target74, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove10), (target93, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove65), (target99, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove12), (target132, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove13), (target135, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove14), (target137, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove76), (target141, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove16), (target58, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove17), (target77, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove18), (target148, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove77), (target151, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove20), (target114, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove21), (target124, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove22), (target161, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove23), (target164, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove24), (target114, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove25), (target124, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove26), (target161, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove27), (target164, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove28), (target175, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove69), (target177, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove30), (target180, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove31), (target183, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove32)]
+
+theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
+
+theorem witnessOK6 :
+    degreeRowCachedMasksOK pattern6 sizeOK6 2 EN.Certificate.ReplayDegreeMaskRows.Size6Mask05949.vertex2 witnesses6 row6 = true := by
+  decide +kernel
+
+theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern6 sizeOK6 2 row6
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK6)
+
+def pattern7 : Pattern :=
+  replayPatternAt 4 ⟨5949, (1, 5), (3, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+
+def row7 : WeightedRow := ⟨mkRat (-963263) 67108864, #[(⟨6, 5949, 8, 12, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 5949, 8, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨7, 43885, 3, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44475, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44538, 4, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48827, 10, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48757, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 59134, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114037, 5, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114045, 10, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48821, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 61180, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 5, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 375917, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 375933, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 376057, 5, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 376059, 10, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111990, 4, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120445, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120700, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380279, 10, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120570, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120702, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380410, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380411, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 122681, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380731, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 128892, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380795, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380796, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380797, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380798, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380799, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+
+def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := [(target5, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove74), (target29, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove33), (target34, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove34), (target37, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove35), (target66, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove36), (target55, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove5), (target74, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove6), (target93, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove75), (target99, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove8), (target62, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove37), (target86, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove38), (target78, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove39), (target102, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove40), (target132, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove13), (target135, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove14), (target137, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove76), (target141, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove16), (target83, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove41), (target107, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove42), (target115, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove68), (target153, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove44), (target114, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove21), (target124, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove22), (target161, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove23), (target164, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove24), (target125, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove67), (target168, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove46), (target128, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove47), (target171, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove48), (target175, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove69), (target177, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove30), (target180, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove31), (target183, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove32)]
+
+theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
+
+theorem witnessOK7 :
+    degreeRowCachedMasksOK pattern7 sizeOK7 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask05949.vertex3 witnesses7 row7 = true := by
+  decide +kernel
+
+theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern7 sizeOK7 3 row7
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK7)
+
+def row8 : WeightedRow := ⟨mkRat (-963263) 67108864, #[(⟨6, 5949, 8, 12, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 5949, 8, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨7, 43885, 3, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44475, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44538, 4, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48827, 10, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48757, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 59134, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114037, 5, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114045, 10, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48821, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 10, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 61180, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 5, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 375917, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 375933, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 376057, 5, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 376059, 10, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111990, 4, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120445, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120700, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380279, 10, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120570, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120702, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380410, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380411, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 122681, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380731, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 128892, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380795, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380796, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380797, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380798, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380799, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+
+theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
+  rowOK7 H w D hD
+
+def pattern9 : Pattern :=
+  replayPatternAt 4 ⟨5949, (1, 5), (3, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+
+def row9 : WeightedRow := ⟨mkRat (-271525) 16777216, #[(⟨6, 5949, 8, 12, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 5949, 8, 12, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨7, 48049, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48701, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113977, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378107, 6, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48764, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 59326, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378358, 14, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378366, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111990, 4, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 120445, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 120700, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 380279, 10, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 120570, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 120702, 14, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 380410, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 380411, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 122681, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380731, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 128892, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380795, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380796, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380797, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380798, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380799, 14, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+
+def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := [(target4, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove0), (target43, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove57), (target49, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove58), (target89, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove59), (target144, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove60), (target58, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove17), (target77, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove18), (target148, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove77), (target151, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove20), (target83, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove41), (target107, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove42), (target115, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove68), (target153, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove44), (target114, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove21), (target124, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove22), (target161, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove23), (target164, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove24), (target83, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove53), (target107, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove54), (target115, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove55), (target153, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove56), (target114, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove25), (target124, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove26), (target161, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove27), (target164, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove28), (target125, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove67), (target168, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove46), (target128, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove47), (target171, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove48), (target175, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove69), (target177, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove30), (target180, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove31), (target183, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove32)]
+
+theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
+
+theorem witnessOK9 :
+    degreeRowCachedMasksOK pattern9 sizeOK9 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask05949.vertex5 witnesses9 row9 = true := by
+  decide +kernel
+
+theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern9 sizeOK9 5 row9
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK9)
+
+def pattern10 : Pattern :=
+  replayPatternAt 4 ⟨5949, (2, 3), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+
+def row10 : WeightedRow := ⟨mkRat (-817087) 67108864, #[(⟨6, 5949, 9, 9, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 5949, 9, 9, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39549, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 40573, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42494, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48765, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44475, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48827, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 59134, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114045, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44475, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48827, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 59134, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114045, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 375933, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 376059, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48701, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378107, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 59326, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378366, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120445, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380279, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120702, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380411, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120445, 14, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380279, 18, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120702, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380411, 16, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380731, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380795, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380797, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380799, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+
+def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := [(target14, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove0), (target16, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove61), (target20, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove62), (target24, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove2), (target61, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove4), (target32, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove34), (target68, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove36), (target70, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove6), (target100, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove8), (target36, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove50), (target69, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove52), (target72, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove10), (target101, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove12), (target88, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove38), (target104, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove40), (target136, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove14), (target142, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove16), (target50, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove58), (target145, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove60), (target75, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove18), (target149, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove20), (target105, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove42), (target155, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove44), (target120, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove22), (target165, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove24), (target108, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove54), (target156, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove56), (target122, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove26), (target166, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove28), (target169, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove46), (target172, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove48), (target178, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove30), (target184, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove32)]
+
+theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
+
+theorem witnessOK10 :
+    degreeRowCachedMasksOK pattern10 sizeOK10 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask05949.vertex0 witnesses10 row10 = true := by
+  decide +kernel
+
+theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern10 sizeOK10 0 row10
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK10)
+
+def pattern11 : Pattern :=
+  replayPatternAt 4 ⟨5949, (2, 3), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+
+def row11 : WeightedRow := ⟨mkRat (-118115) 8388608, #[(⟨6, 5949, 9, 9, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 5949, 9, 9, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨7, 39673, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 40573, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48563, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48765, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44538, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48827, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114037, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114045, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44538, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48827, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114037, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114045, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 61180, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 376057, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 376059, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113977, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378107, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378358, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378366, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120700, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380279, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380410, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380411, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120700, 14, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380279, 18, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380410, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380411, 16, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 128892, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380795, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380798, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380799, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+
+def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := [(target13, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove0), (target18, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove63), (target20, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove62), (target47, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove64), (target61, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove4), (target40, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove35), (target68, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove36), (target95, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove7), (target100, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove8), (target41, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove51), (target69, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove52), (target96, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove11), (target101, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove12), (target80, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove39), (target104, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove40), (target139, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove15), (target142, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove16), (target91, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove59), (target145, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove60), (target146, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove77), (target149, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove20), (target118, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove43), (target155, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove44), (target157, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove23), (target165, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove24), (target119, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove55), (target156, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove56), (target159, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove27), (target166, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove28), (target130, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove47), (target172, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove48), (target181, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove31), (target184, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove32)]
+
+theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
+
+theorem witnessOK11 :
+    degreeRowCachedMasksOK pattern11 sizeOK11 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask05949.vertex1 witnesses11 row11 = true := by
+  decide +kernel
+
+theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern11 sizeOK11 1 row11
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK11)
+
+def pattern12 : Pattern :=
+  replayPatternAt 4 ⟨5949, (2, 3), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+
+def row12 : WeightedRow := ⟨mkRat (-786157) 67108864, #[(⟨6, 5949, 9, 9, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 5949, 9, 9, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨7, 41966, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42494, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48563, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48765, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48757, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 59134, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114037, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114045, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48757, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 59134, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114037, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114045, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 375917, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 375933, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 376057, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 376059, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48764, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 59326, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378358, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378366, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120570, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120702, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380410, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380411, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120570, 5, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120702, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380410, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380411, 16, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380796, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380797, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380798, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380799, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+
+def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := [(target12, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove0), (target21, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove1), (target24, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove2), (target47, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove64), (target61, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove4), (target51, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove5), (target70, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove6), (target95, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove7), (target100, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove8), (target53, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove9), (target72, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove10), (target96, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove11), (target101, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove12), (target133, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove13), (target136, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove14), (target139, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove15), (target142, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove16), (target56, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove17), (target75, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove18), (target146, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove77), (target149, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove20), (target110, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove21), (target120, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove22), (target157, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove23), (target165, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove24), (target112, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove25), (target122, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove26), (target159, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove27), (target166, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove28), (target173, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove29), (target178, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove30), (target181, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove31), (target184, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove32)]
+
+theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
+
+theorem witnessOK12 :
+    degreeRowCachedMasksOK pattern12 sizeOK12 2 EN.Certificate.ReplayDegreeMaskRows.Size6Mask05949.vertex2 witnesses12 row12 = true := by
+  decide +kernel
+
+theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern12 sizeOK12 2 row12
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK12)
+
+def pattern13 : Pattern :=
+  replayPatternAt 4 ⟨5949, (2, 3), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+
+def row13 : WeightedRow := ⟨mkRat (-20879) 1048576, #[(⟨6, 5949, 9, 9, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 5949, 9, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨7, 43885, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44475, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44538, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48827, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48757, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 59134, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114037, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114045, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48821, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 61180, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 375917, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 375933, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 376057, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 376059, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111990, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120445, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120700, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380279, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120570, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120702, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380410, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380411, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 122681, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380731, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 128892, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380795, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380796, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380797, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380798, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380799, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+
+def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := [(target11, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove0), (target27, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove33), (target32, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove34), (target40, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove35), (target68, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove36), (target51, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove5), (target70, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove6), (target95, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove7), (target100, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove8), (target63, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove37), (target88, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove38), (target80, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove39), (target104, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove40), (target133, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove13), (target136, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove14), (target139, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove15), (target142, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove16), (target81, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove41), (target105, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove42), (target118, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove43), (target155, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove44), (target110, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove21), (target120, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove22), (target157, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove23), (target165, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove24), (target126, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove45), (target169, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove46), (target130, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove47), (target172, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove48), (target173, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove29), (target178, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove30), (target181, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove31), (target184, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove32)]
+
+theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
+
+theorem witnessOK13 :
+    degreeRowCachedMasksOK pattern13 sizeOK13 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask05949.vertex3 witnesses13 row13 = true := by
+  decide +kernel
+
+theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern13 sizeOK13 3 row13
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK13)
+
+def pattern14 : Pattern :=
+  replayPatternAt 4 ⟨5949, (2, 3), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+
+def row14 : WeightedRow := ⟨mkRat (-582673) 33554432, #[(⟨6, 5949, 9, 9, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 5949, 9, 9, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨7, 43885, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44475, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44538, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48827, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48757, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 59134, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114037, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114045, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48821, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 61180, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 375917, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 375933, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 376057, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 376059, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111990, 16, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120445, 14, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120700, 14, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380279, 18, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120570, 5, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120702, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380410, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380411, 16, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 122681, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380731, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 128892, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380795, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380796, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380797, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380798, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380799, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+
+def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := [(target10, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove0), (target31, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove49), (target36, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove50), (target41, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove51), (target69, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove52), (target53, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove9), (target72, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove10), (target96, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove11), (target101, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove12), (target63, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove37), (target88, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove38), (target80, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove39), (target104, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove40), (target133, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove13), (target136, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove14), (target139, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove15), (target142, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove16), (target85, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove53), (target108, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove54), (target119, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove55), (target156, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove56), (target112, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove25), (target122, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove26), (target159, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove27), (target166, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove28), (target126, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove45), (target169, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove46), (target130, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove47), (target172, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove48), (target173, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove29), (target178, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove30), (target181, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove31), (target184, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove32)]
+
+theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
+
+theorem witnessOK14 :
+    degreeRowCachedMasksOK pattern14 sizeOK14 4 EN.Certificate.ReplayDegreeMaskRows.Size6Mask05949.vertex4 witnesses14 row14 = true := by
+  decide +kernel
+
+theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern14 sizeOK14 4 row14
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK14)
+
+def pattern15 : Pattern :=
+  replayPatternAt 4 ⟨5949, (2, 3), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+
+def row15 : WeightedRow := ⟨mkRat (-1545309) 67108864, #[(⟨6, 5949, 9, 9, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 5949, 9, 9, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨7, 48049, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48701, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113977, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378107, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48764, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 59326, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378358, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 378366, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111990, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120445, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120700, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380279, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120570, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120702, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380410, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380411, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111990, 16, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120445, 14, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120700, 14, 14, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380279, 18, 18, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120570, 5, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 120702, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380410, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380411, 16, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 122681, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380731, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 128892, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380795, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380796, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380797, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380798, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 380799, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+
+def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := [(target9, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove0), (target44, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove57), (target50, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove58), (target91, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove59), (target145, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove60), (target56, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove17), (target75, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove18), (target146, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove77), (target149, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove20), (target81, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove41), (target105, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove42), (target118, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove43), (target155, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove44), (target110, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove21), (target120, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove22), (target157, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove23), (target165, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove24), (target85, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove53), (target108, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove54), (target119, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove55), (target156, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove56), (target112, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove25), (target122, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove26), (target159, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove27), (target166, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove28), (target126, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove45), (target169, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove46), (target130, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove47), (target172, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove48), (target173, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove29), (target178, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove30), (target181, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove31), (target184, EN.Certificate.ReplayDegreeMaskMoves.Rows15168.maskMove32)]
+
+theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
+
+theorem witnessOK15 :
+    degreeRowCachedMasksOK pattern15 sizeOK15 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask05949.vertex5 witnesses15 row15 = true := by
+  decide +kernel
+
+theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern15 sizeOK15 5 row15
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK15)
+
+def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7, row8, row9, row10, row11, row12, row13, row14, row15]
+
+theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
+  intro row hr
+  simp only [rows, List.mem_cons, List.mem_nil_iff, or_false] at hr
+  rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact rowOK0 H w D hD
+  · exact rowOK1 H w D hD
+  · exact rowOK2 H w D hD
+  · exact rowOK3 H w D hD
+  · exact rowOK4 H w D hD
+  · exact rowOK5 H w D hD
+  · exact rowOK6 H w D hD
+  · exact rowOK7 H w D hD
+  · exact rowOK8 H w D hD
+  · exact rowOK9 H w D hD
+  · exact rowOK10 H w D hD
+  · exact rowOK11 H w D hD
+  · exact rowOK12 H w D hD
+  · exact rowOK13 H w D hD
+  · exact rowOK14 H w D hD
+  · exact rowOK15 H w D hD
+
+theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ((rows.map degreeReplayTerms).map fun (q, l) =>
+      (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
+  degreeReplayTerms_zero H w D rows (verifiedRows H w D hD)
+
+end EN.Certificate.ReplayDegreeRows.Rows15264
