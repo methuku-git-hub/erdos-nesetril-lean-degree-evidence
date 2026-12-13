@@ -16,7 +16,7 @@ package enReleaseDegreeEvidence where
   leanLibDir := outputDir
 
 require mathlib from git "https://github.com/leanprover-community/mathlib4.git" @ "56a005855ea17e0b0958f73ec801ae140b0a1679"
-require enReleaseFoundation from git "https://github.com/methuku-git-hub/erdos-nesetril-lean-foundation.git" @ "e46b4cc97072048b2ddcc003eb45420e68a0f30f"
+require enReleaseFoundation from git "https://github.com/methuku-git-hub/erdos-nesetril-lean-foundation.git" @ "92b50f7bc88b9697fd464e99befa83e76f2b56ce"
 
 private def moduleGlob (line : String) : Glob :=
   if line.endsWith ".*" then .andSubmodules (line.dropEnd 2).toString.toName
