@@ -420,3 +420,4 @@ ENReplay.DegreeTransfer.R004
 ENReplay.DegreeTransfer.R005
 ENReplay.DegreeTransfer.ReusableChecks
 ENReplay.DegreeTransfer.VerifiedPattern
+ENReplay.DegreeTransfer.Literal

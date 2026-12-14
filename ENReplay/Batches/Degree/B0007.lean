@@ -1,4 +1,5 @@
 module
+meta import ENReplay.DegreeTransfer.Literal
 public import ENReplay.DegreeTransfer.VerifiedPattern
 public import ENReplay.DegreeTransfer.ReusableChecks
 public import EN.Certificate.ReplayDegreeMaskRows.Size3Mask00007
@@ -48,9 +49,9 @@ def pattern0 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 1), (1, 2), #[0, 1, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00373 (by decide +kernel))
 
-def row0 : WeightedRow := ⟨mkRat (-410227) 67108864, #[(⟨4, 15, 0, 3, #[0, 1, 0, 0]⟩, 1), (⟨4, 15, 0, 3, #[0, 2, 0, 0]⟩, -1), (⟨5, 59, 0, 1, #[1, 0, 0, 0, 0]⟩, -1), (⟨5, 63, 0, 4, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 187, 0, 4, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 191, 0, 4, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 221, 0, 3, #[1, 0, 0, 0, 0]⟩, -1), (⟨5, 223, 0, 6, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 254, 1, 7, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 255, 1, 7, #[0, 0, 1, 0, 0]⟩, -1)]⟩
+noncomputable def row0 : WeightedRow := ⟨mkRat (-410227) 67108864, degreeTerms% "00373 1;00379 -1;01135 -1;01509 -1;02096 -1;02334 -1;02601 -1;02892 -1;03203 -1;03449 -1"⟩
 
-noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00379, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v01135, EN.Certificate.DegreeTransfer.P001.m0531), (EN.Certificate.SharedKeys.v01509, EN.Certificate.DegreeTransfer.P001.m0524), (EN.Certificate.SharedKeys.v02096, EN.Certificate.DegreeTransfer.P001.m0532), (EN.Certificate.SharedKeys.v02334, EN.Certificate.DegreeTransfer.P001.m0526), (EN.Certificate.SharedKeys.v02601, EN.Certificate.DegreeTransfer.P001.m0533), (EN.Certificate.SharedKeys.v02892, EN.Certificate.DegreeTransfer.P001.m0528), (EN.Certificate.SharedKeys.v03203, EN.Certificate.DegreeTransfer.P001.m0534), (EN.Certificate.SharedKeys.v03449, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00379 P001.0481;01135 P001.0531;01509 P001.0524;02096 P001.0532;02334 P001.0526;02601 P001.0533;02892 P001.0528;03203 P001.0534;03449 P001.0530"
 
 theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
 
@@ -69,9 +70,9 @@ def pattern1 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 1), (1, 2), #[0, 1, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00373 (by decide +kernel))
 
-def row1 : WeightedRow := ⟨mkRat (-792597) 67108864, #[(⟨4, 15, 0, 3, #[0, 1, 0, 0]⟩, 1), (⟨4, 15, 0, 3, #[1, 1, 0, 0]⟩, -1), (⟨5, 31, 0, 4, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 63, 0, 4, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 63, 1, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 191, 0, 4, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 207, 0, 6, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 223, 0, 6, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 223, 2, 7, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 255, 1, 7, #[0, 0, 1, 0, 0]⟩, -1)]⟩
+noncomputable def row1 : WeightedRow := ⟨mkRat (-792597) 67108864, degreeTerms% "00373 1;00389 -1;00932 -1;01509 -1;01584 -1;02334 -1;02468 -1;02892 -1;03003 -1;03449 -1"⟩
 
-noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00389, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v00932, EN.Certificate.DegreeTransfer.P001.m0523), (EN.Certificate.SharedKeys.v01509, EN.Certificate.DegreeTransfer.P001.m0524), (EN.Certificate.SharedKeys.v01584, EN.Certificate.DegreeTransfer.P001.m0525), (EN.Certificate.SharedKeys.v02334, EN.Certificate.DegreeTransfer.P001.m0526), (EN.Certificate.SharedKeys.v02468, EN.Certificate.DegreeTransfer.P001.m0527), (EN.Certificate.SharedKeys.v02892, EN.Certificate.DegreeTransfer.P001.m0528), (EN.Certificate.SharedKeys.v03003, EN.Certificate.DegreeTransfer.P001.m0529), (EN.Certificate.SharedKeys.v03449, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00389 P001.0481;00932 P001.0523;01509 P001.0524;01584 P001.0525;02334 P001.0526;02468 P001.0527;02892 P001.0528;03003 P001.0529;03449 P001.0530"
 
 theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
 
@@ -90,9 +91,9 @@ def pattern2 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 1), (1, 2), #[0, 1, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00373 (by decide +kernel))
 
-def row2 : WeightedRow := ⟨mkRat (586423) 67108864, #[(⟨4, 15, 0, 3, #[0, 1, 0, 0]⟩, 1), (⟨4, 15, 0, 3, #[0, 1, 1, 0]⟩, -1), (⟨5, 59, 1, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 187, 0, 4, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 63, 1, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 191, 0, 4, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 221, 3, 6, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 254, 1, 7, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 223, 2, 7, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 255, 1, 7, #[0, 0, 1, 0, 0]⟩, -1)]⟩
+noncomputable def row2 : WeightedRow := ⟨mkRat (586423) 67108864, degreeTerms% "00373 1;00376 -1;01208 -1;02096 -1;01584 -1;02334 -1;02739 -1;03203 -1;03003 -1;03449 -1"⟩
 
-noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00376, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v01208, EN.Certificate.DegreeTransfer.P001.m0535), (EN.Certificate.SharedKeys.v01584, EN.Certificate.DegreeTransfer.P001.m0525), (EN.Certificate.SharedKeys.v02096, EN.Certificate.DegreeTransfer.P001.m0532), (EN.Certificate.SharedKeys.v02334, EN.Certificate.DegreeTransfer.P001.m0526), (EN.Certificate.SharedKeys.v02739, EN.Certificate.DegreeTransfer.P001.m0536), (EN.Certificate.SharedKeys.v03003, EN.Certificate.DegreeTransfer.P001.m0529), (EN.Certificate.SharedKeys.v03203, EN.Certificate.DegreeTransfer.P001.m0534), (EN.Certificate.SharedKeys.v03449, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00376 P001.0481;01208 P001.0535;01584 P001.0525;02096 P001.0532;02334 P001.0526;02739 P001.0536;03003 P001.0529;03203 P001.0534;03449 P001.0530"
 
 theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
 
@@ -111,9 +112,9 @@ def pattern3 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 1), (1, 2), #[0, 1, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00373 (by decide +kernel))
 
-def row3 : WeightedRow := ⟨mkRat (-101525) 67108864, #[(⟨4, 15, 0, 3, #[0, 1, 0, 0]⟩, 1), (⟨4, 15, 0, 3, #[0, 1, 0, 1]⟩, -1), (⟨5, 185, 4, 7, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 221, 0, 3, #[1, 0, 0, 0, 0]⟩, -1), (⟨5, 207, 0, 6, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 223, 0, 6, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 221, 3, 6, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 254, 1, 7, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 223, 2, 7, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 255, 1, 7, #[0, 0, 1, 0, 0]⟩, -1)]⟩
+noncomputable def row3 : WeightedRow := ⟨mkRat (-101525) 67108864, degreeTerms% "00373 1;00374 -1;01997 -1;02601 -1;02468 -1;02892 -1;02739 -1;03203 -1;03003 -1;03449 -1"⟩
 
-noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00374, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v01997, EN.Certificate.DegreeTransfer.P001.m0537), (EN.Certificate.SharedKeys.v02468, EN.Certificate.DegreeTransfer.P001.m0527), (EN.Certificate.SharedKeys.v02601, EN.Certificate.DegreeTransfer.P001.m0533), (EN.Certificate.SharedKeys.v02892, EN.Certificate.DegreeTransfer.P001.m0528), (EN.Certificate.SharedKeys.v02739, EN.Certificate.DegreeTransfer.P001.m0536), (EN.Certificate.SharedKeys.v03003, EN.Certificate.DegreeTransfer.P001.m0529), (EN.Certificate.SharedKeys.v03203, EN.Certificate.DegreeTransfer.P001.m0534), (EN.Certificate.SharedKeys.v03449, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00374 P001.0481;01997 P001.0537;02468 P001.0527;02601 P001.0533;02892 P001.0528;02739 P001.0536;03003 P001.0529;03203 P001.0534;03449 P001.0530"
 
 theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
 
@@ -132,9 +133,9 @@ def pattern4 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 1), (0, 2), #[0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00308 (by decide +kernel))
 
-def row4 : WeightedRow := ⟨mkRat (3903511) 33554432, #[(⟨4, 15, 0, 1, #[0, 0, 1, 0]⟩, 1), (⟨4, 15, 0, 1, #[1, 0, 1, 0]⟩, -1), (⟨5, 31, 0, 1, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 63, 0, 1, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 63, 0, 1, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 191, 0, 1, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 207, 0, 3, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 223, 0, 3, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 223, 0, 3, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 255, 1, 2, #[0, 0, 0, 1, 0]⟩, -1)]⟩
+noncomputable def row4 : WeightedRow := ⟨mkRat (3903511) 33554432, degreeTerms% "00308 1;00320 -1;00896 -1;01472 -1;01468 -1;02298 -1;02450 -1;02850 -1;02841 -1;03359 -1"⟩
 
-noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00320, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v00896, EN.Certificate.DegreeTransfer.P001.m0523), (EN.Certificate.SharedKeys.v01468, EN.Certificate.DegreeTransfer.P001.m0524), (EN.Certificate.SharedKeys.v01472, EN.Certificate.DegreeTransfer.P001.m0525), (EN.Certificate.SharedKeys.v02298, EN.Certificate.DegreeTransfer.P001.m0526), (EN.Certificate.SharedKeys.v02450, EN.Certificate.DegreeTransfer.P001.m0527), (EN.Certificate.SharedKeys.v02841, EN.Certificate.DegreeTransfer.P001.m0528), (EN.Certificate.SharedKeys.v02850, EN.Certificate.DegreeTransfer.P001.m0570), (EN.Certificate.SharedKeys.v03359, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00320 P001.0481;00896 P001.0523;01468 P001.0524;01472 P001.0525;02298 P001.0526;02450 P001.0527;02841 P001.0528;02850 P001.0570;03359 P001.0530"
 
 theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
 
@@ -153,9 +154,9 @@ def pattern5 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 1), (0, 2), #[0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00308 (by decide +kernel))
 
-def row5 : WeightedRow := ⟨mkRat (100311) 2097152, #[(⟨4, 15, 0, 1, #[0, 0, 1, 0]⟩, 1), (⟨4, 15, 0, 1, #[0, 0, 2, 0]⟩, -1), (⟨5, 59, 0, 1, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 63, 0, 1, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 187, 0, 1, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 191, 0, 1, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 221, 0, 3, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 223, 0, 3, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 254, 1, 2, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 255, 1, 2, #[0, 0, 0, 1, 0]⟩, -1)]⟩
+noncomputable def row5 : WeightedRow := ⟨mkRat (100311) 2097152, degreeTerms% "00308 1;00311 -1;01130 -1;01472 -1;02055 -1;02298 -1;02596 -1;02850 -1;03113 -1;03359 -1"⟩
 
-noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00311, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v01130, EN.Certificate.DegreeTransfer.P001.m0535), (EN.Certificate.SharedKeys.v01472, EN.Certificate.DegreeTransfer.P001.m0525), (EN.Certificate.SharedKeys.v02055, EN.Certificate.DegreeTransfer.P001.m0532), (EN.Certificate.SharedKeys.v02298, EN.Certificate.DegreeTransfer.P001.m0526), (EN.Certificate.SharedKeys.v02596, EN.Certificate.DegreeTransfer.P001.m0536), (EN.Certificate.SharedKeys.v02850, EN.Certificate.DegreeTransfer.P001.m0570), (EN.Certificate.SharedKeys.v03113, EN.Certificate.DegreeTransfer.P001.m0534), (EN.Certificate.SharedKeys.v03359, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00311 P001.0481;01130 P001.0535;01472 P001.0525;02055 P001.0532;02298 P001.0526;02596 P001.0536;02850 P001.0570;03113 P001.0534;03359 P001.0530"
 
 theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
 
@@ -174,9 +175,9 @@ def pattern6 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 1), (0, 2), #[0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00308 (by decide +kernel))
 
-def row6 : WeightedRow := ⟨mkRat (116369) 33554432, #[(⟨4, 15, 0, 1, #[0, 0, 1, 0]⟩, 1), (⟨4, 15, 0, 1, #[0, 1, 1, 0]⟩, -1), (⟨5, 59, 0, 1, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 63, 0, 1, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 187, 0, 1, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 191, 0, 1, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 221, 0, 3, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 223, 0, 3, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 254, 1, 2, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 255, 1, 2, #[0, 0, 0, 1, 0]⟩, -1)]⟩
+noncomputable def row6 : WeightedRow := ⟨mkRat (116369) 33554432, degreeTerms% "00308 1;00314 -1;01126 -1;01468 -1;02055 -1;02298 -1;02587 -1;02841 -1;03113 -1;03359 -1"⟩
 
-noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00314, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v01126, EN.Certificate.DegreeTransfer.P001.m0572), (EN.Certificate.SharedKeys.v01468, EN.Certificate.DegreeTransfer.P001.m0524), (EN.Certificate.SharedKeys.v02055, EN.Certificate.DegreeTransfer.P001.m0532), (EN.Certificate.SharedKeys.v02298, EN.Certificate.DegreeTransfer.P001.m0526), (EN.Certificate.SharedKeys.v02587, EN.Certificate.DegreeTransfer.P001.m0573), (EN.Certificate.SharedKeys.v02841, EN.Certificate.DegreeTransfer.P001.m0528), (EN.Certificate.SharedKeys.v03113, EN.Certificate.DegreeTransfer.P001.m0534), (EN.Certificate.SharedKeys.v03359, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00314 P001.0481;01126 P001.0572;01468 P001.0524;02055 P001.0532;02298 P001.0526;02587 P001.0573;02841 P001.0528;03113 P001.0534;03359 P001.0530"
 
 theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
 
@@ -195,9 +196,9 @@ def pattern7 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 1), (0, 2), #[0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00308 (by decide +kernel))
 
-def row7 : WeightedRow := ⟨mkRat (-5368535) 67108864, #[(⟨4, 15, 0, 1, #[0, 0, 1, 0]⟩, 1), (⟨4, 15, 0, 1, #[0, 0, 1, 1]⟩, -1), (⟨5, 185, 4, 5, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 207, 0, 3, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 221, 0, 3, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 223, 0, 3, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 221, 0, 3, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 223, 0, 3, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 254, 1, 2, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 255, 1, 2, #[0, 0, 0, 1, 0]⟩, -1)]⟩
+noncomputable def row7 : WeightedRow := ⟨mkRat (-5368535) 67108864, degreeTerms% "00308 1;00309 -1;01978 -1;02450 -1;02596 -1;02850 -1;02587 -1;02841 -1;03113 -1;03359 -1"⟩
 
-noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00309, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v01978, EN.Certificate.DegreeTransfer.P001.m0537), (EN.Certificate.SharedKeys.v02450, EN.Certificate.DegreeTransfer.P001.m0527), (EN.Certificate.SharedKeys.v02587, EN.Certificate.DegreeTransfer.P001.m0573), (EN.Certificate.SharedKeys.v02841, EN.Certificate.DegreeTransfer.P001.m0528), (EN.Certificate.SharedKeys.v02596, EN.Certificate.DegreeTransfer.P001.m0536), (EN.Certificate.SharedKeys.v02850, EN.Certificate.DegreeTransfer.P001.m0570), (EN.Certificate.SharedKeys.v03113, EN.Certificate.DegreeTransfer.P001.m0534), (EN.Certificate.SharedKeys.v03359, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00309 P001.0481;01978 P001.0537;02450 P001.0527;02587 P001.0573;02841 P001.0528;02596 P001.0536;02850 P001.0570;03113 P001.0534;03359 P001.0530"
 
 theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
 
@@ -216,9 +217,9 @@ def pattern8 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 1), (0, 2), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01120 (by decide +kernel))
 
-def row8 : WeightedRow := ⟨mkRat (-3340791) 67108864, #[(⟨5, 59, 0, 1, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 0, 1, #[1, 0, 0, 0, 0]⟩, -1), (⟨6, 123, 0, 1, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 247, 0, 1, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 695, 0, 1, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 759, 0, 1, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 701, 0, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 0, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 0, 2, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 0, 2, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 761, 0, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 0, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 0, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 0, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1915, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 5, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 5, 6, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row8 : WeightedRow := ⟨mkRat (-3340791) 67108864, degreeTerms% "01120 1;01135 -1;03973 -1;04259 -1;05220 -1;05888 -1;05504 -1;06417 -1;08350 -1;08921 -1;06094 -1;06445 -1;08684 -1;08942 -1;09631 -1;10233 -1;10628 -1;10877 -1"⟩
 
-noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01135, EN.Certificate.DegreeTransfer.P002.m0680), (EN.Certificate.SharedKeys.v03973, EN.Certificate.DegreeTransfer.P002.m0652), (EN.Certificate.SharedKeys.v04259, EN.Certificate.DegreeTransfer.P002.m0653), (EN.Certificate.SharedKeys.v05220, EN.Certificate.DegreeTransfer.P002.m0654), (EN.Certificate.SharedKeys.v05888, EN.Certificate.DegreeTransfer.P002.m0655), (EN.Certificate.SharedKeys.v05504, EN.Certificate.DegreeTransfer.P002.m0656), (EN.Certificate.SharedKeys.v06417, EN.Certificate.DegreeTransfer.P002.m0657), (EN.Certificate.SharedKeys.v08350, EN.Certificate.DegreeTransfer.P002.m0658), (EN.Certificate.SharedKeys.v08921, EN.Certificate.DegreeTransfer.P002.m0659), (EN.Certificate.SharedKeys.v06094, EN.Certificate.DegreeTransfer.P002.m0660), (EN.Certificate.SharedKeys.v06445, EN.Certificate.DegreeTransfer.P002.m0661), (EN.Certificate.SharedKeys.v08684, EN.Certificate.DegreeTransfer.P002.m0662), (EN.Certificate.SharedKeys.v08942, EN.Certificate.DegreeTransfer.P002.m0663), (EN.Certificate.SharedKeys.v09631, EN.Certificate.DegreeTransfer.P002.m0664), (EN.Certificate.SharedKeys.v10233, EN.Certificate.DegreeTransfer.P002.m0665), (EN.Certificate.SharedKeys.v10628, EN.Certificate.DegreeTransfer.P002.m0666), (EN.Certificate.SharedKeys.v10877, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01135 P002.0680;03973 P002.0652;04259 P002.0653;05220 P002.0654;05888 P002.0655;05504 P002.0656;06417 P002.0657;08350 P002.0658;08921 P002.0659;06094 P002.0660;06445 P002.0661;08684 P002.0662;08942 P002.0663;09631 P002.0664;10233 P002.0665;10628 P002.0666;10877 P002.0667"
 
 theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
 
@@ -237,9 +238,9 @@ def pattern9 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 1), (0, 2), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01120 (by decide +kernel))
 
-def row9 : WeightedRow := ⟨mkRat (-4364929) 67108864, #[(⟨5, 59, 0, 1, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 0, 1, #[0, 1, 0, 0, 0]⟩, -1), (⟨6, 123, 0, 5, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 247, 0, 1, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 695, 0, 5, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 759, 0, 1, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 761, 0, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 0, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 0, 2, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 0, 2, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 701, 0, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 0, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 0, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 0, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 0, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1915, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 5, 9, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 5, 6, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row9 : WeightedRow := ⟨mkRat (-4364929) 67108864, degreeTerms% "01120 1;01130 -1;03986 -1;04259 -1;05241 -1;05888 -1;06075 -1;06417 -1;08663 -1;08921 -1;05525 -1;06445 -1;08364 -1;08942 -1;09645 -1;10233 -1;10642 -1;10877 -1"⟩
 
-noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01130, EN.Certificate.DegreeTransfer.P002.m0680), (EN.Certificate.SharedKeys.v03986, EN.Certificate.DegreeTransfer.P002.m0681), (EN.Certificate.SharedKeys.v04259, EN.Certificate.DegreeTransfer.P002.m0653), (EN.Certificate.SharedKeys.v05241, EN.Certificate.DegreeTransfer.P002.m0669), (EN.Certificate.SharedKeys.v05888, EN.Certificate.DegreeTransfer.P002.m0655), (EN.Certificate.SharedKeys.v06075, EN.Certificate.DegreeTransfer.P002.m0677), (EN.Certificate.SharedKeys.v06417, EN.Certificate.DegreeTransfer.P002.m0657), (EN.Certificate.SharedKeys.v08663, EN.Certificate.DegreeTransfer.P002.m0671), (EN.Certificate.SharedKeys.v08921, EN.Certificate.DegreeTransfer.P002.m0659), (EN.Certificate.SharedKeys.v05525, EN.Certificate.DegreeTransfer.P002.m0682), (EN.Certificate.SharedKeys.v06445, EN.Certificate.DegreeTransfer.P002.m0661), (EN.Certificate.SharedKeys.v08364, EN.Certificate.DegreeTransfer.P002.m0673), (EN.Certificate.SharedKeys.v08942, EN.Certificate.DegreeTransfer.P002.m0663), (EN.Certificate.SharedKeys.v09645, EN.Certificate.DegreeTransfer.P002.m0679), (EN.Certificate.SharedKeys.v10233, EN.Certificate.DegreeTransfer.P002.m0665), (EN.Certificate.SharedKeys.v10642, EN.Certificate.DegreeTransfer.P002.m0675), (EN.Certificate.SharedKeys.v10877, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01130 P002.0680;03986 P002.0681;04259 P002.0653;05241 P002.0669;05888 P002.0655;06075 P002.0677;06417 P002.0657;08663 P002.0671;08921 P002.0659;05525 P002.0682;06445 P002.0661;08364 P002.0673;08942 P002.0663;09645 P002.0679;10233 P002.0665;10642 P002.0675;10877 P002.0667"
 
 theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
 
@@ -258,9 +259,9 @@ def pattern10 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 1), (0, 2), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01120 (by decide +kernel))
 
-def row10 : WeightedRow := ⟨mkRat (-360075) 4194304, #[(⟨5, 59, 0, 1, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 0, 1, #[0, 0, 1, 0, 0]⟩, -1), (⟨6, 691, 0, 1, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 695, 0, 1, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 695, 0, 5, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 759, 0, 1, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1749, 0, 2, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 0, 2, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 0, 2, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 0, 2, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1749, 0, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 0, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 0, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 0, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 5, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 5, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 5, 9, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 5, 6, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row10 : WeightedRow := ⟨mkRat (-360075) 4194304, degreeTerms% "01120 1;01126 -1;04909 -1;05220 -1;05241 -1;05888 -1;08234 -1;08350 -1;08663 -1;08921 -1;08246 -1;08684 -1;08364 -1;08942 -1;10359 -1;10628 -1;10642 -1;10877 -1"⟩
 
-noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01126, EN.Certificate.DegreeTransfer.P002.m0680), (EN.Certificate.SharedKeys.v04909, EN.Certificate.DegreeTransfer.P002.m0668), (EN.Certificate.SharedKeys.v05220, EN.Certificate.DegreeTransfer.P002.m0654), (EN.Certificate.SharedKeys.v05241, EN.Certificate.DegreeTransfer.P002.m0669), (EN.Certificate.SharedKeys.v05888, EN.Certificate.DegreeTransfer.P002.m0655), (EN.Certificate.SharedKeys.v08234, EN.Certificate.DegreeTransfer.P002.m0670), (EN.Certificate.SharedKeys.v08350, EN.Certificate.DegreeTransfer.P002.m0658), (EN.Certificate.SharedKeys.v08663, EN.Certificate.DegreeTransfer.P002.m0671), (EN.Certificate.SharedKeys.v08921, EN.Certificate.DegreeTransfer.P002.m0659), (EN.Certificate.SharedKeys.v08246, EN.Certificate.DegreeTransfer.P002.m0672), (EN.Certificate.SharedKeys.v08684, EN.Certificate.DegreeTransfer.P002.m0662), (EN.Certificate.SharedKeys.v08364, EN.Certificate.DegreeTransfer.P002.m0673), (EN.Certificate.SharedKeys.v08942, EN.Certificate.DegreeTransfer.P002.m0663), (EN.Certificate.SharedKeys.v10359, EN.Certificate.DegreeTransfer.P002.m0674), (EN.Certificate.SharedKeys.v10628, EN.Certificate.DegreeTransfer.P002.m0666), (EN.Certificate.SharedKeys.v10642, EN.Certificate.DegreeTransfer.P002.m0675), (EN.Certificate.SharedKeys.v10877, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01126 P002.0680;04909 P002.0668;05220 P002.0654;05241 P002.0669;05888 P002.0655;08234 P002.0670;08350 P002.0658;08663 P002.0671;08921 P002.0659;08246 P002.0672;08684 P002.0662;08364 P002.0673;08942 P002.0663;10359 P002.0674;10628 P002.0666;10642 P002.0675;10877 P002.0667"
 
 theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
 
@@ -279,9 +280,9 @@ def pattern11 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 1), (0, 2), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01120 (by decide +kernel))
 
-def row11 : WeightedRow := ⟨mkRat (1481135) 67108864, #[(⟨5, 59, 0, 1, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 0, 1, #[0, 0, 0, 1, 0]⟩, -1), (⟨6, 694, 1, 2, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 701, 0, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 761, 0, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 0, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1749, 0, 2, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 0, 2, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 0, 2, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 0, 2, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 0, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1915, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 5, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 5, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 5, 9, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 5, 6, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row11 : WeightedRow := ⟨mkRat (1481135) 67108864, degreeTerms% "01120 1;01123 -1;05073 -1;05504 -1;06075 -1;06417 -1;08234 -1;08350 -1;08663 -1;08921 -1;09520 -1;09631 -1;09645 -1;10233 -1;10359 -1;10628 -1;10642 -1;10877 -1"⟩
 
-noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01123, EN.Certificate.DegreeTransfer.P002.m0680), (EN.Certificate.SharedKeys.v05073, EN.Certificate.DegreeTransfer.P002.m0676), (EN.Certificate.SharedKeys.v05504, EN.Certificate.DegreeTransfer.P002.m0656), (EN.Certificate.SharedKeys.v06075, EN.Certificate.DegreeTransfer.P002.m0677), (EN.Certificate.SharedKeys.v06417, EN.Certificate.DegreeTransfer.P002.m0657), (EN.Certificate.SharedKeys.v08234, EN.Certificate.DegreeTransfer.P002.m0670), (EN.Certificate.SharedKeys.v08350, EN.Certificate.DegreeTransfer.P002.m0658), (EN.Certificate.SharedKeys.v08663, EN.Certificate.DegreeTransfer.P002.m0671), (EN.Certificate.SharedKeys.v08921, EN.Certificate.DegreeTransfer.P002.m0659), (EN.Certificate.SharedKeys.v09520, EN.Certificate.DegreeTransfer.P002.m0678), (EN.Certificate.SharedKeys.v09631, EN.Certificate.DegreeTransfer.P002.m0664), (EN.Certificate.SharedKeys.v09645, EN.Certificate.DegreeTransfer.P002.m0679), (EN.Certificate.SharedKeys.v10233, EN.Certificate.DegreeTransfer.P002.m0665), (EN.Certificate.SharedKeys.v10359, EN.Certificate.DegreeTransfer.P002.m0674), (EN.Certificate.SharedKeys.v10628, EN.Certificate.DegreeTransfer.P002.m0666), (EN.Certificate.SharedKeys.v10642, EN.Certificate.DegreeTransfer.P002.m0675), (EN.Certificate.SharedKeys.v10877, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01123 P002.0680;05073 P002.0676;05504 P002.0656;06075 P002.0677;06417 P002.0657;08234 P002.0670;08350 P002.0658;08663 P002.0671;08921 P002.0659;09520 P002.0678;09631 P002.0664;09645 P002.0679;10233 P002.0665;10359 P002.0674;10628 P002.0666;10642 P002.0675;10877 P002.0667"
 
 theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
 
@@ -300,9 +301,9 @@ def pattern12 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 1), (0, 2), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01120 (by decide +kernel))
 
-def row12 : WeightedRow := ⟨mkRat (-28585) 67108864, #[(⟨5, 59, 0, 1, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 0, 1, #[0, 0, 0, 0, 1]⟩, -1), (⟨6, 694, 1, 9, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 761, 0, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 701, 0, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 0, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1749, 0, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 0, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 0, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 0, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 0, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1915, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 5, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 5, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 5, 9, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 5, 6, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row12 : WeightedRow := ⟨mkRat (-28585) 67108864, degreeTerms% "01120 1;01121 -1;05101 -1;06094 -1;05525 -1;06445 -1;08246 -1;08684 -1;08364 -1;08942 -1;09520 -1;09631 -1;09645 -1;10233 -1;10359 -1;10628 -1;10642 -1;10877 -1"⟩
 
-noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01121, EN.Certificate.DegreeTransfer.P002.m0680), (EN.Certificate.SharedKeys.v05101, EN.Certificate.DegreeTransfer.P002.m0683), (EN.Certificate.SharedKeys.v06094, EN.Certificate.DegreeTransfer.P002.m0660), (EN.Certificate.SharedKeys.v05525, EN.Certificate.DegreeTransfer.P002.m0682), (EN.Certificate.SharedKeys.v06445, EN.Certificate.DegreeTransfer.P002.m0661), (EN.Certificate.SharedKeys.v08246, EN.Certificate.DegreeTransfer.P002.m0672), (EN.Certificate.SharedKeys.v08684, EN.Certificate.DegreeTransfer.P002.m0662), (EN.Certificate.SharedKeys.v08364, EN.Certificate.DegreeTransfer.P002.m0673), (EN.Certificate.SharedKeys.v08942, EN.Certificate.DegreeTransfer.P002.m0663), (EN.Certificate.SharedKeys.v09520, EN.Certificate.DegreeTransfer.P002.m0678), (EN.Certificate.SharedKeys.v09631, EN.Certificate.DegreeTransfer.P002.m0664), (EN.Certificate.SharedKeys.v09645, EN.Certificate.DegreeTransfer.P002.m0679), (EN.Certificate.SharedKeys.v10233, EN.Certificate.DegreeTransfer.P002.m0665), (EN.Certificate.SharedKeys.v10359, EN.Certificate.DegreeTransfer.P002.m0674), (EN.Certificate.SharedKeys.v10628, EN.Certificate.DegreeTransfer.P002.m0666), (EN.Certificate.SharedKeys.v10642, EN.Certificate.DegreeTransfer.P002.m0675), (EN.Certificate.SharedKeys.v10877, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01121 P002.0680;05101 P002.0683;06094 P002.0660;05525 P002.0682;06445 P002.0661;08246 P002.0672;08684 P002.0662;08364 P002.0673;08942 P002.0663;09520 P002.0678;09631 P002.0664;09645 P002.0679;10233 P002.0665;10359 P002.0674;10628 P002.0666;10642 P002.0675;10877 P002.0667"
 
 theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
 
@@ -321,9 +322,9 @@ def pattern13 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 1), (0, 3), #[0, 1, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00338 (by decide +kernel))
 
-def row13 : WeightedRow := ⟨mkRat (-562823) 33554432, #[(⟨4, 15, 0, 2, #[0, 1, 0, 0]⟩, 1), (⟨4, 15, 0, 2, #[1, 1, 0, 0]⟩, -1), (⟨5, 31, 0, 2, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 63, 0, 3, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 63, 1, 3, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 191, 0, 3, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 207, 0, 1, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 223, 0, 2, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 223, 2, 3, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 255, 1, 3, #[0, 0, 1, 0, 0]⟩, -1)]⟩
+noncomputable def row13 : WeightedRow := ⟨mkRat (-562823) 33554432, degreeTerms% "00338 1;00354 -1;00914 -1;01490 -1;01563 -1;02315 -1;02440 -1;02829 -1;02946 -1;03378 -1"⟩
 
-noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00354, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v00914, EN.Certificate.DegreeTransfer.P001.m0523), (EN.Certificate.SharedKeys.v01490, EN.Certificate.DegreeTransfer.P001.m0524), (EN.Certificate.SharedKeys.v01563, EN.Certificate.DegreeTransfer.P001.m0525), (EN.Certificate.SharedKeys.v02315, EN.Certificate.DegreeTransfer.P001.m0526), (EN.Certificate.SharedKeys.v02440, EN.Certificate.DegreeTransfer.P001.m0577), (EN.Certificate.SharedKeys.v02829, EN.Certificate.DegreeTransfer.P001.m0528), (EN.Certificate.SharedKeys.v02946, EN.Certificate.DegreeTransfer.P001.m0570), (EN.Certificate.SharedKeys.v03378, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00354 P001.0481;00914 P001.0523;01490 P001.0524;01563 P001.0525;02315 P001.0526;02440 P001.0577;02829 P001.0528;02946 P001.0570;03378 P001.0530"
 
 theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
 
@@ -342,9 +343,9 @@ def pattern14 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 1), (0, 3), #[0, 1, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00338 (by decide +kernel))
 
-def row14 : WeightedRow := ⟨mkRat (-2256907) 67108864, #[(⟨4, 15, 0, 2, #[0, 1, 0, 0]⟩, 1), (⟨4, 15, 0, 2, #[0, 2, 0, 0]⟩, -1), (⟨5, 59, 0, 3, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 63, 0, 3, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 187, 0, 3, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 191, 0, 3, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 221, 0, 2, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 223, 0, 2, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 254, 1, 3, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 255, 1, 3, #[0, 0, 1, 0, 0]⟩, -1)]⟩
+noncomputable def row14 : WeightedRow := ⟨mkRat (-2256907) 67108864, degreeTerms% "00338 1;00344 -1;01151 -1;01490 -1;02075 -1;02315 -1;02575 -1;02829 -1;03132 -1;03378 -1"⟩
 
-noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00344, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v01151, EN.Certificate.DegreeTransfer.P001.m0572), (EN.Certificate.SharedKeys.v01490, EN.Certificate.DegreeTransfer.P001.m0524), (EN.Certificate.SharedKeys.v02075, EN.Certificate.DegreeTransfer.P001.m0532), (EN.Certificate.SharedKeys.v02315, EN.Certificate.DegreeTransfer.P001.m0526), (EN.Certificate.SharedKeys.v02575, EN.Certificate.DegreeTransfer.P001.m0573), (EN.Certificate.SharedKeys.v02829, EN.Certificate.DegreeTransfer.P001.m0528), (EN.Certificate.SharedKeys.v03132, EN.Certificate.DegreeTransfer.P001.m0534), (EN.Certificate.SharedKeys.v03378, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00344 P001.0481;01151 P001.0572;01490 P001.0524;02075 P001.0532;02315 P001.0526;02575 P001.0573;02829 P001.0528;03132 P001.0534;03378 P001.0530"
 
 theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
 
@@ -363,9 +364,9 @@ def pattern15 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 1), (0, 3), #[0, 1, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00338 (by decide +kernel))
 
-def row15 : WeightedRow := ⟨mkRat (-2770503) 67108864, #[(⟨4, 15, 0, 2, #[0, 1, 0, 0]⟩, 1), (⟨4, 15, 0, 2, #[0, 1, 1, 0]⟩, -1), (⟨5, 59, 1, 3, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 63, 1, 3, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 187, 0, 3, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 191, 0, 3, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 221, 2, 3, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 223, 2, 3, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 254, 1, 3, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 255, 1, 3, #[0, 0, 1, 0, 0]⟩, -1)]⟩
+noncomputable def row15 : WeightedRow := ⟨mkRat (-2770503) 67108864, degreeTerms% "00338 1;00341 -1;01189 -1;01563 -1;02075 -1;02315 -1;02642 -1;02946 -1;03132 -1;03378 -1"⟩
 
-noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00341, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v01189, EN.Certificate.DegreeTransfer.P001.m0535), (EN.Certificate.SharedKeys.v01563, EN.Certificate.DegreeTransfer.P001.m0525), (EN.Certificate.SharedKeys.v02075, EN.Certificate.DegreeTransfer.P001.m0532), (EN.Certificate.SharedKeys.v02315, EN.Certificate.DegreeTransfer.P001.m0526), (EN.Certificate.SharedKeys.v02642, EN.Certificate.DegreeTransfer.P001.m0536), (EN.Certificate.SharedKeys.v02946, EN.Certificate.DegreeTransfer.P001.m0570), (EN.Certificate.SharedKeys.v03132, EN.Certificate.DegreeTransfer.P001.m0534), (EN.Certificate.SharedKeys.v03378, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00341 P001.0481;01189 P001.0535;01563 P001.0525;02075 P001.0532;02315 P001.0526;02642 P001.0536;02946 P001.0570;03132 P001.0534;03378 P001.0530"
 
 theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
 
@@ -380,7 +381,7 @@ theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
   replayDegreeOK_zero H w D hD pattern15 sizeOK15 2 row15
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK15)
 
-def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7, row8, row9, row10, row11, row12, row13, row14, row15]
+noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7, row8, row9, row10, row11, row12, row13, row14, row15]
 
 theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
@@ -426,9 +427,9 @@ def pattern0 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 1), (0, 3), #[0, 1, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00338 (by decide +kernel))
 
-def row0 : WeightedRow := ⟨mkRat (2189601) 67108864, #[(⟨4, 15, 0, 2, #[0, 1, 0, 0]⟩, 1), (⟨4, 15, 0, 2, #[0, 1, 0, 1]⟩, -1), (⟨5, 185, 0, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 207, 0, 1, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 221, 0, 2, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 223, 0, 2, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 221, 2, 3, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 223, 2, 3, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 254, 1, 3, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 255, 1, 3, #[0, 0, 1, 0, 0]⟩, -1)]⟩
+noncomputable def row0 : WeightedRow := ⟨mkRat (2189601) 67108864, degreeTerms% "00338 1;00339 -1;01870 -1;02440 -1;02575 -1;02829 -1;02642 -1;02946 -1;03132 -1;03378 -1"⟩
 
-noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00339, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v01870, EN.Certificate.DegreeTransfer.P001.m0537), (EN.Certificate.SharedKeys.v02440, EN.Certificate.DegreeTransfer.P001.m0577), (EN.Certificate.SharedKeys.v02575, EN.Certificate.DegreeTransfer.P001.m0573), (EN.Certificate.SharedKeys.v02829, EN.Certificate.DegreeTransfer.P001.m0528), (EN.Certificate.SharedKeys.v02642, EN.Certificate.DegreeTransfer.P001.m0536), (EN.Certificate.SharedKeys.v02946, EN.Certificate.DegreeTransfer.P001.m0570), (EN.Certificate.SharedKeys.v03132, EN.Certificate.DegreeTransfer.P001.m0534), (EN.Certificate.SharedKeys.v03378, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00339 P001.0481;01870 P001.0537;02440 P001.0577;02575 P001.0573;02829 P001.0528;02642 P001.0536;02946 P001.0570;03132 P001.0534;03378 P001.0530"
 
 theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
 
@@ -447,9 +448,9 @@ def pattern1 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 1), (0, 4), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01141 (by decide +kernel))
 
-def row1 : WeightedRow := ⟨mkRat (-178329) 67108864, #[(⟨5, 59, 0, 3, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 0, 3, #[1, 0, 0, 0, 0]⟩, -1), (⟨6, 123, 0, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 247, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 695, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 759, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 701, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 761, 0, 5, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 0, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 0, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 0, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 0, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1915, 0, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 5, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 5, 8, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row1 : WeightedRow := ⟨mkRat (-178329) 67108864, degreeTerms% "01141 1;01156 -1;03979 -1;04266 -1;05234 -1;05895 -1;05511 -1;06424 -1;08357 -1;08928 -1;06087 -1;06438 -1;08691 -1;08949 -1;09624 -1;10226 -1;10635 -1;10884 -1"⟩
 
-noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01156, EN.Certificate.DegreeTransfer.P002.m0680), (EN.Certificate.SharedKeys.v03979, EN.Certificate.DegreeTransfer.P002.m0652), (EN.Certificate.SharedKeys.v04266, EN.Certificate.DegreeTransfer.P002.m0653), (EN.Certificate.SharedKeys.v05234, EN.Certificate.DegreeTransfer.P002.m0654), (EN.Certificate.SharedKeys.v05895, EN.Certificate.DegreeTransfer.P002.m0655), (EN.Certificate.SharedKeys.v05511, EN.Certificate.DegreeTransfer.P002.m0656), (EN.Certificate.SharedKeys.v06424, EN.Certificate.DegreeTransfer.P002.m0657), (EN.Certificate.SharedKeys.v08357, EN.Certificate.DegreeTransfer.P002.m0658), (EN.Certificate.SharedKeys.v08928, EN.Certificate.DegreeTransfer.P002.m0659), (EN.Certificate.SharedKeys.v06087, EN.Certificate.DegreeTransfer.P002.m0660), (EN.Certificate.SharedKeys.v06438, EN.Certificate.DegreeTransfer.P002.m0661), (EN.Certificate.SharedKeys.v08691, EN.Certificate.DegreeTransfer.P002.m0662), (EN.Certificate.SharedKeys.v08949, EN.Certificate.DegreeTransfer.P002.m0663), (EN.Certificate.SharedKeys.v09624, EN.Certificate.DegreeTransfer.P002.m0664), (EN.Certificate.SharedKeys.v10226, EN.Certificate.DegreeTransfer.P002.m0665), (EN.Certificate.SharedKeys.v10635, EN.Certificate.DegreeTransfer.P002.m0666), (EN.Certificate.SharedKeys.v10884, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01156 P002.0680;03979 P002.0652;04266 P002.0653;05234 P002.0654;05895 P002.0655;05511 P002.0656;06424 P002.0657;08357 P002.0658;08928 P002.0659;06087 P002.0660;06438 P002.0661;08691 P002.0662;08949 P002.0663;09624 P002.0664;10226 P002.0665;10635 P002.0666;10884 P002.0667"
 
 theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
 
@@ -468,9 +469,9 @@ def pattern2 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 1), (0, 4), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01141 (by decide +kernel))
 
-def row2 : WeightedRow := ⟨mkRat (1479089) 67108864, #[(⟨5, 59, 0, 3, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 0, 3, #[0, 1, 0, 0, 0]⟩, -1), (⟨6, 123, 0, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 247, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 695, 0, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 759, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 761, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 701, 0, 5, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 0, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 0, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 0, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 0, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1915, 0, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 5, 10, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 5, 8, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row2 : WeightedRow := ⟨mkRat (1479089) 67108864, degreeTerms% "01141 1;01151 -1;03992 -1;04266 -1;05248 -1;05895 -1;06081 -1;06424 -1;08670 -1;08928 -1;05518 -1;06438 -1;08371 -1;08949 -1;09638 -1;10226 -1;10649 -1;10884 -1"⟩
 
-noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01151, EN.Certificate.DegreeTransfer.P002.m0680), (EN.Certificate.SharedKeys.v03992, EN.Certificate.DegreeTransfer.P002.m0681), (EN.Certificate.SharedKeys.v04266, EN.Certificate.DegreeTransfer.P002.m0653), (EN.Certificate.SharedKeys.v05248, EN.Certificate.DegreeTransfer.P002.m0669), (EN.Certificate.SharedKeys.v05895, EN.Certificate.DegreeTransfer.P002.m0655), (EN.Certificate.SharedKeys.v06081, EN.Certificate.DegreeTransfer.P002.m0677), (EN.Certificate.SharedKeys.v06424, EN.Certificate.DegreeTransfer.P002.m0657), (EN.Certificate.SharedKeys.v08670, EN.Certificate.DegreeTransfer.P002.m0671), (EN.Certificate.SharedKeys.v08928, EN.Certificate.DegreeTransfer.P002.m0659), (EN.Certificate.SharedKeys.v05518, EN.Certificate.DegreeTransfer.P002.m0682), (EN.Certificate.SharedKeys.v06438, EN.Certificate.DegreeTransfer.P002.m0661), (EN.Certificate.SharedKeys.v08371, EN.Certificate.DegreeTransfer.P002.m0673), (EN.Certificate.SharedKeys.v08949, EN.Certificate.DegreeTransfer.P002.m0663), (EN.Certificate.SharedKeys.v09638, EN.Certificate.DegreeTransfer.P002.m0679), (EN.Certificate.SharedKeys.v10226, EN.Certificate.DegreeTransfer.P002.m0665), (EN.Certificate.SharedKeys.v10649, EN.Certificate.DegreeTransfer.P002.m0675), (EN.Certificate.SharedKeys.v10884, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01151 P002.0680;03992 P002.0681;04266 P002.0653;05248 P002.0669;05895 P002.0655;06081 P002.0677;06424 P002.0657;08670 P002.0671;08928 P002.0659;05518 P002.0682;06438 P002.0661;08371 P002.0673;08949 P002.0663;09638 P002.0679;10226 P002.0665;10649 P002.0675;10884 P002.0667"
 
 theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
 
@@ -489,9 +490,9 @@ def pattern3 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 1), (0, 4), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01141 (by decide +kernel))
 
-def row3 : WeightedRow := ⟨mkRat (-2697807) 33554432, #[(⟨5, 59, 0, 3, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 0, 3, #[0, 0, 1, 0, 0]⟩, -1), (⟨6, 691, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 695, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 695, 0, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 759, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1749, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1749, 0, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 0, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 0, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 0, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 5, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 5, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 5, 10, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 5, 8, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row3 : WeightedRow := ⟨mkRat (-2697807) 33554432, degreeTerms% "01141 1;01147 -1;04914 -1;05234 -1;05248 -1;05895 -1;08239 -1;08357 -1;08670 -1;08928 -1;08253 -1;08691 -1;08371 -1;08949 -1;10366 -1;10635 -1;10649 -1;10884 -1"⟩
 
-noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01147, EN.Certificate.DegreeTransfer.P002.m0680), (EN.Certificate.SharedKeys.v04914, EN.Certificate.DegreeTransfer.P002.m0668), (EN.Certificate.SharedKeys.v05234, EN.Certificate.DegreeTransfer.P002.m0654), (EN.Certificate.SharedKeys.v05248, EN.Certificate.DegreeTransfer.P002.m0669), (EN.Certificate.SharedKeys.v05895, EN.Certificate.DegreeTransfer.P002.m0655), (EN.Certificate.SharedKeys.v08239, EN.Certificate.DegreeTransfer.P002.m0670), (EN.Certificate.SharedKeys.v08357, EN.Certificate.DegreeTransfer.P002.m0658), (EN.Certificate.SharedKeys.v08670, EN.Certificate.DegreeTransfer.P002.m0671), (EN.Certificate.SharedKeys.v08928, EN.Certificate.DegreeTransfer.P002.m0659), (EN.Certificate.SharedKeys.v08253, EN.Certificate.DegreeTransfer.P002.m0672), (EN.Certificate.SharedKeys.v08691, EN.Certificate.DegreeTransfer.P002.m0662), (EN.Certificate.SharedKeys.v08371, EN.Certificate.DegreeTransfer.P002.m0673), (EN.Certificate.SharedKeys.v08949, EN.Certificate.DegreeTransfer.P002.m0663), (EN.Certificate.SharedKeys.v10366, EN.Certificate.DegreeTransfer.P002.m0674), (EN.Certificate.SharedKeys.v10635, EN.Certificate.DegreeTransfer.P002.m0666), (EN.Certificate.SharedKeys.v10649, EN.Certificate.DegreeTransfer.P002.m0675), (EN.Certificate.SharedKeys.v10884, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01147 P002.0680;04914 P002.0668;05234 P002.0654;05248 P002.0669;05895 P002.0655;08239 P002.0670;08357 P002.0658;08670 P002.0671;08928 P002.0659;08253 P002.0672;08691 P002.0662;08371 P002.0673;08949 P002.0663;10366 P002.0674;10635 P002.0666;10649 P002.0675;10884 P002.0667"
 
 theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
 
@@ -510,9 +511,9 @@ def pattern4 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 1), (0, 4), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01141 (by decide +kernel))
 
-def row4 : WeightedRow := ⟨mkRat (1736383) 16777216, #[(⟨5, 59, 0, 3, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 0, 3, #[0, 0, 0, 1, 0]⟩, -1), (⟨6, 694, 1, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 701, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 761, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1749, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 0, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 0, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 0, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1915, 0, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 5, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 5, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 5, 10, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 5, 8, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row4 : WeightedRow := ⟨mkRat (1736383) 16777216, degreeTerms% "01141 1;01144 -1;05080 -1;05511 -1;06081 -1;06424 -1;08239 -1;08357 -1;08670 -1;08928 -1;09513 -1;09624 -1;09638 -1;10226 -1;10366 -1;10635 -1;10649 -1;10884 -1"⟩
 
-noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01144, EN.Certificate.DegreeTransfer.P002.m0680), (EN.Certificate.SharedKeys.v05080, EN.Certificate.DegreeTransfer.P002.m0676), (EN.Certificate.SharedKeys.v05511, EN.Certificate.DegreeTransfer.P002.m0656), (EN.Certificate.SharedKeys.v06081, EN.Certificate.DegreeTransfer.P002.m0677), (EN.Certificate.SharedKeys.v06424, EN.Certificate.DegreeTransfer.P002.m0657), (EN.Certificate.SharedKeys.v08239, EN.Certificate.DegreeTransfer.P002.m0670), (EN.Certificate.SharedKeys.v08357, EN.Certificate.DegreeTransfer.P002.m0658), (EN.Certificate.SharedKeys.v08670, EN.Certificate.DegreeTransfer.P002.m0671), (EN.Certificate.SharedKeys.v08928, EN.Certificate.DegreeTransfer.P002.m0659), (EN.Certificate.SharedKeys.v09513, EN.Certificate.DegreeTransfer.P002.m0678), (EN.Certificate.SharedKeys.v09624, EN.Certificate.DegreeTransfer.P002.m0664), (EN.Certificate.SharedKeys.v09638, EN.Certificate.DegreeTransfer.P002.m0679), (EN.Certificate.SharedKeys.v10226, EN.Certificate.DegreeTransfer.P002.m0665), (EN.Certificate.SharedKeys.v10366, EN.Certificate.DegreeTransfer.P002.m0674), (EN.Certificate.SharedKeys.v10635, EN.Certificate.DegreeTransfer.P002.m0666), (EN.Certificate.SharedKeys.v10649, EN.Certificate.DegreeTransfer.P002.m0675), (EN.Certificate.SharedKeys.v10884, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01144 P002.0680;05080 P002.0676;05511 P002.0656;06081 P002.0677;06424 P002.0657;08239 P002.0670;08357 P002.0658;08670 P002.0671;08928 P002.0659;09513 P002.0678;09624 P002.0664;09638 P002.0679;10226 P002.0665;10366 P002.0674;10635 P002.0666;10649 P002.0675;10884 P002.0667"
 
 theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
 
@@ -531,9 +532,9 @@ def pattern5 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 1), (0, 4), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01141 (by decide +kernel))
 
-def row5 : WeightedRow := ⟨mkRat (2412501) 33554432, #[(⟨5, 59, 0, 3, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 0, 3, #[0, 0, 0, 0, 1]⟩, -1), (⟨6, 694, 1, 5, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 761, 0, 5, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 701, 0, 5, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 0, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1749, 0, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 0, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 0, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 0, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 0, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 0, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 0, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1915, 0, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 5, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 5, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 5, 10, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 5, 8, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row5 : WeightedRow := ⟨mkRat (2412501) 33554432, degreeTerms% "01141 1;01142 -1;05087 -1;06087 -1;05518 -1;06438 -1;08253 -1;08691 -1;08371 -1;08949 -1;09513 -1;09624 -1;09638 -1;10226 -1;10366 -1;10635 -1;10649 -1;10884 -1"⟩
 
-noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01142, EN.Certificate.DegreeTransfer.P002.m0680), (EN.Certificate.SharedKeys.v05087, EN.Certificate.DegreeTransfer.P002.m0683), (EN.Certificate.SharedKeys.v06087, EN.Certificate.DegreeTransfer.P002.m0660), (EN.Certificate.SharedKeys.v05518, EN.Certificate.DegreeTransfer.P002.m0682), (EN.Certificate.SharedKeys.v06438, EN.Certificate.DegreeTransfer.P002.m0661), (EN.Certificate.SharedKeys.v08253, EN.Certificate.DegreeTransfer.P002.m0672), (EN.Certificate.SharedKeys.v08691, EN.Certificate.DegreeTransfer.P002.m0662), (EN.Certificate.SharedKeys.v08371, EN.Certificate.DegreeTransfer.P002.m0673), (EN.Certificate.SharedKeys.v08949, EN.Certificate.DegreeTransfer.P002.m0663), (EN.Certificate.SharedKeys.v09513, EN.Certificate.DegreeTransfer.P002.m0678), (EN.Certificate.SharedKeys.v09624, EN.Certificate.DegreeTransfer.P002.m0664), (EN.Certificate.SharedKeys.v09638, EN.Certificate.DegreeTransfer.P002.m0679), (EN.Certificate.SharedKeys.v10226, EN.Certificate.DegreeTransfer.P002.m0665), (EN.Certificate.SharedKeys.v10366, EN.Certificate.DegreeTransfer.P002.m0674), (EN.Certificate.SharedKeys.v10635, EN.Certificate.DegreeTransfer.P002.m0666), (EN.Certificate.SharedKeys.v10649, EN.Certificate.DegreeTransfer.P002.m0675), (EN.Certificate.SharedKeys.v10884, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01142 P002.0680;05087 P002.0683;06087 P002.0660;05518 P002.0682;06438 P002.0661;08253 P002.0672;08691 P002.0662;08371 P002.0673;08949 P002.0663;09513 P002.0678;09624 P002.0664;09638 P002.0679;10226 P002.0665;10366 P002.0674;10635 P002.0666;10649 P002.0675;10884 P002.0667"
 
 theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
 
@@ -552,9 +553,9 @@ def pattern6 : Pattern :=
   DegreeReuse.fromVerified 1 ⟨7, (0, 1), (0, 1), #[0, 1, 1]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00075 (by decide +kernel))
 
-def row6 : WeightedRow := ⟨mkRat (-447331) 16777216, #[(⟨3, 7, 0, 0, #[0, 1, 1]⟩, 1), (⟨3, 7, 0, 0, #[0, 2, 1]⟩, -1), (⟨4, 15, 0, 0, #[1, 0, 1, 0]⟩, -1), (⟨4, 31, 1, 1, #[1, 1, 0, 0]⟩, -1), (⟨4, 31, 0, 0, #[0, 1, 0, 1]⟩, -1), (⟨4, 63, 0, 0, #[0, 1, 0, 1]⟩, -1)]⟩
+noncomputable def row6 : WeightedRow := ⟨mkRat (-447331) 16777216, degreeTerms% "00075 1;00079 -1;00292 -1;00601 -1;00531 -1;00684 -1"⟩
 
-noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00079, EN.Certificate.DegreeTransfer.P001.m0443), (EN.Certificate.SharedKeys.v00292, EN.Certificate.DegreeTransfer.P001.m0477), (EN.Certificate.SharedKeys.v00531, EN.Certificate.DegreeTransfer.P001.m0604), (EN.Certificate.SharedKeys.v00601, EN.Certificate.DegreeTransfer.P001.m0479), (EN.Certificate.SharedKeys.v00684, EN.Certificate.DegreeTransfer.P001.m0602)]
+noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00079 P001.0443;00292 P001.0477;00531 P001.0604;00601 P001.0479;00684 P001.0602"
 
 theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
 
@@ -573,9 +574,9 @@ def pattern7 : Pattern :=
   DegreeReuse.fromVerified 1 ⟨7, (0, 1), (0, 1), #[0, 1, 1]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00075 (by decide +kernel))
 
-def row7 : WeightedRow := ⟨mkRat (-1270765) 67108864, #[(⟨3, 7, 0, 0, #[0, 1, 1]⟩, 1), (⟨3, 7, 0, 0, #[0, 1, 2]⟩, -1), (⟨4, 15, 3, 3, #[1, 0, 1, 0]⟩, -1), (⟨4, 31, 1, 1, #[1, 1, 0, 0]⟩, -1), (⟨4, 31, 1, 1, #[0, 1, 1, 0]⟩, -1), (⟨4, 63, 0, 0, #[0, 1, 0, 1]⟩, -1)]⟩
+noncomputable def row7 : WeightedRow := ⟨mkRat (-1270765) 67108864, degreeTerms% "00075 1;00076 -1;00462 -1;00601 -1;00588 -1;00684 -1"⟩
 
-noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00076, EN.Certificate.DegreeTransfer.P001.m0443), (EN.Certificate.SharedKeys.v00462, EN.Certificate.DegreeTransfer.P001.m0483), (EN.Certificate.SharedKeys.v00588, EN.Certificate.DegreeTransfer.P001.m0482), (EN.Certificate.SharedKeys.v00601, EN.Certificate.DegreeTransfer.P001.m0479), (EN.Certificate.SharedKeys.v00684, EN.Certificate.DegreeTransfer.P001.m0602)]
+noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00076 P001.0443;00462 P001.0483;00588 P001.0482;00601 P001.0479;00684 P001.0602"
 
 theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
 
@@ -594,9 +595,9 @@ def pattern8 : Pattern :=
   DegreeReuse.fromVerified 1 ⟨7, (0, 1), (0, 1), #[0, 1, 1]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00075 (by decide +kernel))
 
-def row8 : WeightedRow := ⟨mkRat (-2633757) 67108864, #[(⟨3, 7, 0, 0, #[0, 1, 1]⟩, 1), (⟨3, 7, 0, 0, #[1, 1, 1]⟩, -1), (⟨4, 15, 0, 0, #[0, 1, 1, 0]⟩, -1), (⟨4, 31, 0, 0, #[0, 1, 0, 1]⟩, -1), (⟨4, 31, 1, 1, #[0, 1, 1, 0]⟩, -1), (⟨4, 63, 0, 0, #[0, 1, 0, 1]⟩, -1)]⟩
+noncomputable def row8 : WeightedRow := ⟨mkRat (-2633757) 67108864, degreeTerms% "00075 1;00085 -1;00282 -1;00531 -1;00588 -1;00684 -1"⟩
 
-noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00085, EN.Certificate.DegreeTransfer.P001.m0443), (EN.Certificate.SharedKeys.v00282, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v00531, EN.Certificate.DegreeTransfer.P001.m0604), (EN.Certificate.SharedKeys.v00588, EN.Certificate.DegreeTransfer.P001.m0482), (EN.Certificate.SharedKeys.v00684, EN.Certificate.DegreeTransfer.P001.m0602)]
+noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00085 P001.0443;00282 P001.0481;00531 P001.0604;00588 P001.0482;00684 P001.0602"
 
 theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
 
@@ -615,9 +616,9 @@ def pattern9 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (1, 2), (1, 2), #[0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00450 (by decide +kernel))
 
-def row9 : WeightedRow := ⟨mkRat (-850171) 33554432, #[(⟨4, 15, 3, 3, #[0, 0, 1, 0]⟩, 1), (⟨4, 15, 3, 3, #[0, 0, 2, 0]⟩, -1), (⟨5, 59, 1, 1, #[1, 0, 0, 0, 0]⟩, -1), (⟨5, 63, 4, 4, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 187, 4, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 191, 4, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 221, 3, 3, #[1, 0, 0, 0, 0]⟩, -1), (⟨5, 223, 6, 6, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 254, 7, 7, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 255, 7, 7, #[0, 0, 0, 1, 0]⟩, -1)]⟩
+noncomputable def row9 : WeightedRow := ⟨mkRat (-850171) 33554432, degreeTerms% "00450 1;00453 -1;01177 -1;01667 -1;02208 -1;02394 -1;02732 -1;03065 -1;03265 -1;03511 -1"⟩
 
-noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00453, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v01177, EN.Certificate.DegreeTransfer.P001.m0580), (EN.Certificate.SharedKeys.v01667, EN.Certificate.DegreeTransfer.P001.m0525), (EN.Certificate.SharedKeys.v02208, EN.Certificate.DegreeTransfer.P001.m0532), (EN.Certificate.SharedKeys.v02394, EN.Certificate.DegreeTransfer.P001.m0526), (EN.Certificate.SharedKeys.v02732, EN.Certificate.DegreeTransfer.P001.m0581), (EN.Certificate.SharedKeys.v03065, EN.Certificate.DegreeTransfer.P001.m0570), (EN.Certificate.SharedKeys.v03265, EN.Certificate.DegreeTransfer.P001.m0534), (EN.Certificate.SharedKeys.v03511, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00453 P001.0481;01177 P001.0580;01667 P001.0525;02208 P001.0532;02394 P001.0526;02732 P001.0581;03065 P001.0570;03265 P001.0534;03511 P001.0530"
 
 theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
 
@@ -636,9 +637,9 @@ def pattern10 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (1, 2), (1, 2), #[0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00450 (by decide +kernel))
 
-def row10 : WeightedRow := ⟨mkRat (-405629) 67108864, #[(⟨4, 15, 3, 3, #[0, 0, 1, 0]⟩, 1), (⟨4, 15, 3, 3, #[1, 0, 1, 0]⟩, -1), (⟨5, 31, 4, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 63, 4, 4, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 63, 4, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 191, 4, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 207, 6, 6, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 223, 6, 6, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 223, 6, 6, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 255, 7, 7, #[0, 0, 0, 1, 0]⟩, -1)]⟩
+noncomputable def row10 : WeightedRow := ⟨mkRat (-405629) 67108864, degreeTerms% "00450 1;00462 -1;00989 -1;01667 -1;01663 -1;02394 -1;02494 -1;03065 -1;03056 -1;03511 -1"⟩
 
-noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00462, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v00989, EN.Certificate.DegreeTransfer.P001.m0523), (EN.Certificate.SharedKeys.v01663, EN.Certificate.DegreeTransfer.P001.m0524), (EN.Certificate.SharedKeys.v01667, EN.Certificate.DegreeTransfer.P001.m0525), (EN.Certificate.SharedKeys.v02394, EN.Certificate.DegreeTransfer.P001.m0526), (EN.Certificate.SharedKeys.v02494, EN.Certificate.DegreeTransfer.P001.m0527), (EN.Certificate.SharedKeys.v03056, EN.Certificate.DegreeTransfer.P001.m0528), (EN.Certificate.SharedKeys.v03065, EN.Certificate.DegreeTransfer.P001.m0570), (EN.Certificate.SharedKeys.v03511, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00462 P001.0481;00989 P001.0523;01663 P001.0524;01667 P001.0525;02394 P001.0526;02494 P001.0527;03056 P001.0528;03065 P001.0570;03511 P001.0530"
 
 theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
 
@@ -657,9 +658,9 @@ def pattern11 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (1, 2), (1, 2), #[0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00450 (by decide +kernel))
 
-def row11 : WeightedRow := ⟨mkRat (-473491) 67108864, #[(⟨4, 15, 3, 3, #[0, 0, 1, 0]⟩, 1), (⟨4, 15, 3, 3, #[0, 1, 1, 0]⟩, -1), (⟨5, 59, 1, 1, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 187, 4, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 63, 4, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 191, 4, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 221, 3, 3, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 254, 7, 7, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 223, 6, 6, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 255, 7, 7, #[0, 0, 0, 1, 0]⟩, -1)]⟩
+noncomputable def row11 : WeightedRow := ⟨mkRat (-473491) 67108864, degreeTerms% "00450 1;00456 -1;01168 -1;02208 -1;01663 -1;02394 -1;02718 -1;03265 -1;03056 -1;03511 -1"⟩
 
-noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00456, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v01168, EN.Certificate.DegreeTransfer.P001.m0531), (EN.Certificate.SharedKeys.v01663, EN.Certificate.DegreeTransfer.P001.m0524), (EN.Certificate.SharedKeys.v02208, EN.Certificate.DegreeTransfer.P001.m0532), (EN.Certificate.SharedKeys.v02394, EN.Certificate.DegreeTransfer.P001.m0526), (EN.Certificate.SharedKeys.v02718, EN.Certificate.DegreeTransfer.P001.m0533), (EN.Certificate.SharedKeys.v03056, EN.Certificate.DegreeTransfer.P001.m0528), (EN.Certificate.SharedKeys.v03265, EN.Certificate.DegreeTransfer.P001.m0534), (EN.Certificate.SharedKeys.v03511, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00456 P001.0481;01168 P001.0531;01663 P001.0524;02208 P001.0532;02394 P001.0526;02718 P001.0533;03056 P001.0528;03265 P001.0534;03511 P001.0530"
 
 theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
 
@@ -678,9 +679,9 @@ def pattern12 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (1, 2), (1, 2), #[0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00450 (by decide +kernel))
 
-def row12 : WeightedRow := ⟨mkRat (-3059563) 67108864, #[(⟨4, 15, 3, 3, #[0, 0, 1, 0]⟩, 1), (⟨4, 15, 3, 3, #[0, 0, 1, 1]⟩, -1), (⟨5, 185, 7, 7, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 221, 3, 3, #[1, 0, 0, 0, 0]⟩, -1), (⟨5, 207, 6, 6, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 223, 6, 6, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 221, 3, 3, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 254, 7, 7, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 223, 6, 6, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 255, 7, 7, #[0, 0, 0, 1, 0]⟩, -1)]⟩
+noncomputable def row12 : WeightedRow := ⟨mkRat (-3059563) 67108864, degreeTerms% "00450 1;00451 -1;02015 -1;02732 -1;02494 -1;03065 -1;02718 -1;03265 -1;03056 -1;03511 -1"⟩
 
-noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00451, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v02015, EN.Certificate.DegreeTransfer.P001.m0537), (EN.Certificate.SharedKeys.v02494, EN.Certificate.DegreeTransfer.P001.m0527), (EN.Certificate.SharedKeys.v02718, EN.Certificate.DegreeTransfer.P001.m0533), (EN.Certificate.SharedKeys.v03056, EN.Certificate.DegreeTransfer.P001.m0528), (EN.Certificate.SharedKeys.v02732, EN.Certificate.DegreeTransfer.P001.m0581), (EN.Certificate.SharedKeys.v03065, EN.Certificate.DegreeTransfer.P001.m0570), (EN.Certificate.SharedKeys.v03265, EN.Certificate.DegreeTransfer.P001.m0534), (EN.Certificate.SharedKeys.v03511, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00451 P001.0481;02015 P001.0537;02494 P001.0527;02718 P001.0533;03056 P001.0528;02732 P001.0581;03065 P001.0570;03265 P001.0534;03511 P001.0530"
 
 theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
 
@@ -699,9 +700,9 @@ def pattern13 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 1), (0, 1), #[0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00273 (by decide +kernel))
 
-def row13 : WeightedRow := ⟨mkRat (-441875) 16777216, #[(⟨4, 15, 0, 0, #[0, 0, 1, 0]⟩, 1), (⟨4, 15, 0, 0, #[1, 0, 1, 0]⟩, -1), (⟨5, 31, 0, 0, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 63, 1, 1, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 63, 0, 0, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 191, 0, 0, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 207, 0, 0, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 223, 2, 2, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 223, 0, 0, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 255, 1, 1, #[0, 0, 0, 1, 0]⟩, -1)]⟩
+noncomputable def row13 : WeightedRow := ⟨mkRat (-441875) 16777216, degreeTerms% "00273 1;00292 -1;00880 -1;01530 -1;01449 -1;02279 -1;02421 -1;02930 -1;02786 -1;03338 -1"⟩
 
-noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00292, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v00880, EN.Certificate.DegreeTransfer.P001.m0523), (EN.Certificate.SharedKeys.v01449, EN.Certificate.DegreeTransfer.P002.m0684), (EN.Certificate.SharedKeys.v01530, EN.Certificate.DegreeTransfer.P001.m0525), (EN.Certificate.SharedKeys.v02279, EN.Certificate.DegreeTransfer.P002.m0685), (EN.Certificate.SharedKeys.v02421, EN.Certificate.DegreeTransfer.P001.m0527), (EN.Certificate.SharedKeys.v02786, EN.Certificate.DegreeTransfer.P001.m0528), (EN.Certificate.SharedKeys.v02930, EN.Certificate.DegreeTransfer.P001.m0529), (EN.Certificate.SharedKeys.v03338, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00292 P001.0481;00880 P001.0523;01449 P002.0684;01530 P001.0525;02279 P002.0685;02421 P001.0527;02786 P001.0528;02930 P001.0529;03338 P001.0530"
 
 theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
 
@@ -720,9 +721,9 @@ def pattern14 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 1), (0, 1), #[0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00273 (by decide +kernel))
 
-def row14 : WeightedRow := ⟨mkRat (-880619) 67108864, #[(⟨4, 15, 0, 0, #[0, 0, 1, 0]⟩, 1), (⟨4, 15, 0, 0, #[0, 0, 2, 0]⟩, -1), (⟨5, 59, 1, 1, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 63, 1, 1, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 187, 0, 0, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 191, 0, 0, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 221, 3, 3, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 223, 2, 2, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 254, 1, 1, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 255, 1, 1, #[0, 0, 0, 1, 0]⟩, -1)]⟩
+noncomputable def row14 : WeightedRow := ⟨mkRat (-880619) 67108864, degreeTerms% "00273 1;00276 -1;01172 -1;01530 -1;02034 -1;02279 -1;02727 -1;02930 -1;03092 -1;03338 -1"⟩
 
-noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00276, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v01172, EN.Certificate.DegreeTransfer.P001.m0535), (EN.Certificate.SharedKeys.v01530, EN.Certificate.DegreeTransfer.P001.m0525), (EN.Certificate.SharedKeys.v02034, EN.Certificate.DegreeTransfer.P001.m0532), (EN.Certificate.SharedKeys.v02279, EN.Certificate.DegreeTransfer.P002.m0685), (EN.Certificate.SharedKeys.v02727, EN.Certificate.DegreeTransfer.P001.m0536), (EN.Certificate.SharedKeys.v02930, EN.Certificate.DegreeTransfer.P001.m0529), (EN.Certificate.SharedKeys.v03092, EN.Certificate.DegreeTransfer.P001.m0534), (EN.Certificate.SharedKeys.v03338, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00276 P001.0481;01172 P001.0535;01530 P001.0525;02034 P001.0532;02279 P002.0685;02727 P001.0536;02930 P001.0529;03092 P001.0534;03338 P001.0530"
 
 theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
 
@@ -741,9 +742,9 @@ def pattern15 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 1), (0, 1), #[0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00273 (by decide +kernel))
 
-def row15 : WeightedRow := ⟨mkRat (297797) 16777216, #[(⟨4, 15, 0, 0, #[0, 0, 1, 0]⟩, 1), (⟨4, 15, 0, 0, #[0, 1, 1, 0]⟩, -1), (⟨5, 59, 0, 0, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 63, 0, 0, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 187, 0, 0, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 191, 0, 0, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 221, 0, 0, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 223, 0, 0, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 254, 1, 1, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 255, 1, 1, #[0, 0, 0, 1, 0]⟩, -1)]⟩
+noncomputable def row15 : WeightedRow := ⟨mkRat (297797) 16777216, degreeTerms% "00273 1;00282 -1;01111 -1;01449 -1;02034 -1;02279 -1;02553 -1;02786 -1;03092 -1;03338 -1"⟩
 
-noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00282, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v01111, EN.Certificate.DegreeTransfer.P001.m0572), (EN.Certificate.SharedKeys.v01449, EN.Certificate.DegreeTransfer.P002.m0684), (EN.Certificate.SharedKeys.v02034, EN.Certificate.DegreeTransfer.P001.m0532), (EN.Certificate.SharedKeys.v02279, EN.Certificate.DegreeTransfer.P002.m0685), (EN.Certificate.SharedKeys.v02553, EN.Certificate.DegreeTransfer.P001.m0573), (EN.Certificate.SharedKeys.v02786, EN.Certificate.DegreeTransfer.P001.m0528), (EN.Certificate.SharedKeys.v03092, EN.Certificate.DegreeTransfer.P001.m0534), (EN.Certificate.SharedKeys.v03338, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00282 P001.0481;01111 P001.0572;01449 P002.0684;02034 P001.0532;02279 P002.0685;02553 P001.0573;02786 P001.0528;03092 P001.0534;03338 P001.0530"
 
 theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
 
@@ -758,7 +759,7 @@ theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
   replayDegreeOK_zero H w D hD pattern15 sizeOK15 1 row15
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK15)
 
-def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7, row8, row9, row10, row11, row12, row13, row14, row15]
+noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7, row8, row9, row10, row11, row12, row13, row14, row15]
 
 theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
@@ -804,9 +805,9 @@ def pattern0 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 1), (0, 1), #[0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00273 (by decide +kernel))
 
-def row0 : WeightedRow := ⟨mkRat (301697) 67108864, #[(⟨4, 15, 0, 0, #[0, 0, 1, 0]⟩, 1), (⟨4, 15, 0, 0, #[0, 0, 1, 1]⟩, -1), (⟨5, 185, 4, 4, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 207, 0, 0, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 221, 3, 3, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 223, 2, 2, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 221, 0, 0, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 223, 0, 0, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 254, 1, 1, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 255, 1, 1, #[0, 0, 0, 1, 0]⟩, -1)]⟩
+noncomputable def row0 : WeightedRow := ⟨mkRat (301697) 67108864, degreeTerms% "00273 1;00274 -1;01957 -1;02421 -1;02727 -1;02930 -1;02553 -1;02786 -1;03092 -1;03338 -1"⟩
 
-noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00274, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v01957, EN.Certificate.DegreeTransfer.P001.m0537), (EN.Certificate.SharedKeys.v02421, EN.Certificate.DegreeTransfer.P001.m0527), (EN.Certificate.SharedKeys.v02553, EN.Certificate.DegreeTransfer.P001.m0573), (EN.Certificate.SharedKeys.v02786, EN.Certificate.DegreeTransfer.P001.m0528), (EN.Certificate.SharedKeys.v02727, EN.Certificate.DegreeTransfer.P001.m0536), (EN.Certificate.SharedKeys.v02930, EN.Certificate.DegreeTransfer.P001.m0529), (EN.Certificate.SharedKeys.v03092, EN.Certificate.DegreeTransfer.P001.m0534), (EN.Certificate.SharedKeys.v03338, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00274 P001.0481;01957 P001.0537;02421 P001.0527;02553 P001.0573;02786 P001.0528;02727 P001.0536;02930 P001.0529;03092 P001.0534;03338 P001.0530"
 
 theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
 
@@ -825,9 +826,9 @@ def pattern1 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 2), (0, 2), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01162 (by decide +kernel))
 
-def row1 : WeightedRow := ⟨mkRat (-2715135) 67108864, #[(⟨5, 59, 1, 1, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 1, 1, #[1, 0, 0, 0, 0]⟩, -1), (⟨6, 123, 1, 1, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 247, 1, 1, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 695, 1, 1, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 759, 1, 1, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 701, 3, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 3, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 2, 2, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 2, 2, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 761, 7, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 7, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 6, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 6, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 3, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1915, 3, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 6, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 6, 6, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row1 : WeightedRow := ⟨mkRat (-2715135) 67108864, degreeTerms% "01162 1;01177 -1;03998 -1;04272 -1;05262 -1;05905 -1;05581 -1;06508 -1;08392 -1;08970 -1;06189 -1;06634 -1;08838 -1;09048 -1;09666 -1;10247 -1;10656 -1;10891 -1"⟩
 
-noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01177, EN.Certificate.DegreeTransfer.P002.m0680), (EN.Certificate.SharedKeys.v03998, EN.Certificate.DegreeTransfer.P002.m0652), (EN.Certificate.SharedKeys.v04272, EN.Certificate.DegreeTransfer.P002.m0653), (EN.Certificate.SharedKeys.v05262, EN.Certificate.DegreeTransfer.P002.m0654), (EN.Certificate.SharedKeys.v05905, EN.Certificate.DegreeTransfer.P002.m0655), (EN.Certificate.SharedKeys.v05581, EN.Certificate.DegreeTransfer.P002.m0656), (EN.Certificate.SharedKeys.v06508, EN.Certificate.DegreeTransfer.P002.m0657), (EN.Certificate.SharedKeys.v08392, EN.Certificate.DegreeTransfer.P002.m0658), (EN.Certificate.SharedKeys.v08970, EN.Certificate.DegreeTransfer.P002.m0659), (EN.Certificate.SharedKeys.v06189, EN.Certificate.DegreeTransfer.P002.m0660), (EN.Certificate.SharedKeys.v06634, EN.Certificate.DegreeTransfer.P002.m0661), (EN.Certificate.SharedKeys.v08838, EN.Certificate.DegreeTransfer.P002.m0662), (EN.Certificate.SharedKeys.v09048, EN.Certificate.DegreeTransfer.P002.m0663), (EN.Certificate.SharedKeys.v09666, EN.Certificate.DegreeTransfer.P002.m0686), (EN.Certificate.SharedKeys.v10247, EN.Certificate.DegreeTransfer.P002.m0687), (EN.Certificate.SharedKeys.v10656, EN.Certificate.DegreeTransfer.P002.m0666), (EN.Certificate.SharedKeys.v10891, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01177 P002.0680;03998 P002.0652;04272 P002.0653;05262 P002.0654;05905 P002.0655;05581 P002.0656;06508 P002.0657;08392 P002.0658;08970 P002.0659;06189 P002.0660;06634 P002.0661;08838 P002.0662;09048 P002.0663;09666 P002.0686;10247 P002.0687;10656 P002.0666;10891 P002.0667"
 
 theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
 
@@ -846,9 +847,9 @@ def pattern2 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 2), (0, 2), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01162 (by decide +kernel))
 
-def row2 : WeightedRow := ⟨mkRat (-1467471) 67108864, #[(⟨5, 59, 1, 1, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 1, 1, #[0, 1, 0, 0, 0]⟩, -1), (⟨6, 123, 5, 5, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 247, 1, 1, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 695, 5, 5, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 759, 1, 1, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 761, 3, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 3, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 2, 2, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 2, 2, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 701, 7, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 7, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 6, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 6, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 8, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1915, 3, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 9, 9, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 6, 6, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row2 : WeightedRow := ⟨mkRat (-1467471) 67108864, degreeTerms% "01162 1;01172 -1;04050 -1;04272 -1;05367 -1;05905 -1;06106 -1;06508 -1;08712 -1;08970 -1;05665 -1;06634 -1;08438 -1;09048 -1;09732 -1;10247 -1;10705 -1;10891 -1"⟩
 
-noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01172, EN.Certificate.DegreeTransfer.P002.m0680), (EN.Certificate.SharedKeys.v04050, EN.Certificate.DegreeTransfer.P002.m0681), (EN.Certificate.SharedKeys.v04272, EN.Certificate.DegreeTransfer.P002.m0653), (EN.Certificate.SharedKeys.v05367, EN.Certificate.DegreeTransfer.P002.m0669), (EN.Certificate.SharedKeys.v05905, EN.Certificate.DegreeTransfer.P002.m0655), (EN.Certificate.SharedKeys.v06106, EN.Certificate.DegreeTransfer.P002.m0677), (EN.Certificate.SharedKeys.v06508, EN.Certificate.DegreeTransfer.P002.m0657), (EN.Certificate.SharedKeys.v08712, EN.Certificate.DegreeTransfer.P002.m0671), (EN.Certificate.SharedKeys.v08970, EN.Certificate.DegreeTransfer.P002.m0659), (EN.Certificate.SharedKeys.v05665, EN.Certificate.DegreeTransfer.P002.m0682), (EN.Certificate.SharedKeys.v06634, EN.Certificate.DegreeTransfer.P002.m0661), (EN.Certificate.SharedKeys.v08438, EN.Certificate.DegreeTransfer.P002.m0673), (EN.Certificate.SharedKeys.v09048, EN.Certificate.DegreeTransfer.P002.m0663), (EN.Certificate.SharedKeys.v09732, EN.Certificate.DegreeTransfer.P002.m0679), (EN.Certificate.SharedKeys.v10247, EN.Certificate.DegreeTransfer.P002.m0687), (EN.Certificate.SharedKeys.v10705, EN.Certificate.DegreeTransfer.P002.m0675), (EN.Certificate.SharedKeys.v10891, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01172 P002.0680;04050 P002.0681;04272 P002.0653;05367 P002.0669;05905 P002.0655;06106 P002.0677;06508 P002.0657;08712 P002.0671;08970 P002.0659;05665 P002.0682;06634 P002.0661;08438 P002.0673;09048 P002.0663;09732 P002.0679;10247 P002.0687;10705 P002.0675;10891 P002.0667"
 
 theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
 
@@ -867,9 +868,9 @@ def pattern3 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 2), (0, 2), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01162 (by decide +kernel))
 
-def row3 : WeightedRow := ⟨mkRat (-641753) 33554432, #[(⟨5, 59, 1, 1, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 1, 1, #[0, 0, 1, 0, 0]⟩, -1), (⟨6, 691, 0, 0, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 695, 1, 1, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 695, 5, 5, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 759, 1, 1, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1749, 0, 0, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 2, 2, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 2, 2, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 2, 2, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1749, 6, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 6, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 6, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 6, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 6, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 6, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 9, 9, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 6, 6, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row3 : WeightedRow := ⟨mkRat (-641753) 33554432, degreeTerms% "01162 1;01168 -1;04904 -1;05262 -1;05367 -1;05905 -1;08227 -1;08392 -1;08712 -1;08970 -1;08296 -1;08838 -1;08438 -1;09048 -1;10373 -1;10656 -1;10705 -1;10891 -1"⟩
 
-noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01168, EN.Certificate.DegreeTransfer.P002.m0680), (EN.Certificate.SharedKeys.v04904, EN.Certificate.DegreeTransfer.P002.m0688), (EN.Certificate.SharedKeys.v05262, EN.Certificate.DegreeTransfer.P002.m0654), (EN.Certificate.SharedKeys.v05367, EN.Certificate.DegreeTransfer.P002.m0669), (EN.Certificate.SharedKeys.v05905, EN.Certificate.DegreeTransfer.P002.m0655), (EN.Certificate.SharedKeys.v08227, EN.Certificate.DegreeTransfer.P002.m0689), (EN.Certificate.SharedKeys.v08392, EN.Certificate.DegreeTransfer.P002.m0658), (EN.Certificate.SharedKeys.v08712, EN.Certificate.DegreeTransfer.P002.m0671), (EN.Certificate.SharedKeys.v08970, EN.Certificate.DegreeTransfer.P002.m0659), (EN.Certificate.SharedKeys.v08296, EN.Certificate.DegreeTransfer.P002.m0672), (EN.Certificate.SharedKeys.v08838, EN.Certificate.DegreeTransfer.P002.m0662), (EN.Certificate.SharedKeys.v08438, EN.Certificate.DegreeTransfer.P002.m0673), (EN.Certificate.SharedKeys.v09048, EN.Certificate.DegreeTransfer.P002.m0663), (EN.Certificate.SharedKeys.v10373, EN.Certificate.DegreeTransfer.P002.m0674), (EN.Certificate.SharedKeys.v10656, EN.Certificate.DegreeTransfer.P002.m0666), (EN.Certificate.SharedKeys.v10705, EN.Certificate.DegreeTransfer.P002.m0675), (EN.Certificate.SharedKeys.v10891, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01168 P002.0680;04904 P002.0688;05262 P002.0654;05367 P002.0669;05905 P002.0655;08227 P002.0689;08392 P002.0658;08712 P002.0671;08970 P002.0659;08296 P002.0672;08838 P002.0662;08438 P002.0673;09048 P002.0663;10373 P002.0674;10656 P002.0666;10705 P002.0675;10891 P002.0667"
 
 theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
 
@@ -888,9 +889,9 @@ def pattern4 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 2), (0, 2), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01162 (by decide +kernel))
 
-def row4 : WeightedRow := ⟨mkRat (-76527) 16777216, #[(⟨5, 59, 1, 1, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 1, 1, #[0, 0, 0, 1, 0]⟩, -1), (⟨6, 694, 2, 2, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 701, 3, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 761, 3, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 3, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1749, 0, 0, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 2, 2, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 2, 2, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 2, 2, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 4, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 3, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 8, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1915, 3, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 6, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 6, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 9, 9, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 6, 6, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row4 : WeightedRow := ⟨mkRat (-76527) 16777216, degreeTerms% "01162 1;01165 -1;05108 -1;05581 -1;06106 -1;06508 -1;08227 -1;08392 -1;08712 -1;08970 -1;09574 -1;09666 -1;09732 -1;10247 -1;10373 -1;10656 -1;10705 -1;10891 -1"⟩
 
-noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01165, EN.Certificate.DegreeTransfer.P002.m0680), (EN.Certificate.SharedKeys.v05108, EN.Certificate.DegreeTransfer.P002.m0676), (EN.Certificate.SharedKeys.v05581, EN.Certificate.DegreeTransfer.P002.m0656), (EN.Certificate.SharedKeys.v06106, EN.Certificate.DegreeTransfer.P002.m0677), (EN.Certificate.SharedKeys.v06508, EN.Certificate.DegreeTransfer.P002.m0657), (EN.Certificate.SharedKeys.v08227, EN.Certificate.DegreeTransfer.P002.m0689), (EN.Certificate.SharedKeys.v08392, EN.Certificate.DegreeTransfer.P002.m0658), (EN.Certificate.SharedKeys.v08712, EN.Certificate.DegreeTransfer.P002.m0671), (EN.Certificate.SharedKeys.v08970, EN.Certificate.DegreeTransfer.P002.m0659), (EN.Certificate.SharedKeys.v09574, EN.Certificate.DegreeTransfer.P002.m0678), (EN.Certificate.SharedKeys.v09666, EN.Certificate.DegreeTransfer.P002.m0686), (EN.Certificate.SharedKeys.v09732, EN.Certificate.DegreeTransfer.P002.m0679), (EN.Certificate.SharedKeys.v10247, EN.Certificate.DegreeTransfer.P002.m0687), (EN.Certificate.SharedKeys.v10373, EN.Certificate.DegreeTransfer.P002.m0674), (EN.Certificate.SharedKeys.v10656, EN.Certificate.DegreeTransfer.P002.m0666), (EN.Certificate.SharedKeys.v10705, EN.Certificate.DegreeTransfer.P002.m0675), (EN.Certificate.SharedKeys.v10891, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01165 P002.0680;05108 P002.0676;05581 P002.0656;06106 P002.0677;06508 P002.0657;08227 P002.0689;08392 P002.0658;08712 P002.0671;08970 P002.0659;09574 P002.0678;09666 P002.0686;09732 P002.0679;10247 P002.0687;10373 P002.0674;10656 P002.0666;10705 P002.0675;10891 P002.0667"
 
 theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
 
@@ -909,9 +910,9 @@ def pattern5 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 2), (0, 2), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01162 (by decide +kernel))
 
-def row5 : WeightedRow := ⟨mkRat (-1355273) 67108864, #[(⟨5, 59, 1, 1, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 1, 1, #[0, 0, 0, 0, 1]⟩, -1), (⟨6, 694, 9, 9, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 761, 7, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 701, 7, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 7, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1749, 6, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 6, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 6, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 6, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 4, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 3, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 8, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1915, 3, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 6, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 6, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 9, 9, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 6, 6, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row5 : WeightedRow := ⟨mkRat (-1355273) 67108864, degreeTerms% "01162 1;01163 -1;05206 -1;06189 -1;05665 -1;06634 -1;08296 -1;08838 -1;08438 -1;09048 -1;09574 -1;09666 -1;09732 -1;10247 -1;10373 -1;10656 -1;10705 -1;10891 -1"⟩
 
-noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01163, EN.Certificate.DegreeTransfer.P002.m0680), (EN.Certificate.SharedKeys.v05206, EN.Certificate.DegreeTransfer.P002.m0683), (EN.Certificate.SharedKeys.v06189, EN.Certificate.DegreeTransfer.P002.m0660), (EN.Certificate.SharedKeys.v05665, EN.Certificate.DegreeTransfer.P002.m0682), (EN.Certificate.SharedKeys.v06634, EN.Certificate.DegreeTransfer.P002.m0661), (EN.Certificate.SharedKeys.v08296, EN.Certificate.DegreeTransfer.P002.m0672), (EN.Certificate.SharedKeys.v08838, EN.Certificate.DegreeTransfer.P002.m0662), (EN.Certificate.SharedKeys.v08438, EN.Certificate.DegreeTransfer.P002.m0673), (EN.Certificate.SharedKeys.v09048, EN.Certificate.DegreeTransfer.P002.m0663), (EN.Certificate.SharedKeys.v09574, EN.Certificate.DegreeTransfer.P002.m0678), (EN.Certificate.SharedKeys.v09666, EN.Certificate.DegreeTransfer.P002.m0686), (EN.Certificate.SharedKeys.v09732, EN.Certificate.DegreeTransfer.P002.m0679), (EN.Certificate.SharedKeys.v10247, EN.Certificate.DegreeTransfer.P002.m0687), (EN.Certificate.SharedKeys.v10373, EN.Certificate.DegreeTransfer.P002.m0674), (EN.Certificate.SharedKeys.v10656, EN.Certificate.DegreeTransfer.P002.m0666), (EN.Certificate.SharedKeys.v10705, EN.Certificate.DegreeTransfer.P002.m0675), (EN.Certificate.SharedKeys.v10891, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01163 P002.0680;05206 P002.0683;06189 P002.0660;05665 P002.0682;06634 P002.0661;08296 P002.0672;08838 P002.0662;08438 P002.0673;09048 P002.0663;09574 P002.0678;09666 P002.0686;09732 P002.0679;10247 P002.0687;10373 P002.0674;10656 P002.0666;10705 P002.0675;10891 P002.0667"
 
 theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
 
@@ -930,9 +931,9 @@ def pattern6 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 1), (0, 3), #[0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00332 (by decide +kernel))
 
-def row6 : WeightedRow := ⟨mkRat (-1309631) 67108864, #[(⟨4, 15, 0, 2, #[0, 0, 1, 0]⟩, 1), (⟨4, 15, 0, 2, #[1, 0, 1, 0]⟩, -1), (⟨5, 31, 0, 2, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 63, 1, 3, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 63, 0, 3, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 191, 0, 3, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 207, 0, 1, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 223, 2, 3, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 223, 0, 2, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 255, 1, 3, #[0, 0, 0, 1, 0]⟩, -1)]⟩
+noncomputable def row6 : WeightedRow := ⟨mkRat (-1309631) 67108864, degreeTerms% "00332 1;00351 -1;00910 -1;01567 -1;01486 -1;02311 -1;02437 -1;02949 -1;02820 -1;03375 -1"⟩
 
-noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00351, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v00910, EN.Certificate.DegreeTransfer.P001.m0523), (EN.Certificate.SharedKeys.v01486, EN.Certificate.DegreeTransfer.P002.m0684), (EN.Certificate.SharedKeys.v01567, EN.Certificate.DegreeTransfer.P001.m0525), (EN.Certificate.SharedKeys.v02311, EN.Certificate.DegreeTransfer.P002.m0685), (EN.Certificate.SharedKeys.v02437, EN.Certificate.DegreeTransfer.P001.m0527), (EN.Certificate.SharedKeys.v02820, EN.Certificate.DegreeTransfer.P001.m0528), (EN.Certificate.SharedKeys.v02949, EN.Certificate.DegreeTransfer.P001.m0529), (EN.Certificate.SharedKeys.v03375, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00351 P001.0481;00910 P001.0523;01486 P002.0684;01567 P001.0525;02311 P002.0685;02437 P001.0527;02820 P001.0528;02949 P001.0529;03375 P001.0530"
 
 theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
 
@@ -951,9 +952,9 @@ def pattern7 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 1), (0, 3), #[0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00332 (by decide +kernel))
 
-def row7 : WeightedRow := ⟨mkRat (-4125309) 33554432, #[(⟨4, 15, 0, 2, #[0, 0, 1, 0]⟩, 1), (⟨4, 15, 0, 2, #[0, 0, 2, 0]⟩, -1), (⟨5, 59, 1, 3, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 63, 1, 3, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 187, 0, 3, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 191, 0, 3, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 221, 2, 3, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 223, 2, 3, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 254, 1, 3, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 255, 1, 3, #[0, 0, 0, 1, 0]⟩, -1)]⟩
+noncomputable def row7 : WeightedRow := ⟨mkRat (-4125309) 33554432, degreeTerms% "00332 1;00335 -1;01193 -1;01567 -1;02071 -1;02311 -1;02651 -1;02949 -1;03129 -1;03375 -1"⟩
 
-noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00335, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v01193, EN.Certificate.DegreeTransfer.P001.m0535), (EN.Certificate.SharedKeys.v01567, EN.Certificate.DegreeTransfer.P001.m0525), (EN.Certificate.SharedKeys.v02071, EN.Certificate.DegreeTransfer.P001.m0532), (EN.Certificate.SharedKeys.v02311, EN.Certificate.DegreeTransfer.P002.m0685), (EN.Certificate.SharedKeys.v02651, EN.Certificate.DegreeTransfer.P001.m0536), (EN.Certificate.SharedKeys.v02949, EN.Certificate.DegreeTransfer.P001.m0529), (EN.Certificate.SharedKeys.v03129, EN.Certificate.DegreeTransfer.P001.m0534), (EN.Certificate.SharedKeys.v03375, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00335 P001.0481;01193 P001.0535;01567 P001.0525;02071 P001.0532;02311 P002.0685;02651 P001.0536;02949 P001.0529;03129 P001.0534;03375 P001.0530"
 
 theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
 
@@ -972,9 +973,9 @@ def pattern8 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 1), (0, 3), #[0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00332 (by decide +kernel))
 
-def row8 : WeightedRow := ⟨mkRat (-778217) 33554432, #[(⟨4, 15, 0, 2, #[0, 0, 1, 0]⟩, 1), (⟨4, 15, 0, 2, #[0, 1, 1, 0]⟩, -1), (⟨5, 59, 0, 3, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 63, 0, 3, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 187, 0, 3, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 191, 0, 3, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 221, 0, 2, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 223, 0, 2, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 254, 1, 3, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 255, 1, 3, #[0, 0, 0, 1, 0]⟩, -1)]⟩
+noncomputable def row8 : WeightedRow := ⟨mkRat (-778217) 33554432, degreeTerms% "00332 1;00341 -1;01147 -1;01486 -1;02071 -1;02311 -1;02566 -1;02820 -1;03129 -1;03375 -1"⟩
 
-noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00341, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v01147, EN.Certificate.DegreeTransfer.P001.m0572), (EN.Certificate.SharedKeys.v01486, EN.Certificate.DegreeTransfer.P002.m0684), (EN.Certificate.SharedKeys.v02071, EN.Certificate.DegreeTransfer.P001.m0532), (EN.Certificate.SharedKeys.v02311, EN.Certificate.DegreeTransfer.P002.m0685), (EN.Certificate.SharedKeys.v02566, EN.Certificate.DegreeTransfer.P001.m0573), (EN.Certificate.SharedKeys.v02820, EN.Certificate.DegreeTransfer.P001.m0528), (EN.Certificate.SharedKeys.v03129, EN.Certificate.DegreeTransfer.P001.m0534), (EN.Certificate.SharedKeys.v03375, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00341 P001.0481;01147 P001.0572;01486 P002.0684;02071 P001.0532;02311 P002.0685;02566 P001.0573;02820 P001.0528;03129 P001.0534;03375 P001.0530"
 
 theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
 
@@ -993,9 +994,9 @@ def pattern9 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 1), (0, 3), #[0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00332 (by decide +kernel))
 
-def row9 : WeightedRow := ⟨mkRat (-150943) 4194304, #[(⟨4, 15, 0, 2, #[0, 0, 1, 0]⟩, 1), (⟨4, 15, 0, 2, #[0, 0, 1, 1]⟩, -1), (⟨5, 185, 0, 4, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 207, 0, 1, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 221, 2, 3, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 223, 2, 3, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 221, 0, 2, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 223, 0, 2, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 254, 1, 3, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 255, 1, 3, #[0, 0, 0, 1, 0]⟩, -1)]⟩
+noncomputable def row9 : WeightedRow := ⟨mkRat (-150943) 4194304, degreeTerms% "00332 1;00333 -1;01867 -1;02437 -1;02651 -1;02949 -1;02566 -1;02820 -1;03129 -1;03375 -1"⟩
 
-noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00333, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v01867, EN.Certificate.DegreeTransfer.P001.m0537), (EN.Certificate.SharedKeys.v02437, EN.Certificate.DegreeTransfer.P001.m0527), (EN.Certificate.SharedKeys.v02566, EN.Certificate.DegreeTransfer.P001.m0573), (EN.Certificate.SharedKeys.v02820, EN.Certificate.DegreeTransfer.P001.m0528), (EN.Certificate.SharedKeys.v02651, EN.Certificate.DegreeTransfer.P001.m0536), (EN.Certificate.SharedKeys.v02949, EN.Certificate.DegreeTransfer.P001.m0529), (EN.Certificate.SharedKeys.v03129, EN.Certificate.DegreeTransfer.P001.m0534), (EN.Certificate.SharedKeys.v03375, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00333 P001.0481;01867 P001.0537;02437 P001.0527;02566 P001.0573;02820 P001.0528;02651 P001.0536;02949 P001.0529;03129 P001.0534;03375 P001.0530"
 
 theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
 
@@ -1014,9 +1015,9 @@ def pattern10 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 2), (0, 4), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01183 (by decide +kernel))
 
-def row10 : WeightedRow := ⟨mkRat (-525289) 67108864, #[(⟨5, 59, 1, 3, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 1, 3, #[1, 0, 0, 0, 0]⟩, -1), (⟨6, 123, 1, 3, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 247, 1, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 695, 1, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 759, 1, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 701, 3, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 3, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 2, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 2, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 761, 5, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 6, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 6, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 6, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 3, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1915, 3, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 6, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 6, 8, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row10 : WeightedRow := ⟨mkRat (-525289) 67108864, degreeTerms% "01183 1;01198 -1;04004 -1;04285 -1;05276 -1;05918 -1;05588 -1;06515 -1;08398 -1;08976 -1;06175 -1;06620 -1;08845 -1;09055 -1;09673 -1;10254 -1;10663 -1;10898 -1"⟩
 
-noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01198, EN.Certificate.DegreeTransfer.P002.m0680), (EN.Certificate.SharedKeys.v04004, EN.Certificate.DegreeTransfer.P002.m0652), (EN.Certificate.SharedKeys.v04285, EN.Certificate.DegreeTransfer.P002.m0653), (EN.Certificate.SharedKeys.v05276, EN.Certificate.DegreeTransfer.P002.m0654), (EN.Certificate.SharedKeys.v05918, EN.Certificate.DegreeTransfer.P002.m0655), (EN.Certificate.SharedKeys.v05588, EN.Certificate.DegreeTransfer.P002.m0656), (EN.Certificate.SharedKeys.v06515, EN.Certificate.DegreeTransfer.P002.m0657), (EN.Certificate.SharedKeys.v08398, EN.Certificate.DegreeTransfer.P002.m0658), (EN.Certificate.SharedKeys.v08976, EN.Certificate.DegreeTransfer.P002.m0659), (EN.Certificate.SharedKeys.v06175, EN.Certificate.DegreeTransfer.P002.m0660), (EN.Certificate.SharedKeys.v06620, EN.Certificate.DegreeTransfer.P002.m0661), (EN.Certificate.SharedKeys.v08845, EN.Certificate.DegreeTransfer.P002.m0662), (EN.Certificate.SharedKeys.v09055, EN.Certificate.DegreeTransfer.P002.m0663), (EN.Certificate.SharedKeys.v09673, EN.Certificate.DegreeTransfer.P002.m0664), (EN.Certificate.SharedKeys.v10254, EN.Certificate.DegreeTransfer.P002.m0665), (EN.Certificate.SharedKeys.v10663, EN.Certificate.DegreeTransfer.P002.m0666), (EN.Certificate.SharedKeys.v10898, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01198 P002.0680;04004 P002.0652;04285 P002.0653;05276 P002.0654;05918 P002.0655;05588 P002.0656;06515 P002.0657;08398 P002.0658;08976 P002.0659;06175 P002.0660;06620 P002.0661;08845 P002.0662;09055 P002.0663;09673 P002.0664;10254 P002.0665;10663 P002.0666;10898 P002.0667"
 
 theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
 
@@ -1035,9 +1036,9 @@ def pattern11 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 2), (0, 4), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01183 (by decide +kernel))
 
-def row11 : WeightedRow := ⟨mkRat (-3881983) 33554432, #[(⟨5, 59, 1, 3, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 1, 3, #[0, 1, 0, 0, 0]⟩, -1), (⟨6, 123, 5, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 247, 1, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 695, 5, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 759, 1, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 761, 3, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 3, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 2, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 2, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 701, 5, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 6, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 6, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 6, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 6, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1915, 3, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 9, 10, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 6, 8, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row11 : WeightedRow := ⟨mkRat (-3881983) 33554432, degreeTerms% "01183 1;01193 -1;04056 -1;04285 -1;05374 -1;05918 -1;06112 -1;06515 -1;08719 -1;08976 -1;05651 -1;06620 -1;08445 -1;09055 -1;09713 -1;10254 -1;10712 -1;10898 -1"⟩
 
-noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01193, EN.Certificate.DegreeTransfer.P002.m0680), (EN.Certificate.SharedKeys.v04056, EN.Certificate.DegreeTransfer.P002.m0681), (EN.Certificate.SharedKeys.v04285, EN.Certificate.DegreeTransfer.P002.m0653), (EN.Certificate.SharedKeys.v05374, EN.Certificate.DegreeTransfer.P002.m0669), (EN.Certificate.SharedKeys.v05918, EN.Certificate.DegreeTransfer.P002.m0655), (EN.Certificate.SharedKeys.v06112, EN.Certificate.DegreeTransfer.P002.m0677), (EN.Certificate.SharedKeys.v06515, EN.Certificate.DegreeTransfer.P002.m0657), (EN.Certificate.SharedKeys.v08719, EN.Certificate.DegreeTransfer.P002.m0671), (EN.Certificate.SharedKeys.v08976, EN.Certificate.DegreeTransfer.P002.m0659), (EN.Certificate.SharedKeys.v05651, EN.Certificate.DegreeTransfer.P002.m0682), (EN.Certificate.SharedKeys.v06620, EN.Certificate.DegreeTransfer.P002.m0661), (EN.Certificate.SharedKeys.v08445, EN.Certificate.DegreeTransfer.P002.m0673), (EN.Certificate.SharedKeys.v09055, EN.Certificate.DegreeTransfer.P002.m0663), (EN.Certificate.SharedKeys.v09713, EN.Certificate.DegreeTransfer.P002.m0679), (EN.Certificate.SharedKeys.v10254, EN.Certificate.DegreeTransfer.P002.m0665), (EN.Certificate.SharedKeys.v10712, EN.Certificate.DegreeTransfer.P002.m0675), (EN.Certificate.SharedKeys.v10898, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01193 P002.0680;04056 P002.0681;04285 P002.0653;05374 P002.0669;05918 P002.0655;06112 P002.0677;06515 P002.0657;08719 P002.0671;08976 P002.0659;05651 P002.0682;06620 P002.0661;08445 P002.0673;09055 P002.0663;09713 P002.0679;10254 P002.0665;10712 P002.0675;10898 P002.0667"
 
 theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
 
@@ -1056,9 +1057,9 @@ def pattern12 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 2), (0, 4), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01183 (by decide +kernel))
 
-def row12 : WeightedRow := ⟨mkRat (-478401) 67108864, #[(⟨5, 59, 1, 3, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 1, 3, #[0, 0, 1, 0, 0]⟩, -1), (⟨6, 691, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 695, 1, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 695, 5, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 759, 1, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1749, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 2, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 2, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 2, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1749, 6, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 6, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 6, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 6, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 6, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 6, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 9, 10, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 6, 8, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row12 : WeightedRow := ⟨mkRat (-478401) 67108864, degreeTerms% "01183 1;01189 -1;04914 -1;05276 -1;05374 -1;05918 -1;08239 -1;08398 -1;08719 -1;08976 -1;08301 -1;08845 -1;08445 -1;09055 -1;10380 -1;10663 -1;10712 -1;10898 -1"⟩
 
-noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01189, EN.Certificate.DegreeTransfer.P002.m0680), (EN.Certificate.SharedKeys.v04914, EN.Certificate.DegreeTransfer.P002.m0688), (EN.Certificate.SharedKeys.v05276, EN.Certificate.DegreeTransfer.P002.m0654), (EN.Certificate.SharedKeys.v05374, EN.Certificate.DegreeTransfer.P002.m0669), (EN.Certificate.SharedKeys.v05918, EN.Certificate.DegreeTransfer.P002.m0655), (EN.Certificate.SharedKeys.v08239, EN.Certificate.DegreeTransfer.P002.m0689), (EN.Certificate.SharedKeys.v08398, EN.Certificate.DegreeTransfer.P002.m0658), (EN.Certificate.SharedKeys.v08719, EN.Certificate.DegreeTransfer.P002.m0671), (EN.Certificate.SharedKeys.v08976, EN.Certificate.DegreeTransfer.P002.m0659), (EN.Certificate.SharedKeys.v08301, EN.Certificate.DegreeTransfer.P002.m0672), (EN.Certificate.SharedKeys.v08845, EN.Certificate.DegreeTransfer.P002.m0662), (EN.Certificate.SharedKeys.v08445, EN.Certificate.DegreeTransfer.P002.m0673), (EN.Certificate.SharedKeys.v09055, EN.Certificate.DegreeTransfer.P002.m0663), (EN.Certificate.SharedKeys.v10380, EN.Certificate.DegreeTransfer.P002.m0674), (EN.Certificate.SharedKeys.v10663, EN.Certificate.DegreeTransfer.P002.m0666), (EN.Certificate.SharedKeys.v10712, EN.Certificate.DegreeTransfer.P002.m0675), (EN.Certificate.SharedKeys.v10898, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01189 P002.0680;04914 P002.0688;05276 P002.0654;05374 P002.0669;05918 P002.0655;08239 P002.0689;08398 P002.0658;08719 P002.0671;08976 P002.0659;08301 P002.0672;08845 P002.0662;08445 P002.0673;09055 P002.0663;10380 P002.0674;10663 P002.0666;10712 P002.0675;10898 P002.0667"
 
 theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
 
@@ -1077,9 +1078,9 @@ def pattern13 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 2), (0, 4), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01183 (by decide +kernel))
 
-def row13 : WeightedRow := ⟨mkRat (-11884121) 67108864, #[(⟨5, 59, 1, 3, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 1, 3, #[0, 0, 0, 1, 0]⟩, -1), (⟨6, 694, 2, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 701, 3, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 761, 3, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 3, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1749, 0, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 2, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 2, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 2, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 3, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 3, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 6, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1915, 3, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 6, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 6, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 9, 10, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 6, 8, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row13 : WeightedRow := ⟨mkRat (-11884121) 67108864, degreeTerms% "01183 1;01186 -1;05115 -1;05588 -1;06112 -1;06515 -1;08239 -1;08398 -1;08719 -1;08976 -1;09541 -1;09673 -1;09713 -1;10254 -1;10380 -1;10663 -1;10712 -1;10898 -1"⟩
 
-noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01186, EN.Certificate.DegreeTransfer.P002.m0680), (EN.Certificate.SharedKeys.v05115, EN.Certificate.DegreeTransfer.P002.m0676), (EN.Certificate.SharedKeys.v05588, EN.Certificate.DegreeTransfer.P002.m0656), (EN.Certificate.SharedKeys.v06112, EN.Certificate.DegreeTransfer.P002.m0677), (EN.Certificate.SharedKeys.v06515, EN.Certificate.DegreeTransfer.P002.m0657), (EN.Certificate.SharedKeys.v08239, EN.Certificate.DegreeTransfer.P002.m0689), (EN.Certificate.SharedKeys.v08398, EN.Certificate.DegreeTransfer.P002.m0658), (EN.Certificate.SharedKeys.v08719, EN.Certificate.DegreeTransfer.P002.m0671), (EN.Certificate.SharedKeys.v08976, EN.Certificate.DegreeTransfer.P002.m0659), (EN.Certificate.SharedKeys.v09541, EN.Certificate.DegreeTransfer.P002.m0678), (EN.Certificate.SharedKeys.v09673, EN.Certificate.DegreeTransfer.P002.m0664), (EN.Certificate.SharedKeys.v09713, EN.Certificate.DegreeTransfer.P002.m0679), (EN.Certificate.SharedKeys.v10254, EN.Certificate.DegreeTransfer.P002.m0665), (EN.Certificate.SharedKeys.v10380, EN.Certificate.DegreeTransfer.P002.m0674), (EN.Certificate.SharedKeys.v10663, EN.Certificate.DegreeTransfer.P002.m0666), (EN.Certificate.SharedKeys.v10712, EN.Certificate.DegreeTransfer.P002.m0675), (EN.Certificate.SharedKeys.v10898, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01186 P002.0680;05115 P002.0676;05588 P002.0656;06112 P002.0677;06515 P002.0657;08239 P002.0689;08398 P002.0658;08719 P002.0671;08976 P002.0659;09541 P002.0678;09673 P002.0664;09713 P002.0679;10254 P002.0665;10380 P002.0674;10663 P002.0666;10712 P002.0675;10898 P002.0667"
 
 theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
 
@@ -1098,9 +1099,9 @@ def pattern14 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 2), (0, 4), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01183 (by decide +kernel))
 
-def row14 : WeightedRow := ⟨mkRat (2327333) 67108864, #[(⟨5, 59, 1, 3, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 1, 3, #[0, 0, 0, 0, 1]⟩, -1), (⟨6, 694, 5, 9, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 761, 5, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 701, 5, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 6, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1749, 6, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 6, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 6, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 6, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 3, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 3, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 6, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1915, 3, 4, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 6, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 6, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 9, 10, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 6, 8, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row14 : WeightedRow := ⟨mkRat (2327333) 67108864, degreeTerms% "01183 1;01184 -1;05185 -1;06175 -1;05651 -1;06620 -1;08301 -1;08845 -1;08445 -1;09055 -1;09541 -1;09673 -1;09713 -1;10254 -1;10380 -1;10663 -1;10712 -1;10898 -1"⟩
 
-noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01184, EN.Certificate.DegreeTransfer.P002.m0680), (EN.Certificate.SharedKeys.v05185, EN.Certificate.DegreeTransfer.P002.m0683), (EN.Certificate.SharedKeys.v06175, EN.Certificate.DegreeTransfer.P002.m0660), (EN.Certificate.SharedKeys.v05651, EN.Certificate.DegreeTransfer.P002.m0682), (EN.Certificate.SharedKeys.v06620, EN.Certificate.DegreeTransfer.P002.m0661), (EN.Certificate.SharedKeys.v08301, EN.Certificate.DegreeTransfer.P002.m0672), (EN.Certificate.SharedKeys.v08845, EN.Certificate.DegreeTransfer.P002.m0662), (EN.Certificate.SharedKeys.v08445, EN.Certificate.DegreeTransfer.P002.m0673), (EN.Certificate.SharedKeys.v09055, EN.Certificate.DegreeTransfer.P002.m0663), (EN.Certificate.SharedKeys.v09541, EN.Certificate.DegreeTransfer.P002.m0678), (EN.Certificate.SharedKeys.v09673, EN.Certificate.DegreeTransfer.P002.m0664), (EN.Certificate.SharedKeys.v09713, EN.Certificate.DegreeTransfer.P002.m0679), (EN.Certificate.SharedKeys.v10254, EN.Certificate.DegreeTransfer.P002.m0665), (EN.Certificate.SharedKeys.v10380, EN.Certificate.DegreeTransfer.P002.m0674), (EN.Certificate.SharedKeys.v10663, EN.Certificate.DegreeTransfer.P002.m0666), (EN.Certificate.SharedKeys.v10712, EN.Certificate.DegreeTransfer.P002.m0675), (EN.Certificate.SharedKeys.v10898, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01184 P002.0680;05185 P002.0683;06175 P002.0660;05651 P002.0682;06620 P002.0661;08301 P002.0672;08845 P002.0662;08445 P002.0673;09055 P002.0663;09541 P002.0678;09673 P002.0664;09713 P002.0679;10254 P002.0665;10380 P002.0674;10663 P002.0666;10712 P002.0675;10898 P002.0667"
 
 theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
 
@@ -1119,9 +1120,9 @@ def pattern15 : Pattern :=
   DegreeReuse.fromVerified 1 ⟨7, (0, 1), (0, 2), #[0, 1, 1]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00096 (by decide +kernel))
 
-def row15 : WeightedRow := ⟨mkRat (-153277) 33554432, #[(⟨3, 7, 0, 1, #[0, 1, 1]⟩, 1), (⟨3, 7, 0, 1, #[0, 1, 2]⟩, -1), (⟨4, 15, 0, 3, #[1, 0, 1, 0]⟩, -1), (⟨4, 31, 1, 3, #[1, 1, 0, 0]⟩, -1), (⟨4, 31, 0, 1, #[0, 1, 1, 0]⟩, -1), (⟨4, 63, 0, 1, #[0, 1, 1, 0]⟩, -1)]⟩
+noncomputable def row15 : WeightedRow := ⟨mkRat (-153277) 33554432, degreeTerms% "00096 1;00097 -1;00386 -1;00654 -1;00553 -1;00703 -1"⟩
 
-noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00097, EN.Certificate.DegreeTransfer.P001.m0569), (EN.Certificate.SharedKeys.v00386, EN.Certificate.DegreeTransfer.P001.m0477), (EN.Certificate.SharedKeys.v00553, EN.Certificate.DegreeTransfer.P001.m0478), (EN.Certificate.SharedKeys.v00654, EN.Certificate.DegreeTransfer.P001.m0479), (EN.Certificate.SharedKeys.v00703, EN.Certificate.DegreeTransfer.P001.m0480)]
+noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00097 P001.0569;00386 P001.0477;00553 P001.0478;00654 P001.0479;00703 P001.0480"
 
 theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
 
@@ -1136,7 +1137,7 @@ theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
   replayDegreeOK_zero H w D hD pattern15 sizeOK15 1 row15
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK15)
 
-def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7, row8, row9, row10, row11, row12, row13, row14, row15]
+noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7, row8, row9, row10, row11, row12, row13, row14, row15]
 
 theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
@@ -1182,9 +1183,9 @@ def pattern0 : Pattern :=
   DegreeReuse.fromVerified 1 ⟨7, (0, 1), (0, 2), #[0, 1, 1]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00096 (by decide +kernel))
 
-def row0 : WeightedRow := ⟨mkRat (-153277) 33554432, #[(⟨3, 7, 0, 1, #[0, 1, 1]⟩, 1), (⟨3, 7, 0, 1, #[0, 1, 2]⟩, -1), (⟨4, 15, 0, 3, #[1, 0, 1, 0]⟩, -1), (⟨4, 31, 1, 3, #[1, 1, 0, 0]⟩, -1), (⟨4, 31, 0, 1, #[0, 1, 1, 0]⟩, -1), (⟨4, 63, 0, 1, #[0, 1, 1, 0]⟩, -1)]⟩
+noncomputable def row0 : WeightedRow := ⟨mkRat (-153277) 33554432, degreeTerms% "00096 1;00097 -1;00386 -1;00654 -1;00553 -1;00703 -1"⟩
 
-noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00097, EN.Certificate.DegreeTransfer.P001.m0569), (EN.Certificate.SharedKeys.v00386, EN.Certificate.DegreeTransfer.P001.m0477), (EN.Certificate.SharedKeys.v00553, EN.Certificate.DegreeTransfer.P001.m0478), (EN.Certificate.SharedKeys.v00654, EN.Certificate.DegreeTransfer.P001.m0479), (EN.Certificate.SharedKeys.v00703, EN.Certificate.DegreeTransfer.P001.m0480)]
+noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00097 P001.0569;00386 P001.0477;00553 P001.0478;00654 P001.0479;00703 P001.0480"
 
 theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
 
@@ -1203,9 +1204,9 @@ def pattern1 : Pattern :=
   DegreeReuse.fromVerified 1 ⟨7, (0, 1), (0, 2), #[0, 1, 1]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00096 (by decide +kernel))
 
-def row1 : WeightedRow := ⟨mkRat (-588451) 2097152, #[(⟨3, 7, 0, 1, #[0, 1, 1]⟩, 1), (⟨3, 7, 0, 1, #[1, 1, 1]⟩, -1), (⟨4, 15, 0, 1, #[0, 1, 1, 0]⟩, -1), (⟨4, 31, 0, 1, #[0, 1, 1, 0]⟩, -2), (⟨4, 63, 0, 1, #[0, 1, 1, 0]⟩, -1)]⟩
+noncomputable def row1 : WeightedRow := ⟨mkRat (-588451) 2097152, degreeTerms% "00096 1;00104 -1;00314 -1;00553 -2;00703 -1"⟩
 
-noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00104, EN.Certificate.DegreeTransfer.P001.m0443), (EN.Certificate.SharedKeys.v00314, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v00553, EN.Certificate.DegreeTransfer.P001.m0478), (EN.Certificate.SharedKeys.v00553, EN.Certificate.DegreeTransfer.P001.m0482), (EN.Certificate.SharedKeys.v00703, EN.Certificate.DegreeTransfer.P001.m0480)]
+noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00104 P001.0443;00314 P001.0481;00553 P001.0478;00553 P001.0482;00703 P001.0480"
 
 theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
 
@@ -1224,9 +1225,9 @@ def pattern2 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 1), (1, 2), #[0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00367 (by decide +kernel))
 
-def row2 : WeightedRow := ⟨mkRat (-730105) 16777216, #[(⟨4, 15, 0, 3, #[0, 0, 1, 0]⟩, 1), (⟨4, 15, 0, 3, #[0, 0, 2, 0]⟩, -1), (⟨5, 59, 1, 4, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 63, 1, 4, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 187, 0, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 191, 0, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 221, 3, 6, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 223, 2, 7, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 254, 1, 7, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 255, 1, 7, #[0, 0, 0, 1, 0]⟩, -1)]⟩
+noncomputable def row2 : WeightedRow := ⟨mkRat (-730105) 16777216, degreeTerms% "00367 1;00370 -1;01211 -1;01588 -1;02092 -1;02330 -1;02745 -1;03006 -1;03200 -1;03446 -1"⟩
 
-noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00370, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v01211, EN.Certificate.DegreeTransfer.P001.m0535), (EN.Certificate.SharedKeys.v01588, EN.Certificate.DegreeTransfer.P001.m0525), (EN.Certificate.SharedKeys.v02092, EN.Certificate.DegreeTransfer.P001.m0532), (EN.Certificate.SharedKeys.v02330, EN.Certificate.DegreeTransfer.P001.m0526), (EN.Certificate.SharedKeys.v02745, EN.Certificate.DegreeTransfer.P001.m0536), (EN.Certificate.SharedKeys.v03006, EN.Certificate.DegreeTransfer.P001.m0529), (EN.Certificate.SharedKeys.v03200, EN.Certificate.DegreeTransfer.P001.m0534), (EN.Certificate.SharedKeys.v03446, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00370 P001.0481;01211 P001.0535;01588 P001.0525;02092 P001.0532;02330 P001.0526;02745 P001.0536;03006 P001.0529;03200 P001.0534;03446 P001.0530"
 
 theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
 
@@ -1245,9 +1246,9 @@ def pattern3 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 1), (1, 2), #[0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00367 (by decide +kernel))
 
-def row3 : WeightedRow := ⟨mkRat (-68123) 67108864, #[(⟨4, 15, 0, 3, #[0, 0, 1, 0]⟩, 1), (⟨4, 15, 0, 3, #[1, 0, 1, 0]⟩, -1), (⟨5, 31, 0, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 63, 1, 4, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 63, 0, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 191, 0, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 207, 0, 6, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 223, 2, 7, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 223, 0, 6, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 255, 1, 7, #[0, 0, 0, 1, 0]⟩, -1)]⟩
+noncomputable def row3 : WeightedRow := ⟨mkRat (-68123) 67108864, degreeTerms% "00367 1;00386 -1;00929 -1;01588 -1;01505 -1;02330 -1;02462 -1;03006 -1;02883 -1;03446 -1"⟩
 
-noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00386, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v00929, EN.Certificate.DegreeTransfer.P001.m0523), (EN.Certificate.SharedKeys.v01505, EN.Certificate.DegreeTransfer.P001.m0524), (EN.Certificate.SharedKeys.v01588, EN.Certificate.DegreeTransfer.P001.m0525), (EN.Certificate.SharedKeys.v02330, EN.Certificate.DegreeTransfer.P001.m0526), (EN.Certificate.SharedKeys.v02462, EN.Certificate.DegreeTransfer.P001.m0527), (EN.Certificate.SharedKeys.v02883, EN.Certificate.DegreeTransfer.P001.m0528), (EN.Certificate.SharedKeys.v03006, EN.Certificate.DegreeTransfer.P001.m0529), (EN.Certificate.SharedKeys.v03446, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00386 P001.0481;00929 P001.0523;01505 P001.0524;01588 P001.0525;02330 P001.0526;02462 P001.0527;02883 P001.0528;03006 P001.0529;03446 P001.0530"
 
 theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
 
@@ -1266,9 +1267,9 @@ def pattern4 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 1), (1, 2), #[0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00367 (by decide +kernel))
 
-def row4 : WeightedRow := ⟨mkRat (38159) 524288, #[(⟨4, 15, 0, 3, #[0, 0, 1, 0]⟩, 1), (⟨4, 15, 0, 3, #[0, 1, 1, 0]⟩, -1), (⟨5, 59, 0, 1, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 187, 0, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 63, 0, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 191, 0, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 221, 0, 3, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 254, 1, 7, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 223, 0, 6, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 255, 1, 7, #[0, 0, 0, 1, 0]⟩, -1)]⟩
+noncomputable def row4 : WeightedRow := ⟨mkRat (38159) 524288, degreeTerms% "00367 1;00376 -1;01126 -1;02092 -1;01505 -1;02330 -1;02587 -1;03200 -1;02883 -1;03446 -1"⟩
 
-noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00376, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v01126, EN.Certificate.DegreeTransfer.P001.m0531), (EN.Certificate.SharedKeys.v01505, EN.Certificate.DegreeTransfer.P001.m0524), (EN.Certificate.SharedKeys.v02092, EN.Certificate.DegreeTransfer.P001.m0532), (EN.Certificate.SharedKeys.v02330, EN.Certificate.DegreeTransfer.P001.m0526), (EN.Certificate.SharedKeys.v02587, EN.Certificate.DegreeTransfer.P001.m0533), (EN.Certificate.SharedKeys.v02883, EN.Certificate.DegreeTransfer.P001.m0528), (EN.Certificate.SharedKeys.v03200, EN.Certificate.DegreeTransfer.P001.m0534), (EN.Certificate.SharedKeys.v03446, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00376 P001.0481;01126 P001.0531;01505 P001.0524;02092 P001.0532;02330 P001.0526;02587 P001.0533;02883 P001.0528;03200 P001.0534;03446 P001.0530"
 
 theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
 
@@ -1287,9 +1288,9 @@ def pattern5 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 1), (1, 2), #[0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00367 (by decide +kernel))
 
-def row5 : WeightedRow := ⟨mkRat (-2288943) 67108864, #[(⟨4, 15, 0, 3, #[0, 0, 1, 0]⟩, 1), (⟨4, 15, 0, 3, #[0, 0, 1, 1]⟩, -1), (⟨5, 185, 4, 7, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 221, 3, 6, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 207, 0, 6, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 223, 2, 7, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 221, 0, 3, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 254, 1, 7, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 223, 0, 6, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 255, 1, 7, #[0, 0, 0, 1, 0]⟩, -1)]⟩
+noncomputable def row5 : WeightedRow := ⟨mkRat (-2288943) 67108864, degreeTerms% "00367 1;00368 -1;01994 -1;02745 -1;02462 -1;03006 -1;02587 -1;03200 -1;02883 -1;03446 -1"⟩
 
-noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00368, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v01994, EN.Certificate.DegreeTransfer.P001.m0537), (EN.Certificate.SharedKeys.v02462, EN.Certificate.DegreeTransfer.P001.m0527), (EN.Certificate.SharedKeys.v02587, EN.Certificate.DegreeTransfer.P001.m0533), (EN.Certificate.SharedKeys.v02883, EN.Certificate.DegreeTransfer.P001.m0528), (EN.Certificate.SharedKeys.v02745, EN.Certificate.DegreeTransfer.P001.m0536), (EN.Certificate.SharedKeys.v03006, EN.Certificate.DegreeTransfer.P001.m0529), (EN.Certificate.SharedKeys.v03200, EN.Certificate.DegreeTransfer.P001.m0534), (EN.Certificate.SharedKeys.v03446, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00368 P001.0481;01994 P001.0537;02462 P001.0527;02587 P001.0533;02883 P001.0528;02745 P001.0536;03006 P001.0529;03200 P001.0534;03446 P001.0530"
 
 theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
 
@@ -1308,9 +1309,9 @@ def pattern6 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 2), (1, 2), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01204 (by decide +kernel))
 
-def row6 : WeightedRow := ⟨mkRat (628961) 67108864, #[(⟨5, 59, 1, 4, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 1, 4, #[0, 1, 0, 0, 0]⟩, -1), (⟨6, 123, 1, 5, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 247, 1, 5, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 695, 1, 5, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 759, 1, 5, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 701, 3, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 3, 7, #[0, 0, 0, 0, 0, 0]⟩, -2), (⟨6, 1751, 2, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 2, 6, #[0, 0, 0, 0, 0, 0]⟩, -2), (⟨6, 761, 3, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 2, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 3, 10, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1915, 3, 10, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 6, 9, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 6, 9, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row6 : WeightedRow := ⟨mkRat (628961) 67108864, degreeTerms% "01204 1;01211 -1;04011 -1;04292 -1;05283 -1;05925 -1;05602 -1;06536 -2;08404 -1;08988 -2;06125 -1;08733 -1;09699 -1;10271 -1;10670 -1;10905 -1"⟩
 
-noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01211, EN.Certificate.DegreeTransfer.P002.m0651), (EN.Certificate.SharedKeys.v04011, EN.Certificate.DegreeTransfer.P002.m0652), (EN.Certificate.SharedKeys.v04292, EN.Certificate.DegreeTransfer.P002.m0653), (EN.Certificate.SharedKeys.v05283, EN.Certificate.DegreeTransfer.P002.m0654), (EN.Certificate.SharedKeys.v05925, EN.Certificate.DegreeTransfer.P002.m0655), (EN.Certificate.SharedKeys.v05602, EN.Certificate.DegreeTransfer.P002.m0656), (EN.Certificate.SharedKeys.v06536, EN.Certificate.DegreeTransfer.P002.m0657), (EN.Certificate.SharedKeys.v08404, EN.Certificate.DegreeTransfer.P002.m0658), (EN.Certificate.SharedKeys.v08988, EN.Certificate.DegreeTransfer.P002.m0659), (EN.Certificate.SharedKeys.v06125, EN.Certificate.DegreeTransfer.P002.m0660), (EN.Certificate.SharedKeys.v06536, EN.Certificate.DegreeTransfer.P002.m0661), (EN.Certificate.SharedKeys.v08733, EN.Certificate.DegreeTransfer.P002.m0662), (EN.Certificate.SharedKeys.v08988, EN.Certificate.DegreeTransfer.P002.m0663), (EN.Certificate.SharedKeys.v09699, EN.Certificate.DegreeTransfer.P002.m0686), (EN.Certificate.SharedKeys.v10271, EN.Certificate.DegreeTransfer.P002.m0687), (EN.Certificate.SharedKeys.v10670, EN.Certificate.DegreeTransfer.P002.m0666), (EN.Certificate.SharedKeys.v10905, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01211 P002.0651;04011 P002.0652;04292 P002.0653;05283 P002.0654;05925 P002.0655;05602 P002.0656;06536 P002.0657;08404 P002.0658;08988 P002.0659;06125 P002.0660;06536 P002.0661;08733 P002.0662;08988 P002.0663;09699 P002.0686;10271 P002.0687;10670 P002.0666;10905 P002.0667"
 
 theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
 
@@ -1329,9 +1330,9 @@ def pattern7 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 2), (1, 2), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01204 (by decide +kernel))
 
-def row7 : WeightedRow := ⟨mkRat (628961) 67108864, #[(⟨5, 59, 1, 4, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 1, 4, #[0, 1, 0, 0, 0]⟩, -1), (⟨6, 123, 1, 5, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 247, 1, 5, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 695, 1, 5, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 759, 1, 5, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 761, 3, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 3, 7, #[0, 0, 0, 0, 0, 0]⟩, -2), (⟨6, 1781, 2, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 2, 6, #[0, 0, 0, 0, 0, 0]⟩, -2), (⟨6, 701, 3, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 2, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 3, 10, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1915, 3, 10, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 6, 9, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 6, 9, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row7 : WeightedRow := ⟨mkRat (628961) 67108864, degreeTerms% "01204 1;01211 -1;04011 -1;04292 -1;05283 -1;05925 -1;06125 -1;06536 -2;08733 -1;08988 -2;05602 -1;08404 -1;09699 -1;10271 -1;10670 -1;10905 -1"⟩
 
-noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01211, EN.Certificate.DegreeTransfer.P002.m0651), (EN.Certificate.SharedKeys.v04011, EN.Certificate.DegreeTransfer.P002.m0652), (EN.Certificate.SharedKeys.v04292, EN.Certificate.DegreeTransfer.P002.m0653), (EN.Certificate.SharedKeys.v05283, EN.Certificate.DegreeTransfer.P002.m0654), (EN.Certificate.SharedKeys.v05925, EN.Certificate.DegreeTransfer.P002.m0655), (EN.Certificate.SharedKeys.v05602, EN.Certificate.DegreeTransfer.P002.m0656), (EN.Certificate.SharedKeys.v06536, EN.Certificate.DegreeTransfer.P002.m0657), (EN.Certificate.SharedKeys.v08404, EN.Certificate.DegreeTransfer.P002.m0658), (EN.Certificate.SharedKeys.v08988, EN.Certificate.DegreeTransfer.P002.m0659), (EN.Certificate.SharedKeys.v06125, EN.Certificate.DegreeTransfer.P002.m0660), (EN.Certificate.SharedKeys.v06536, EN.Certificate.DegreeTransfer.P002.m0661), (EN.Certificate.SharedKeys.v08733, EN.Certificate.DegreeTransfer.P002.m0662), (EN.Certificate.SharedKeys.v08988, EN.Certificate.DegreeTransfer.P002.m0663), (EN.Certificate.SharedKeys.v09699, EN.Certificate.DegreeTransfer.P002.m0686), (EN.Certificate.SharedKeys.v10271, EN.Certificate.DegreeTransfer.P002.m0687), (EN.Certificate.SharedKeys.v10670, EN.Certificate.DegreeTransfer.P002.m0666), (EN.Certificate.SharedKeys.v10905, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01211 P002.0651;04011 P002.0652;04292 P002.0653;05283 P002.0654;05925 P002.0655;05602 P002.0656;06536 P002.0657;08404 P002.0658;08988 P002.0659;06125 P002.0660;06536 P002.0661;08733 P002.0662;08988 P002.0663;09699 P002.0686;10271 P002.0687;10670 P002.0666;10905 P002.0667"
 
 theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
 
@@ -1350,9 +1351,9 @@ def pattern8 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 2), (1, 2), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01204 (by decide +kernel))
 
-def row8 : WeightedRow := ⟨mkRat (-2894925) 67108864, #[(⟨5, 59, 1, 4, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 1, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨6, 691, 0, 1, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 695, 1, 5, #[0, 0, 0, 0, 0, 0]⟩, -2), (⟨6, 759, 1, 5, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1749, 0, 6, #[0, 0, 0, 0, 0, 0]⟩, -2), (⟨6, 1751, 2, 6, #[0, 0, 0, 0, 0, 0]⟩, -2), (⟨6, 1781, 2, 6, #[0, 0, 0, 0, 0, 0]⟩, -2), (⟨6, 1783, 2, 6, #[0, 0, 0, 0, 0, 0]⟩, -2), (⟨6, 1916, 6, 9, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 6, 9, #[0, 0, 0, 0, 0, 0]⟩, -2), (⟨6, 1919, 6, 9, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row8 : WeightedRow := ⟨mkRat (-2894925) 67108864, degreeTerms% "01204 1;01208 -1;04909 -1;05283 -2;05925 -1;08246 -2;08404 -2;08733 -2;08988 -2;10387 -1;10670 -2;10905 -1"⟩
 
-noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01208, EN.Certificate.DegreeTransfer.P002.m0651), (EN.Certificate.SharedKeys.v04909, EN.Certificate.DegreeTransfer.P002.m0690), (EN.Certificate.SharedKeys.v05283, EN.Certificate.DegreeTransfer.P002.m0654), (EN.Certificate.SharedKeys.v05283, EN.Certificate.DegreeTransfer.P002.m0669), (EN.Certificate.SharedKeys.v05925, EN.Certificate.DegreeTransfer.P002.m0655), (EN.Certificate.SharedKeys.v08246, EN.Certificate.DegreeTransfer.P002.m0689), (EN.Certificate.SharedKeys.v08404, EN.Certificate.DegreeTransfer.P002.m0658), (EN.Certificate.SharedKeys.v08733, EN.Certificate.DegreeTransfer.P002.m0671), (EN.Certificate.SharedKeys.v08988, EN.Certificate.DegreeTransfer.P002.m0659), (EN.Certificate.SharedKeys.v08246, EN.Certificate.DegreeTransfer.P002.m0691), (EN.Certificate.SharedKeys.v08733, EN.Certificate.DegreeTransfer.P002.m0662), (EN.Certificate.SharedKeys.v08404, EN.Certificate.DegreeTransfer.P002.m0673), (EN.Certificate.SharedKeys.v08988, EN.Certificate.DegreeTransfer.P002.m0663), (EN.Certificate.SharedKeys.v10387, EN.Certificate.DegreeTransfer.P002.m0674), (EN.Certificate.SharedKeys.v10670, EN.Certificate.DegreeTransfer.P002.m0666), (EN.Certificate.SharedKeys.v10670, EN.Certificate.DegreeTransfer.P002.m0675), (EN.Certificate.SharedKeys.v10905, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01208 P002.0651;04909 P002.0690;05283 P002.0654;05283 P002.0669;05925 P002.0655;08246 P002.0689;08404 P002.0658;08733 P002.0671;08988 P002.0659;08246 P002.0691;08733 P002.0662;08404 P002.0673;08988 P002.0663;10387 P002.0674;10670 P002.0666;10670 P002.0675;10905 P002.0667"
 
 theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
 
@@ -1371,9 +1372,9 @@ def pattern9 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 2), (1, 2), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01204 (by decide +kernel))
 
-def row9 : WeightedRow := ⟨mkRat (-338641) 16777216, #[(⟨5, 59, 1, 4, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 1, 4, #[0, 0, 0, 0, 1]⟩, -1), (⟨6, 694, 2, 9, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 701, 3, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 761, 3, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 3, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1749, 0, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 2, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 2, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 2, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 4, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 3, 10, #[0, 0, 0, 0, 0, 0]⟩, -2), (⟨6, 1915, 3, 10, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 6, 9, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 6, 9, #[0, 0, 0, 0, 0, 0]⟩, -2), (⟨6, 1919, 6, 9, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row9 : WeightedRow := ⟨mkRat (-338641) 16777216, degreeTerms% "01204 1;01205 -1;05136 -1;05602 -1;06125 -1;06536 -1;08246 -1;08404 -1;08733 -1;08988 -1;09581 -1;09699 -2;10271 -1;10387 -1;10670 -2;10905 -1"⟩
 
-noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01205, EN.Certificate.DegreeTransfer.P002.m0651), (EN.Certificate.SharedKeys.v05136, EN.Certificate.DegreeTransfer.P002.m0676), (EN.Certificate.SharedKeys.v05602, EN.Certificate.DegreeTransfer.P002.m0656), (EN.Certificate.SharedKeys.v06125, EN.Certificate.DegreeTransfer.P002.m0677), (EN.Certificate.SharedKeys.v06536, EN.Certificate.DegreeTransfer.P002.m0657), (EN.Certificate.SharedKeys.v08246, EN.Certificate.DegreeTransfer.P002.m0689), (EN.Certificate.SharedKeys.v08404, EN.Certificate.DegreeTransfer.P002.m0658), (EN.Certificate.SharedKeys.v08733, EN.Certificate.DegreeTransfer.P002.m0671), (EN.Certificate.SharedKeys.v08988, EN.Certificate.DegreeTransfer.P002.m0659), (EN.Certificate.SharedKeys.v09581, EN.Certificate.DegreeTransfer.P002.m0678), (EN.Certificate.SharedKeys.v09699, EN.Certificate.DegreeTransfer.P002.m0686), (EN.Certificate.SharedKeys.v09699, EN.Certificate.DegreeTransfer.P002.m0692), (EN.Certificate.SharedKeys.v10271, EN.Certificate.DegreeTransfer.P002.m0687), (EN.Certificate.SharedKeys.v10387, EN.Certificate.DegreeTransfer.P002.m0674), (EN.Certificate.SharedKeys.v10670, EN.Certificate.DegreeTransfer.P002.m0666), (EN.Certificate.SharedKeys.v10670, EN.Certificate.DegreeTransfer.P002.m0675), (EN.Certificate.SharedKeys.v10905, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01205 P002.0651;05136 P002.0676;05602 P002.0656;06125 P002.0677;06536 P002.0657;08246 P002.0689;08404 P002.0658;08733 P002.0671;08988 P002.0659;09581 P002.0678;09699 P002.0686;09699 P002.0692;10271 P002.0687;10387 P002.0674;10670 P002.0666;10670 P002.0675;10905 P002.0667"
 
 theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
 
@@ -1392,9 +1393,9 @@ def pattern10 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 2), (1, 2), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01204 (by decide +kernel))
 
-def row10 : WeightedRow := ⟨mkRat (-338641) 16777216, #[(⟨5, 59, 1, 4, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 1, 4, #[0, 0, 0, 0, 1]⟩, -1), (⟨6, 694, 2, 9, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 761, 3, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 701, 3, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 3, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1749, 0, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 2, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 2, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 2, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 4, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 3, 10, #[0, 0, 0, 0, 0, 0]⟩, -2), (⟨6, 1915, 3, 10, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 6, 9, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 6, 9, #[0, 0, 0, 0, 0, 0]⟩, -2), (⟨6, 1919, 6, 9, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row10 : WeightedRow := ⟨mkRat (-338641) 16777216, degreeTerms% "01204 1;01205 -1;05136 -1;06125 -1;05602 -1;06536 -1;08246 -1;08733 -1;08404 -1;08988 -1;09581 -1;09699 -2;10271 -1;10387 -1;10670 -2;10905 -1"⟩
 
-noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01205, EN.Certificate.DegreeTransfer.P002.m0651), (EN.Certificate.SharedKeys.v05136, EN.Certificate.DegreeTransfer.P002.m0676), (EN.Certificate.SharedKeys.v05602, EN.Certificate.DegreeTransfer.P002.m0656), (EN.Certificate.SharedKeys.v06125, EN.Certificate.DegreeTransfer.P002.m0677), (EN.Certificate.SharedKeys.v06536, EN.Certificate.DegreeTransfer.P002.m0657), (EN.Certificate.SharedKeys.v08246, EN.Certificate.DegreeTransfer.P002.m0689), (EN.Certificate.SharedKeys.v08404, EN.Certificate.DegreeTransfer.P002.m0658), (EN.Certificate.SharedKeys.v08733, EN.Certificate.DegreeTransfer.P002.m0671), (EN.Certificate.SharedKeys.v08988, EN.Certificate.DegreeTransfer.P002.m0659), (EN.Certificate.SharedKeys.v09581, EN.Certificate.DegreeTransfer.P002.m0678), (EN.Certificate.SharedKeys.v09699, EN.Certificate.DegreeTransfer.P002.m0686), (EN.Certificate.SharedKeys.v09699, EN.Certificate.DegreeTransfer.P002.m0692), (EN.Certificate.SharedKeys.v10271, EN.Certificate.DegreeTransfer.P002.m0687), (EN.Certificate.SharedKeys.v10387, EN.Certificate.DegreeTransfer.P002.m0674), (EN.Certificate.SharedKeys.v10670, EN.Certificate.DegreeTransfer.P002.m0666), (EN.Certificate.SharedKeys.v10670, EN.Certificate.DegreeTransfer.P002.m0675), (EN.Certificate.SharedKeys.v10905, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01205 P002.0651;05136 P002.0676;05602 P002.0656;06125 P002.0677;06536 P002.0657;08246 P002.0689;08404 P002.0658;08733 P002.0671;08988 P002.0659;09581 P002.0678;09699 P002.0686;09699 P002.0692;10271 P002.0687;10387 P002.0674;10670 P002.0666;10670 P002.0675;10905 P002.0667"
 
 theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
 
@@ -1413,9 +1414,9 @@ def pattern11 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 3), (1, 2), #[0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00426 (by decide +kernel))
 
-def row11 : WeightedRow := ⟨mkRat (-17645233) 67108864, #[(⟨4, 15, 2, 3, #[0, 0, 1, 0]⟩, 1), (⟨4, 15, 2, 3, #[0, 0, 2, 0]⟩, -1), (⟨5, 59, 1, 5, #[1, 0, 0, 0, 0]⟩, -1), (⟨5, 63, 3, 4, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 187, 3, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 191, 3, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 221, 2, 6, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 223, 2, 6, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 254, 3, 7, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 255, 3, 7, #[0, 0, 0, 1, 0]⟩, -1)]⟩
+noncomputable def row11 : WeightedRow := ⟨mkRat (-17645233) 67108864, degreeTerms% "00426 1;00429 -1;01232 -1;01646 -1;02171 -1;02378 -1;02685 -1;02989 -1;03249 -1;03495 -1"⟩
 
-noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00429, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v01232, EN.Certificate.DegreeTransfer.P001.m0580), (EN.Certificate.SharedKeys.v01646, EN.Certificate.DegreeTransfer.P001.m0525), (EN.Certificate.SharedKeys.v02171, EN.Certificate.DegreeTransfer.P001.m0532), (EN.Certificate.SharedKeys.v02378, EN.Certificate.DegreeTransfer.P001.m0526), (EN.Certificate.SharedKeys.v02685, EN.Certificate.DegreeTransfer.P001.m0536), (EN.Certificate.SharedKeys.v02989, EN.Certificate.DegreeTransfer.P001.m0570), (EN.Certificate.SharedKeys.v03249, EN.Certificate.DegreeTransfer.P001.m0534), (EN.Certificate.SharedKeys.v03495, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00429 P001.0481;01232 P001.0580;01646 P001.0525;02171 P001.0532;02378 P001.0526;02685 P001.0536;02989 P001.0570;03249 P001.0534;03495 P001.0530"
 
 theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
 
@@ -1434,9 +1435,9 @@ def pattern12 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 3), (1, 2), #[0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00426 (by decide +kernel))
 
-def row12 : WeightedRow := ⟨mkRat (3361291) 67108864, #[(⟨4, 15, 2, 3, #[0, 0, 1, 0]⟩, 1), (⟨4, 15, 2, 3, #[1, 0, 1, 0]⟩, -1), (⟨5, 31, 2, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 63, 3, 4, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 63, 3, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 191, 3, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 207, 0, 7, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 223, 2, 6, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 223, 2, 6, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 255, 3, 7, #[0, 0, 0, 1, 0]⟩, -1)]⟩
+noncomputable def row12 : WeightedRow := ⟨mkRat (3361291) 67108864, degreeTerms% "00426 1;00438 -1;00975 -1;01646 -1;01642 -1;02378 -1;02480 -1;02989 -1;02980 -1;03495 -1"⟩
 
-noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00438, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v00975, EN.Certificate.DegreeTransfer.P001.m0523), (EN.Certificate.SharedKeys.v01642, EN.Certificate.DegreeTransfer.P001.m0524), (EN.Certificate.SharedKeys.v01646, EN.Certificate.DegreeTransfer.P001.m0525), (EN.Certificate.SharedKeys.v02378, EN.Certificate.DegreeTransfer.P001.m0526), (EN.Certificate.SharedKeys.v02480, EN.Certificate.DegreeTransfer.P001.m0577), (EN.Certificate.SharedKeys.v02980, EN.Certificate.DegreeTransfer.P001.m0528), (EN.Certificate.SharedKeys.v02989, EN.Certificate.DegreeTransfer.P001.m0570), (EN.Certificate.SharedKeys.v03495, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00438 P001.0481;00975 P001.0523;01642 P001.0524;01646 P001.0525;02378 P001.0526;02480 P001.0577;02980 P001.0528;02989 P001.0570;03495 P001.0530"
 
 theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
 
@@ -1455,9 +1456,9 @@ def pattern13 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 3), (1, 2), #[0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00426 (by decide +kernel))
 
-def row13 : WeightedRow := ⟨mkRat (-19547125) 67108864, #[(⟨4, 15, 2, 3, #[0, 0, 1, 0]⟩, 1), (⟨4, 15, 2, 3, #[0, 1, 1, 0]⟩, -1), (⟨5, 59, 1, 5, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 187, 3, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 63, 3, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 191, 3, 4, #[0, 0, 1, 0, 0]⟩, -1), (⟨5, 221, 2, 6, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 254, 3, 7, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 223, 2, 6, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 255, 3, 7, #[0, 0, 0, 1, 0]⟩, -1)]⟩
+noncomputable def row13 : WeightedRow := ⟨mkRat (-19547125) 67108864, degreeTerms% "00426 1;00432 -1;01223 -1;02171 -1;01642 -1;02378 -1;02676 -1;03249 -1;02980 -1;03495 -1"⟩
 
-noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00432, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v01223, EN.Certificate.DegreeTransfer.P001.m0531), (EN.Certificate.SharedKeys.v01642, EN.Certificate.DegreeTransfer.P001.m0524), (EN.Certificate.SharedKeys.v02171, EN.Certificate.DegreeTransfer.P001.m0532), (EN.Certificate.SharedKeys.v02378, EN.Certificate.DegreeTransfer.P001.m0526), (EN.Certificate.SharedKeys.v02676, EN.Certificate.DegreeTransfer.P001.m0573), (EN.Certificate.SharedKeys.v02980, EN.Certificate.DegreeTransfer.P001.m0528), (EN.Certificate.SharedKeys.v03249, EN.Certificate.DegreeTransfer.P001.m0534), (EN.Certificate.SharedKeys.v03495, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00432 P001.0481;01223 P001.0531;01642 P001.0524;02171 P001.0532;02378 P001.0526;02676 P001.0573;02980 P001.0528;03249 P001.0534;03495 P001.0530"
 
 theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
 
@@ -1476,9 +1477,9 @@ def pattern14 : Pattern :=
   DegreeReuse.fromVerified 2 ⟨15, (0, 3), (1, 2), #[0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00426 (by decide +kernel))
 
-def row14 : WeightedRow := ⟨mkRat (2338553) 33554432, #[(⟨4, 15, 2, 3, #[0, 0, 1, 0]⟩, 1), (⟨4, 15, 2, 3, #[0, 0, 1, 1]⟩, -1), (⟨5, 185, 0, 7, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 221, 2, 6, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 207, 0, 7, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 223, 2, 6, #[0, 1, 0, 0, 0]⟩, -1), (⟨5, 221, 2, 6, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 254, 3, 7, #[0, 0, 0, 1, 0]⟩, -1), (⟨5, 223, 2, 6, #[0, 0, 0, 0, 1]⟩, -1), (⟨5, 255, 3, 7, #[0, 0, 0, 1, 0]⟩, -1)]⟩
+noncomputable def row14 : WeightedRow := ⟨mkRat (2338553) 33554432, degreeTerms% "00426 1;00427 -1;01888 -1;02685 -1;02480 -1;02989 -1;02676 -1;03249 -1;02980 -1;03495 -1"⟩
 
-noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v00427, EN.Certificate.DegreeTransfer.P001.m0481), (EN.Certificate.SharedKeys.v01888, EN.Certificate.DegreeTransfer.P001.m0537), (EN.Certificate.SharedKeys.v02480, EN.Certificate.DegreeTransfer.P001.m0577), (EN.Certificate.SharedKeys.v02676, EN.Certificate.DegreeTransfer.P001.m0573), (EN.Certificate.SharedKeys.v02980, EN.Certificate.DegreeTransfer.P001.m0528), (EN.Certificate.SharedKeys.v02685, EN.Certificate.DegreeTransfer.P001.m0536), (EN.Certificate.SharedKeys.v02989, EN.Certificate.DegreeTransfer.P001.m0570), (EN.Certificate.SharedKeys.v03249, EN.Certificate.DegreeTransfer.P001.m0534), (EN.Certificate.SharedKeys.v03495, EN.Certificate.DegreeTransfer.P001.m0530)]
+noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00427 P001.0481;01888 P001.0537;02480 P001.0577;02676 P001.0573;02980 P001.0528;02685 P001.0536;02989 P001.0570;03249 P001.0534;03495 P001.0530"
 
 theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
 
@@ -1497,9 +1498,9 @@ def pattern15 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨59, (0, 2), (1, 3), #[0, 0, 0, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01217 (by decide +kernel))
 
-def row15 : WeightedRow := ⟨mkRat (-8421231) 67108864, #[(⟨5, 59, 1, 5, #[0, 0, 0, 0, 0]⟩, 1), (⟨5, 59, 1, 5, #[1, 0, 0, 0, 0]⟩, -1), (⟨6, 123, 1, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 247, 1, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 695, 1, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 759, 1, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 701, 3, 5, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 3, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1751, 2, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 2, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 761, 4, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 763, 4, 7, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1781, 4, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1783, 4, 6, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 3, 9, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1915, 3, 8, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 6, 10, #[0, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 6, 10, #[0, 0, 0, 0, 0, 0]⟩, -1)]⟩
+noncomputable def row15 : WeightedRow := ⟨mkRat (-8421231) 67108864, degreeTerms% "01217 1;01232 -1;04017 -1;04301 -1;05290 -1;05934 -1;05595 -1;06529 -1;08411 -1;08995 -1;06150 -1;06571 -1;08775 -1;09014 -1;09692 -1;10264 -1;10677 -1;10910 -1"⟩
 
-noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := [(EN.Certificate.SharedKeys.v01232, EN.Certificate.DegreeTransfer.P002.m0680), (EN.Certificate.SharedKeys.v04017, EN.Certificate.DegreeTransfer.P002.m0652), (EN.Certificate.SharedKeys.v04301, EN.Certificate.DegreeTransfer.P002.m0653), (EN.Certificate.SharedKeys.v05290, EN.Certificate.DegreeTransfer.P002.m0654), (EN.Certificate.SharedKeys.v05934, EN.Certificate.DegreeTransfer.P002.m0655), (EN.Certificate.SharedKeys.v05595, EN.Certificate.DegreeTransfer.P002.m0656), (EN.Certificate.SharedKeys.v06529, EN.Certificate.DegreeTransfer.P002.m0657), (EN.Certificate.SharedKeys.v08411, EN.Certificate.DegreeTransfer.P002.m0658), (EN.Certificate.SharedKeys.v08995, EN.Certificate.DegreeTransfer.P002.m0659), (EN.Certificate.SharedKeys.v06150, EN.Certificate.DegreeTransfer.P002.m0660), (EN.Certificate.SharedKeys.v06571, EN.Certificate.DegreeTransfer.P002.m0661), (EN.Certificate.SharedKeys.v08775, EN.Certificate.DegreeTransfer.P002.m0662), (EN.Certificate.SharedKeys.v09014, EN.Certificate.DegreeTransfer.P002.m0663), (EN.Certificate.SharedKeys.v09692, EN.Certificate.DegreeTransfer.P002.m0686), (EN.Certificate.SharedKeys.v10264, EN.Certificate.DegreeTransfer.P002.m0693), (EN.Certificate.SharedKeys.v10677, EN.Certificate.DegreeTransfer.P002.m0666), (EN.Certificate.SharedKeys.v10910, EN.Certificate.DegreeTransfer.P002.m0667)]
+noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01232 P002.0680;04017 P002.0652;04301 P002.0653;05290 P002.0654;05934 P002.0655;05595 P002.0656;06529 P002.0657;08411 P002.0658;08995 P002.0659;06150 P002.0660;06571 P002.0661;08775 P002.0662;09014 P002.0663;09692 P002.0686;10264 P002.0693;10677 P002.0666;10910 P002.0667"
 
 theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
 
@@ -1514,7 +1515,7 @@ theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
   replayDegreeOK_zero H w D hD pattern15 sizeOK15 0 row15
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK15)
 
-def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7, row8, row9, row10, row11, row12, row13, row14, row15]
+noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7, row8, row9, row10, row11, row12, row13, row14, row15]
 
 theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
