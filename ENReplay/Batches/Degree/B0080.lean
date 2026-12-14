@@ -1,4 +1,5 @@
 module
+
 meta import ENReplay.DegreeTransfer.Literal
 public import ENReplay.DegreeTransfer.VerifiedPattern
 public import ENReplay.DegreeTransfer.ReusableChecks
@@ -70,9 +71,28 @@ public import ENReplay.Keys.P014
 public import ENReplay.Keys.P022
 public import ENReplay.Keys.P023
 public import ENReplay.Keys.P024
+public import ENReplay.DegreeTransfer.P003
+public import ENReplay.DegreeTransfer.R003
+public import EN.Certificate.ReplayMin.Minimum3
+public import EN.Certificate.ReplayCatalogueKeys.Size4Part001
+public import EN.Certificate.ReplayCompact.Counts3Part000
+public import ENReplay.Keys.P001
+public import EN.Certificate.ReplayCatalogueKeys.Size5Part004
+public import EN.Certificate.ReplayCatalogueKeys.Size6Part004
+public import EN.Certificate.ReplayCatalogueKeys.Size6Part010
+public import EN.Certificate.ReplayCompact.Counts6Part014
+public import EN.Certificate.ReplayCompact.Counts6Part017
+public import ENReplay.Keys.P015
+public import ENReplay.Keys.P021
+public import ENReplay.Keys.P025
+public import ENReplay.Keys.P026
+public import ENReplay.Keys.P049
+public import ENReplay.DegreeTransfer.R000
 
 @[expose] public section
 
+/- ENReplay.Batches.Degree.B0080 -/
+section
 section
 namespace EN.Certificate.ReplayDegreeRows.Rows05120
 
@@ -1575,4 +1595,4526 @@ theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
   degreeReplayTerms_zero H w D rows (verifiedRows H w D hD)
 
 end EN.Certificate.ReplayDegreeRows.Rows05168
+end
+end
+
+/- ENReplay.Batches.Degree.B0081 -/
+section
+section
+namespace EN.Certificate.ReplayDegreeRows.Rows05184
+
+set_option maxRecDepth 30000
+set_option maxHeartbeats 20000000
+
+noncomputable def pattern0 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨185, (0, 4), (0, 4), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01904 (by decide +kernel))
+
+noncomputable def row0 : WeightedRow := ⟨mkRat (1957491) 67108864, degreeTerms% "01904 1;01906 -1;05198 -1;06303 -1;07213 -1;08765 -1;08574 -1;09128 -1;11967 -1;12064 -1;09606 -1;12570 -1;10049 -1;12738 -1;12820 -1;12987 -1;13129 -1;13346 -1"⟩
+
+noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01906 P002.0921;05198 P002.0956;06303 P002.0926;07213 P002.0940;08765 P002.0927;08574 P002.0948;09128 P002.0928;11967 R002.0932;12064 P002.0929;09606 P003.0962;12570 P002.0954;10049 P002.0944;12738 P002.0958;12820 P003.0961;12987 P002.0936;13129 P002.0959;13346 P002.0937"
+
+theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
+
+theorem witnessOK0 :
+    degreeRowCachedMasksOK pattern0 sizeOK0 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00185.vertex3 witnesses0 row0 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern0 sizeOK0 3 row0
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK0)
+
+noncomputable def pattern1 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨185, (0, 4), (0, 4), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01904 (by decide +kernel))
+
+noncomputable def row1 : WeightedRow := ⟨mkRat (-1475125) 33554432, degreeTerms% "01904 1;01914 -1;04517 -1;06303 -1;06140 -1;08765 -1;06301 -1;09128 -1;08763 -1;12064 -1;12288 -1;12570 -1;12435 -1;12738 -1;12568 -1;12987 -1;12737 -1;13346 -1"⟩
+
+noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01914 P002.0921;04517 P002.0922;06140 P002.0923;06301 P002.0924;08763 P002.0925;06303 P002.0926;08765 P002.0927;09128 P002.0928;12064 P002.0929;12288 P002.0930;12435 P002.0931;12568 P002.0953;12737 P002.0957;12570 P002.0954;12738 P002.0958;12987 P002.0936;13346 P002.0937"
+
+theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
+
+theorem witnessOK1 :
+    degreeRowCachedMasksOK pattern1 sizeOK1 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00185.vertex0 witnesses1 row1 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern1 sizeOK1 0 row1
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK1)
+
+noncomputable def pattern2 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨185, (0, 4), (0, 4), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01904 (by decide +kernel))
+
+noncomputable def row2 : WeightedRow := ⟨mkRat (-1204833) 33554432, degreeTerms% "01904 1;01910 -1;04837 -1;07213 -1;06140 -1;08765 -1;07210 -1;11967 -1;08763 -1;12064 -1;07278 -1;10049 -1;12435 -1;12738 -1;10045 -1;13129 -1;12737 -1;13346 -1"⟩
+
+noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01910 P002.0921;04837 P002.0938;06140 P002.0923;07210 R002.0933;08763 P002.0925;07213 P002.0940;08765 P002.0927;11967 R002.0932;12064 P002.0929;07278 P002.0942;12435 P002.0931;10045 P002.0943;12737 P002.0957;10049 P002.0944;12738 P002.0958;13129 P002.0959;13346 P002.0937"
+
+theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
+
+theorem witnessOK2 :
+    degreeRowCachedMasksOK pattern2 sizeOK2 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00185.vertex1 witnesses2 row2 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern2 sizeOK2 1 row2
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK2)
+
+noncomputable def pattern3 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨185, (0, 4), (0, 4), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01904 (by decide +kernel))
+
+noncomputable def row3 : WeightedRow := ⟨mkRat (-7530601) 33554432, degreeTerms% "01904 1;01907 -1;05195 -1;08574 -1;06301 -1;09128 -1;07210 -1;11967 -1;08763 -1;12064 -1;09601 -1;12820 -1;12568 -1;12987 -1;10045 -1;13129 -1;12737 -1;13346 -1"⟩
+
+noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01907 P002.0921;05195 P002.0947;06301 P002.0924;07210 R002.0933;08763 P002.0925;08574 P002.0948;09128 P002.0928;11967 R002.0932;12064 P002.0929;09601 P003.0960;12568 P002.0953;10045 P002.0943;12737 P002.0957;12820 P003.0961;12987 P002.0936;13129 P002.0959;13346 P002.0937"
+
+theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
+
+theorem witnessOK3 :
+    degreeRowCachedMasksOK pattern3 sizeOK3 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00185.vertex2 witnesses3 row3 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern3 sizeOK3 2 row3
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK3)
+
+noncomputable def pattern4 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨185, (0, 4), (0, 4), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01904 (by decide +kernel))
+
+noncomputable def row4 : WeightedRow := ⟨mkRat (-84805) 67108864, degreeTerms% "01904 1;01905 -1;05971 -1;09606 -1;12288 -1;12570 -1;07278 -1;10049 -1;12435 -1;12738 -1;09601 -1;12820 -1;12568 -1;12987 -1;10045 -1;13129 -1;12737 -1;13346 -1"⟩
+
+noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01905 P002.0921;05971 P002.0951;12288 P002.0930;07278 P002.0942;12435 P002.0931;09601 P003.0960;12568 P002.0953;10045 P002.0943;12737 P002.0957;09606 P003.0962;12570 P002.0954;10049 P002.0944;12738 P002.0958;12820 P003.0961;12987 P002.0936;13129 P002.0959;13346 P002.0937"
+
+theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
+
+theorem witnessOK4 :
+    degreeRowCachedMasksOK pattern4 sizeOK4 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00185.vertex4 witnesses4 row4 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern4 sizeOK4 4 row4
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK4)
+
+noncomputable def pattern5 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨694, (1, 4), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05192 (by decide +kernel))
+
+noncomputable def row5 : WeightedRow := ⟨mkRat (-147217) 16777216, degreeTerms% "05192 1;05198 -1;16301 -1;16966 -1;17055 -1;18551 -1;18149 -1;18882 -1;21982 -1;22605 -1;18249 -1;22223 -1;19097 -1;22808 -1;25694 -1;25917 -1;26060 -1;26836 -1;24153 -1;24221 -1;24753 -1;26438 -1;26506 -1;26616 -1;28132 -1;28253 -1;27443 -1;28310 -1;27756 -1;28430 -1;28530 -1;28651 -1;28772 -1;28916 -1"⟩
+
+noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05198 R002.0854;16301 R002.0855;16966 R002.0856;17055 R002.0857;18551 R002.0858;18149 R002.0859;18882 R002.0860;21982 R002.0861;22605 R002.0862;18249 R002.0863;22223 R002.0864;19097 R002.0865;22808 R002.0866;25694 R002.0867;25917 R002.0868;26060 R002.0869;26836 R002.0870;24153 R002.0871;24221 R002.0872;24753 R002.0873;26438 R002.0874;26506 R002.0875;26616 R002.0876;28132 R002.0877;28253 R002.0878;27443 R002.0879;28310 R002.0934;27756 R002.0881;28430 R002.0882;28530 R002.0883;28651 R002.0884;28772 R002.0885;28916 R002.0886"
+
+theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
+
+theorem witnessOK5 :
+    degreeRowCachedMasksOK pattern5 sizeOK5 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00694.vertex0 witnesses5 row5 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern5 sizeOK5 0 row5
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK5)
+
+noncomputable def pattern6 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨694, (1, 4), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05192 (by decide +kernel))
+
+noncomputable def row6 : WeightedRow := ⟨mkRat (-80289) 67108864, degreeTerms% "05192 1;05197 -1;16421 -1;16966 -1;18400 -1;18551 -1;18446 -1;18882 -1;22538 -1;22605 -1;22075 -1;22223 -1;22707 -1;22808 -1;25861 -1;25917 -1;26770 -1;26836 -1;22160 -1;24221 -1;25755 -1;26438 -1;26078 -1;26616 -1;28187 -1;28253 -1;28279 -1;28310 -1;28364 -1;28430 -1;28585 -1;28651 -1;28838 -1;28916 -1"⟩
+
+noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05197 R002.0854;16421 R002.0887;16966 R002.0856;18400 R002.0928;18551 R002.0858;18446 R002.0889;18882 R002.0860;22538 R002.0929;22605 R002.0862;22075 R002.0891;22223 R002.0864;22707 R002.0892;22808 R002.0866;25861 R002.0920;25917 R002.0868;26770 R002.0894;26836 R002.0870;22160 R002.0895;24221 R002.0872;25755 R002.0896;26438 R002.0874;26078 R002.0897;26616 R002.0876;28187 R002.0898;28253 R002.0878;28279 R002.0935;28310 R002.0934;28364 R002.0900;28430 R002.0882;28585 R002.0901;28651 R002.0884;28838 R002.0902;28916 R002.0886"
+
+theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
+
+theorem witnessOK6 :
+    degreeRowCachedMasksOK pattern6 sizeOK6 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00694.vertex1 witnesses6 row6 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern6 sizeOK6 1 row6
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK6)
+
+noncomputable def pattern7 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨694, (1, 4), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05192 (by decide +kernel))
+
+noncomputable def row7 : WeightedRow := ⟨mkRat (-13017) 4194304, degreeTerms% "05192 1;05196 -1;16721 -1;17055 -1;18400 -1;18551 -1;21848 -1;21982 -1;22538 -1;22605 -1;18960 -1;19097 -1;22707 -1;22808 -1;26026 -1;26060 -1;26770 -1;26836 -1;24515 -1;24753 -1;25755 -1;26438 -1;28098 -1;28132 -1;28187 -1;28253 -1;27507 -1;27756 -1;28364 -1;28430 -1;28706 -1;28772 -1;28838 -1;28916 -1"⟩
+
+noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05196 R002.0854;16721 R002.0903;17055 R002.0857;18400 R002.0928;18551 R002.0858;21848 R002.0904;21982 R002.0861;22538 R002.0929;22605 R002.0862;18960 R002.0905;19097 R002.0865;22707 R002.0892;22808 R002.0866;26026 R002.0906;26060 R002.0869;26770 R002.0894;26836 R002.0870;24515 R002.0907;24753 R002.0873;25755 R002.0896;26438 R002.0874;28098 R002.0908;28132 R002.0877;28187 R002.0898;28253 R002.0878;27507 R002.0909;27756 R002.0881;28364 R002.0900;28430 R002.0882;28706 R002.0910;28772 R002.0885;28838 R002.0902;28916 R002.0886"
+
+theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
+
+theorem witnessOK7 :
+    degreeRowCachedMasksOK pattern7 sizeOK7 2 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00694.vertex2 witnesses7 row7 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern7 sizeOK7 2 row7
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK7)
+
+noncomputable def pattern8 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨694, (1, 4), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05192 (by decide +kernel))
+
+noncomputable def row8 : WeightedRow := ⟨mkRat (-9165389) 67108864, degreeTerms% "05192 1;05195 -1;17941 -1;18149 -1;18446 -1;18882 -1;21848 -1;21982 -1;22538 -1;22605 -1;25632 -1;25694 -1;25861 -1;25917 -1;26026 -1;26060 -1;26770 -1;26836 -1;25964 -1;26506 -1;26078 -1;26616 -1;28098 -1;28132 -1;28187 -1;28253 -1;28475 -1;28530 -1;28585 -1;28651 -1;28706 -1;28772 -1;28838 -1;28916 -1"⟩
+
+noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05195 R002.0854;17941 R002.0911;18149 R002.0859;18446 R002.0889;18882 R002.0860;21848 R002.0904;21982 R002.0861;22538 R002.0929;22605 R002.0862;25632 R002.0927;25694 R002.0867;25861 R002.0920;25917 R002.0868;26026 R002.0906;26060 R002.0869;26770 R002.0894;26836 R002.0870;25964 R002.0913;26506 R002.0875;26078 R002.0897;26616 R002.0876;28098 R002.0908;28132 R002.0877;28187 R002.0898;28253 R002.0878;28475 R002.0914;28530 R002.0883;28585 R002.0901;28651 R002.0884;28706 R002.0910;28772 R002.0885;28838 R002.0902;28916 R002.0886"
+
+theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
+
+theorem witnessOK8 :
+    degreeRowCachedMasksOK pattern8 sizeOK8 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00694.vertex3 witnesses8 row8 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern8 sizeOK8 3 row8
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK8)
+
+noncomputable def pattern9 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨694, (1, 4), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05192 (by decide +kernel))
+
+noncomputable def row9 : WeightedRow := ⟨mkRat (1490995) 33554432, degreeTerms% "05192 1;05194 -1;18009 -1;18249 -1;22075 -1;22223 -1;18960 -1;19097 -1;22707 -1;22808 -1;25632 -1;25694 -1;25861 -1;25917 -1;26026 -1;26060 -1;26770 -1;26836 -1;27417 -1;27443 -1;28279 -1;28310 -1;27507 -1;27756 -1;28364 -1;28430 -1;28475 -1;28530 -1;28585 -1;28651 -1;28706 -1;28772 -1;28838 -1;28916 -1"⟩
+
+noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05194 R002.0854;18009 R002.0915;18249 R002.0863;22075 R002.0891;22223 R002.0864;18960 R002.0905;19097 R002.0865;22707 R002.0892;22808 R002.0866;25632 R002.0927;25694 R002.0867;25861 R002.0920;25917 R002.0868;26026 R002.0906;26060 R002.0869;26770 R002.0894;26836 R002.0870;27417 R002.0922;27443 R002.0879;28279 R002.0935;28310 R002.0934;27507 R002.0909;27756 R002.0881;28364 R002.0900;28430 R002.0882;28475 R002.0914;28530 R002.0883;28585 R002.0901;28651 R002.0884;28706 R002.0910;28772 R002.0885;28838 R002.0902;28916 R002.0886"
+
+theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
+
+theorem witnessOK9 :
+    degreeRowCachedMasksOK pattern9 sizeOK9 4 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00694.vertex4 witnesses9 row9 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern9 sizeOK9 4 row9
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK9)
+
+noncomputable def pattern10 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨694, (1, 4), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05192 (by decide +kernel))
+
+noncomputable def row10 : WeightedRow := ⟨mkRat (255825) 33554432, degreeTerms% "05192 1;05193 -1;21792 -1;24153 -1;22160 -1;24221 -1;24515 -1;24753 -1;25755 -1;26438 -1;25964 -1;26506 -1;26078 -1;26616 -1;28098 -1;28132 -1;28187 -1;28253 -1;27417 -1;27443 -1;28279 -1;28310 -1;27507 -1;27756 -1;28364 -1;28430 -1;28475 -1;28530 -1;28585 -1;28651 -1;28706 -1;28772 -1;28838 -1;28916 -1"⟩
+
+noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05193 R002.0854;21792 R002.0917;24153 R002.0871;22160 R002.0895;24221 R002.0872;24515 R002.0907;24753 R002.0873;25755 R002.0896;26438 R002.0874;25964 R002.0913;26506 R002.0875;26078 R002.0897;26616 R002.0876;28098 R002.0908;28132 R002.0877;28187 R002.0898;28253 R002.0878;27417 R002.0922;27443 R002.0879;28279 R002.0935;28310 R002.0934;27507 R002.0909;27756 R002.0881;28364 R002.0900;28430 R002.0882;28475 R002.0914;28530 R002.0883;28585 R002.0901;28651 R002.0884;28706 R002.0910;28772 R002.0885;28838 R002.0902;28916 R002.0886"
+
+theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
+
+theorem witnessOK10 :
+    degreeRowCachedMasksOK pattern10 sizeOK10 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00694.vertex5 witnesses10 row10 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern10 sizeOK10 5 row10
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK10)
+
+noncomputable def pattern11 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨185, (0, 4), (1, 2), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01920 (by decide +kernel))
+
+noncomputable def row11 : WeightedRow := ⟨mkRat (-622603) 33554432, degreeTerms% "01920 1;01922 -1;05205 -1;06331 -1;07187 -1;08786 -1;08586 -1;09139 -1;11972 -1;12074 -1;09598 -1;12585 -1;09979 -1;12733 -1;12775 -1;12993 -1;13084 -1;13352 -1"⟩
+
+noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01922 P002.0921;05205 P002.0956;06331 P002.0926;07187 P002.0940;08786 P002.0927;08586 P002.0948;09139 P002.0928;11972 R002.0932;12074 P002.0929;09598 P002.0952;12585 P002.0954;09979 P002.0944;12733 P002.0935;12775 P002.0950;12993 P002.0936;13084 P002.0945;13352 P002.0937"
+
+theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
+
+theorem witnessOK11 :
+    degreeRowCachedMasksOK pattern11 sizeOK11 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00185.vertex3 witnesses11 row11 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern11 sizeOK11 3 row11
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK11)
+
+noncomputable def pattern12 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨185, (0, 4), (1, 2), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01920 (by decide +kernel))
+
+noncomputable def row12 : WeightedRow := ⟨mkRat (-870879) 67108864, degreeTerms% "01920 1;01934 -1;04528 -1;06331 -1;06146 -1;08786 -1;06308 -1;09139 -1;08770 -1;12074 -1;12310 -1;12585 -1;12366 -1;12733 -1;12539 -1;12993 -1;12640 -1;13352 -1"⟩
+
+noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01934 P002.0921;04528 P002.0922;06146 P002.0923;06308 P002.0924;08770 P002.0925;06331 P002.0926;08786 P002.0927;09139 P002.0928;12074 P002.0929;12310 P002.0955;12366 P002.0931;12539 P003.0963;12640 P002.0933;12585 P002.0954;12733 P002.0935;12993 P002.0936;13352 P002.0937"
+
+theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
+
+theorem witnessOK12 :
+    degreeRowCachedMasksOK pattern12 sizeOK12 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00185.vertex0 witnesses12 row12 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern12 sizeOK12 0 row12
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK12)
+
+noncomputable def pattern13 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨185, (0, 4), (1, 2), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01920 (by decide +kernel))
+
+noncomputable def row13 : WeightedRow := ⟨mkRat (635279) 33554432, degreeTerms% "01920 1;01929 -1;04805 -1;07187 -1;06146 -1;08786 -1;07124 -1;11972 -1;08770 -1;12074 -1;07236 -1;09979 -1;12366 -1;12733 -1;09849 -1;13084 -1;12640 -1;13352 -1"⟩
+
+noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01929 P002.0921;04805 P002.0938;06146 P002.0923;07124 R002.0933;08770 P002.0925;07187 P002.0940;08786 P002.0927;11972 R002.0932;12074 P002.0929;07236 P002.0942;12366 P002.0931;09849 P002.0943;12640 P002.0933;09979 P002.0944;12733 P002.0935;13084 P002.0945;13352 P002.0937"
+
+theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
+
+theorem witnessOK13 :
+    degreeRowCachedMasksOK pattern13 sizeOK13 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00185.vertex1 witnesses13 row13 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern13 sizeOK13 1 row13
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK13)
+
+noncomputable def pattern14 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨185, (0, 4), (1, 2), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01920 (by decide +kernel))
+
+noncomputable def row14 : WeightedRow := ⟨mkRat (-3968919) 33554432, degreeTerms% "01920 1;01925 -1;05097 -1;08586 -1;06308 -1;09139 -1;07124 -1;11972 -1;08770 -1;12074 -1;09528 -1;12775 -1;12539 -1;12993 -1;09849 -1;13084 -1;12640 -1;13352 -1"⟩
+
+noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01925 P002.0921;05097 P002.0947;06308 P002.0924;07124 R002.0933;08770 P002.0925;08586 P002.0948;09139 P002.0928;11972 R002.0932;12074 P002.0929;09528 P003.0960;12539 P003.0963;09849 P002.0943;12640 P002.0933;12775 P002.0950;12993 P002.0936;13084 P002.0945;13352 P002.0937"
+
+theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
+
+theorem witnessOK14 :
+    degreeRowCachedMasksOK pattern14 sizeOK14 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00185.vertex2 witnesses14 row14 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern14 sizeOK14 2 row14
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK14)
+
+noncomputable def pattern15 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨185, (0, 4), (1, 2), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01920 (by decide +kernel))
+
+noncomputable def row15 : WeightedRow := ⟨mkRat (629081) 33554432, degreeTerms% "01920 1;01921 -1;05983 -1;09598 -1;12310 -1;12585 -1;07236 -1;09979 -1;12366 -1;12733 -1;09528 -1;12775 -1;12539 -1;12993 -1;09849 -1;13084 -1;12640 -1;13352 -1"⟩
+
+noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01921 P002.0921;05983 P002.0951;12310 P002.0955;07236 P002.0942;12366 P002.0931;09528 P003.0960;12539 P003.0963;09849 P002.0943;12640 P002.0933;09598 P002.0952;12585 P002.0954;09979 P002.0944;12733 P002.0935;12775 P002.0950;12993 P002.0936;13084 P002.0945;13352 P002.0937"
+
+theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
+
+theorem witnessOK15 :
+    degreeRowCachedMasksOK pattern15 sizeOK15 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00185.vertex4 witnesses15 row15 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern15 sizeOK15 4 row15
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK15)
+
+noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7, row8, row9, row10, row11, row12, row13, row14, row15]
+
+theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
+  intro row hr
+  simp only [rows, List.mem_cons, List.mem_nil_iff, or_false] at hr
+  rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact rowOK0 H w D hD
+  · exact rowOK1 H w D hD
+  · exact rowOK2 H w D hD
+  · exact rowOK3 H w D hD
+  · exact rowOK4 H w D hD
+  · exact rowOK5 H w D hD
+  · exact rowOK6 H w D hD
+  · exact rowOK7 H w D hD
+  · exact rowOK8 H w D hD
+  · exact rowOK9 H w D hD
+  · exact rowOK10 H w D hD
+  · exact rowOK11 H w D hD
+  · exact rowOK12 H w D hD
+  · exact rowOK13 H w D hD
+  · exact rowOK14 H w D hD
+  · exact rowOK15 H w D hD
+
+theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ((rows.map degreeReplayTerms).map fun (q, l) =>
+      (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
+  degreeReplayTerms_zero H w D rows (verifiedRows H w D hD)
+
+end EN.Certificate.ReplayDegreeRows.Rows05184
+end
+
+section
+namespace EN.Certificate.ReplayDegreeRows.Rows05200
+
+set_option maxRecDepth 30000
+set_option maxHeartbeats 20000000
+
+noncomputable def pattern0 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨694, (1, 4), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05199 (by decide +kernel))
+
+noncomputable def row0 : WeightedRow := ⟨mkRat (-1154409) 33554432, degreeTerms% "05199 1;05205 -1;16302 -1;16967 -1;17054 -1;18553 -1;18150 -1;18883 -1;21983 -1;22607 -1;18247 -1;22218 -1;19094 -1;22802 -1;25689 -1;25918 -1;26059 -1;26837 -1;24157 -1;24224 -1;24751 -1;26442 -1;26513 -1;26623 -1;28133 -1;28254 -1;27442 -1;28311 -1;27755 -1;28431 -1;28531 -1;28652 -1;28773 -1;28917 -1"⟩
+
+noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05205 R002.0854;16302 R002.0855;16967 R002.0856;17054 R002.0857;18553 R002.0858;18150 R002.0859;18883 R002.0860;21983 R002.0861;22607 R002.0862;18247 R002.0863;22218 R002.0864;19094 R002.0865;22802 R002.0866;25689 R002.0867;25918 R002.0868;26059 R002.0869;26837 R002.0870;24157 R002.0871;24224 R002.0872;24751 R002.0873;26442 R002.0874;26513 R002.0875;26623 R002.0876;28133 R002.0877;28254 R002.0878;27442 R002.0879;28311 R002.0880;27755 R002.0881;28431 R002.0882;28531 R002.0883;28652 R002.0884;28773 R002.0885;28917 R002.0886"
+
+theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
+
+theorem witnessOK0 :
+    degreeRowCachedMasksOK pattern0 sizeOK0 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00694.vertex0 witnesses0 row0 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern0 sizeOK0 0 row0
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK0)
+
+noncomputable def pattern1 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨694, (1, 4), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05199 (by decide +kernel))
+
+noncomputable def row1 : WeightedRow := ⟨mkRat (-1848687) 67108864, degreeTerms% "05199 1;05204 -1;16426 -1;16967 -1;18402 -1;18553 -1;18450 -1;18883 -1;22540 -1;22607 -1;22073 -1;22218 -1;22704 -1;22802 -1;25863 -1;25918 -1;26771 -1;26837 -1;22165 -1;24224 -1;25760 -1;26442 -1;26083 -1;26623 -1;28188 -1;28254 -1;28280 -1;28311 -1;28365 -1;28431 -1;28586 -1;28652 -1;28839 -1;28917 -1"⟩
+
+noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05204 R002.0854;16426 R002.0887;16967 R002.0856;18402 R002.0928;18553 R002.0858;18450 R002.0889;18883 R002.0860;22540 R002.0929;22607 R002.0862;22073 R002.0891;22218 R002.0864;22704 R002.0892;22802 R002.0866;25863 R002.0920;25918 R002.0868;26771 R002.0894;26837 R002.0870;22165 R002.0895;24224 R002.0872;25760 R002.0896;26442 R002.0874;26083 R002.0897;26623 R002.0876;28188 R002.0898;28254 R002.0878;28280 R002.0899;28311 R002.0880;28365 R002.0900;28431 R002.0882;28586 R002.0901;28652 R002.0884;28839 R002.0902;28917 R002.0886"
+
+theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
+
+theorem witnessOK1 :
+    degreeRowCachedMasksOK pattern1 sizeOK1 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00694.vertex1 witnesses1 row1 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern1 sizeOK1 1 row1
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK1)
+
+noncomputable def pattern2 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨694, (1, 4), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05199 (by decide +kernel))
+
+noncomputable def row2 : WeightedRow := ⟨mkRat (1007557) 67108864, degreeTerms% "05199 1;05203 -1;16711 -1;17054 -1;18402 -1;18553 -1;21849 -1;21983 -1;22540 -1;22607 -1;18959 -1;19094 -1;22704 -1;22802 -1;26020 -1;26059 -1;26771 -1;26837 -1;24505 -1;24751 -1;25760 -1;26442 -1;28099 -1;28133 -1;28188 -1;28254 -1;27493 -1;27755 -1;28365 -1;28431 -1;28707 -1;28773 -1;28839 -1;28917 -1"⟩
+
+noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05203 R002.0854;16711 R002.0903;17054 R002.0857;18402 R002.0928;18553 R002.0858;21849 R002.0904;21983 R002.0861;22540 R002.0929;22607 R002.0862;18959 R002.0905;19094 R002.0865;22704 R002.0892;22802 R002.0866;26020 R002.0906;26059 R002.0869;26771 R002.0894;26837 R002.0870;24505 R002.0907;24751 R002.0873;25760 R002.0896;26442 R002.0874;28099 R002.0908;28133 R002.0877;28188 R002.0898;28254 R002.0878;27493 R002.0909;27755 R002.0881;28365 R002.0900;28431 R002.0882;28707 R002.0910;28773 R002.0885;28839 R002.0902;28917 R002.0886"
+
+theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
+
+theorem witnessOK2 :
+    degreeRowCachedMasksOK pattern2 sizeOK2 2 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00694.vertex2 witnesses2 row2 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern2 sizeOK2 2 row2
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK2)
+
+noncomputable def pattern3 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨694, (1, 4), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05199 (by decide +kernel))
+
+noncomputable def row3 : WeightedRow := ⟨mkRat (-233671) 8388608, degreeTerms% "05199 1;05202 -1;17934 -1;18150 -1;18450 -1;18883 -1;21849 -1;21983 -1;22540 -1;22607 -1;25634 -1;25689 -1;25863 -1;25918 -1;26020 -1;26059 -1;26771 -1;26837 -1;25967 -1;26513 -1;26083 -1;26623 -1;28099 -1;28133 -1;28188 -1;28254 -1;28476 -1;28531 -1;28586 -1;28652 -1;28707 -1;28773 -1;28839 -1;28917 -1"⟩
+
+noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05202 R002.0854;17934 R002.0930;18150 R002.0859;18450 R002.0889;18883 R002.0860;21849 R002.0904;21983 R002.0861;22540 R002.0929;22607 R002.0862;25634 R002.0927;25689 R002.0867;25863 R002.0920;25918 R002.0868;26020 R002.0906;26059 R002.0869;26771 R002.0894;26837 R002.0870;25967 R002.0931;26513 R002.0875;26083 R002.0897;26623 R002.0876;28099 R002.0908;28133 R002.0877;28188 R002.0898;28254 R002.0878;28476 R002.0914;28531 R002.0883;28586 R002.0901;28652 R002.0884;28707 R002.0910;28773 R002.0885;28839 R002.0902;28917 R002.0886"
+
+theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
+
+theorem witnessOK3 :
+    degreeRowCachedMasksOK pattern3 sizeOK3 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00694.vertex3 witnesses3 row3 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern3 sizeOK3 3 row3
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK3)
+
+noncomputable def pattern4 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨694, (1, 4), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05199 (by decide +kernel))
+
+noncomputable def row4 : WeightedRow := ⟨mkRat (347235) 16777216, degreeTerms% "05199 1;05201 -1;18012 -1;18247 -1;22073 -1;22218 -1;18959 -1;19094 -1;22704 -1;22802 -1;25634 -1;25689 -1;25863 -1;25918 -1;26020 -1;26059 -1;26771 -1;26837 -1;27413 -1;27442 -1;28280 -1;28311 -1;27493 -1;27755 -1;28365 -1;28431 -1;28476 -1;28531 -1;28586 -1;28652 -1;28707 -1;28773 -1;28839 -1;28917 -1"⟩
+
+noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05201 R002.0854;18012 R002.0915;18247 R002.0863;22073 R002.0891;22218 R002.0864;18959 R002.0905;19094 R002.0865;22704 R002.0892;22802 R002.0866;25634 R002.0927;25689 R002.0867;25863 R002.0920;25918 R002.0868;26020 R002.0906;26059 R002.0869;26771 R002.0894;26837 R002.0870;27413 R002.0922;27442 R002.0879;28280 R002.0899;28311 R002.0880;27493 R002.0909;27755 R002.0881;28365 R002.0900;28431 R002.0882;28476 R002.0914;28531 R002.0883;28586 R002.0901;28652 R002.0884;28707 R002.0910;28773 R002.0885;28839 R002.0902;28917 R002.0886"
+
+theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
+
+theorem witnessOK4 :
+    degreeRowCachedMasksOK pattern4 sizeOK4 4 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00694.vertex4 witnesses4 row4 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern4 sizeOK4 4 row4
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK4)
+
+noncomputable def pattern5 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨694, (1, 4), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05199 (by decide +kernel))
+
+noncomputable def row5 : WeightedRow := ⟨mkRat (2477) 1048576, degreeTerms% "05199 1;05200 -1;21796 -1;24157 -1;22165 -1;24224 -1;24505 -1;24751 -1;25760 -1;26442 -1;25967 -1;26513 -1;26083 -1;26623 -1;28099 -1;28133 -1;28188 -1;28254 -1;27413 -1;27442 -1;28280 -1;28311 -1;27493 -1;27755 -1;28365 -1;28431 -1;28476 -1;28531 -1;28586 -1;28652 -1;28707 -1;28773 -1;28839 -1;28917 -1"⟩
+
+noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05200 R002.0854;21796 R002.0917;24157 R002.0871;22165 R002.0895;24224 R002.0872;24505 R002.0907;24751 R002.0873;25760 R002.0896;26442 R002.0874;25967 R002.0931;26513 R002.0875;26083 R002.0897;26623 R002.0876;28099 R002.0908;28133 R002.0877;28188 R002.0898;28254 R002.0878;27413 R002.0922;27442 R002.0879;28280 R002.0899;28311 R002.0880;27493 R002.0909;27755 R002.0881;28365 R002.0900;28431 R002.0882;28476 R002.0914;28531 R002.0883;28586 R002.0901;28652 R002.0884;28707 R002.0910;28773 R002.0885;28839 R002.0902;28917 R002.0886"
+
+theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
+
+theorem witnessOK5 :
+    degreeRowCachedMasksOK pattern5 sizeOK5 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00694.vertex5 witnesses5 row5 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern5 sizeOK5 5 row5
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK5)
+
+noncomputable def pattern6 : Pattern :=
+  DegreeReuse.fromVerified 1 ⟨7, (0, 1), (0, 1), #[0, 1, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00075 (by decide +kernel))
+
+noncomputable def row6 : WeightedRow := ⟨mkRat (-1270765) 67108864, degreeTerms% "00075 1;00076 -1;00462 -1;00601 -1;00588 -1;00684 -1"⟩
+
+noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00076 P001.0443;00462 P001.0483;00588 P001.0482;00601 P001.0479;00684 P001.0602"
+
+theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
+
+theorem witnessOK6 :
+    degreeRowCachedMasksOK pattern6 sizeOK6 2 EN.Certificate.ReplayDegreeMaskRows.Size3Mask00007.vertex2 witnesses6 row6 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern6 sizeOK6 2 row6
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK6)
+
+noncomputable def pattern7 : Pattern :=
+  DegreeReuse.fromVerified 1 ⟨7, (0, 1), (0, 1), #[0, 1, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00075 (by decide +kernel))
+
+noncomputable def row7 : WeightedRow := ⟨mkRat (-447331) 16777216, degreeTerms% "00075 1;00079 -1;00292 -1;00601 -1;00531 -1;00684 -1"⟩
+
+noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00079 P001.0443;00292 P001.0477;00531 P001.0604;00601 P001.0479;00684 P001.0602"
+
+theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
+
+theorem witnessOK7 :
+    degreeRowCachedMasksOK pattern7 sizeOK7 1 EN.Certificate.ReplayDegreeMaskRows.Size3Mask00007.vertex1 witnesses7 row7 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern7 sizeOK7 1 row7
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK7)
+
+noncomputable def pattern8 : Pattern :=
+  DegreeReuse.fromVerified 1 ⟨7, (0, 1), (0, 1), #[0, 1, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00075 (by decide +kernel))
+
+noncomputable def row8 : WeightedRow := ⟨mkRat (-2633757) 67108864, degreeTerms% "00075 1;00085 -1;00282 -1;00588 -1;00531 -1;00684 -1"⟩
+
+noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00085 P001.0443;00282 P001.0481;00531 P001.0604;00588 P001.0482;00684 P001.0602"
+
+theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
+
+theorem witnessOK8 :
+    degreeRowCachedMasksOK pattern8 sizeOK8 0 EN.Certificate.ReplayDegreeMaskRows.Size3Mask00007.vertex0 witnesses8 row8 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern8 sizeOK8 0 row8
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK8)
+
+noncomputable def pattern9 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨15, (0, 1), (0, 1), #[0, 0, 1, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00274 (by decide +kernel))
+
+noncomputable def row9 : WeightedRow := ⟨mkRat (-166289) 33554432, degreeTerms% "00274 1;00277 -1;01173 -1;02729 -1;01531 -1;02931 -1;02035 -1;03093 -1;02280 -1;03339 -1"⟩
+
+noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00277 P001.0481;01173 P001.0535;01531 P001.0525;02035 P001.0532;02280 P002.0685;02729 P001.0536;02931 P001.0529;03093 P001.0534;03339 P001.0530"
+
+theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
+
+theorem witnessOK9 :
+    degreeRowCachedMasksOK pattern9 sizeOK9 2 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00015.vertex2 witnesses9 row9 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern9 sizeOK9 2 row9
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK9)
+
+noncomputable def pattern10 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨15, (0, 1), (0, 1), #[0, 0, 1, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00274 (by decide +kernel))
+
+noncomputable def row10 : WeightedRow := ⟨mkRat (-7503) 2097152, degreeTerms% "00274 1;00275 -1;01971 -1;02729 -1;02424 -1;02931 -1;02556 -1;03093 -1;02789 -1;03339 -1"⟩
+
+noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00275 P001.0481;01971 P001.0537;02424 P003.0965;02556 P001.0573;02789 P001.0528;02729 P001.0536;02931 P001.0529;03093 P001.0534;03339 P001.0530"
+
+theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
+
+theorem witnessOK10 :
+    degreeRowCachedMasksOK pattern10 sizeOK10 3 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00015.vertex3 witnesses10 row10 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern10 sizeOK10 3 row10
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK10)
+
+noncomputable def pattern11 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨15, (0, 1), (0, 1), #[0, 0, 1, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00274 (by decide +kernel))
+
+noncomputable def row11 : WeightedRow := ⟨mkRat (-62035) 2097152, degreeTerms% "00274 1;00293 -1;00881 -1;01531 -1;02424 -1;02931 -1;01450 -1;02280 -1;02789 -1;03339 -1"⟩
+
+noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00293 P001.0481;00881 P001.0566;01450 P002.0684;01531 P001.0525;02280 P002.0685;02424 P003.0965;02789 P001.0528;02931 P001.0529;03339 P001.0530"
+
+theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
+
+theorem witnessOK11 :
+    degreeRowCachedMasksOK pattern11 sizeOK11 0 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00015.vertex0 witnesses11 row11 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern11 sizeOK11 0 row11
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK11)
+
+noncomputable def pattern12 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨15, (0, 1), (0, 1), #[0, 0, 1, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00274 (by decide +kernel))
+
+noncomputable def row12 : WeightedRow := ⟨mkRat (-505217) 67108864, degreeTerms% "00274 1;00283 -1;01112 -1;02035 -1;02556 -1;03093 -1;01450 -1;02280 -1;02789 -1;03339 -1"⟩
+
+noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00283 P001.0481;01112 P001.0572;01450 P002.0684;02035 P001.0532;02280 P002.0685;02556 P001.0573;02789 P001.0528;03093 P001.0534;03339 P001.0530"
+
+theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
+
+theorem witnessOK12 :
+    degreeRowCachedMasksOK pattern12 sizeOK12 1 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00015.vertex1 witnesses12 row12 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern12 sizeOK12 1 row12
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK12)
+
+noncomputable def pattern13 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨185, (1, 2), (1, 2), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01957 (by decide +kernel))
+
+noncomputable def row13 : WeightedRow := ⟨mkRat (-610889) 33554432, degreeTerms% "01957 1;01959 -1;05212 -1;06401 -1;07160 -1;08870 -1;08620 -1;09158 -1;11984 -1;12103 -1;09579 -1;12571 -1;09951 -1;12715 -1;12748 -1;13006 -1;13057 -1;13365 -1"⟩
+
+noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01959 P002.0921;05212 P002.0956;06401 P002.0926;07160 P002.0940;08870 P002.0927;08620 P002.0948;09158 P002.0928;11984 R002.0932;12103 P002.0929;09579 P002.0952;12571 P002.0934;09951 P002.0944;12715 P002.0935;12748 P002.0950;13006 P002.0936;13057 P002.0945;13365 P002.0937"
+
+theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
+
+theorem witnessOK13 :
+    degreeRowCachedMasksOK pattern13 sizeOK13 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00185.vertex3 witnesses13 row13 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern13 sizeOK13 3 row13
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK13)
+
+noncomputable def pattern14 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨185, (1, 2), (1, 2), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01957 (by decide +kernel))
+
+noncomputable def row14 : WeightedRow := ⟨mkRat (775) 2097152, degreeTerms% "01957 1;01971 -1;04540 -1;06401 -1;06165 -1;08870 -1;06336 -1;09158 -1;08805 -1;12103 -1;12287 -1;12571 -1;12336 -1;12715 -1;12517 -1;13006 -1;12587 -1;13365 -1"⟩
+
+noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01971 P002.0921;04540 P002.0922;06165 P002.0923;06336 P002.0924;08805 P002.0925;06401 P002.0926;08870 P002.0927;09158 P002.0928;12103 P002.0929;12287 P002.0955;12336 P002.0931;12517 P003.0963;12587 P002.0933;12571 P002.0934;12715 P002.0935;13006 P002.0936;13365 P002.0937"
+
+theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
+
+theorem witnessOK14 :
+    degreeRowCachedMasksOK pattern14 sizeOK14 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00185.vertex0 witnesses14 row14 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern14 sizeOK14 0 row14
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK14)
+
+noncomputable def pattern15 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨185, (1, 2), (1, 2), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01957 (by decide +kernel))
+
+noncomputable def row15 : WeightedRow := ⟨mkRat (337181) 67108864, degreeTerms% "01957 1;01966 -1;04785 -1;07160 -1;06165 -1;08870 -1;07098 -1;11984 -1;08805 -1;12103 -1;07217 -1;09951 -1;12336 -1;12715 -1;09800 -1;13057 -1;12587 -1;13365 -1"⟩
+
+noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01966 P002.0921;04785 P002.0938;06165 P002.0923;07098 R002.0933;08805 P002.0925;07160 P002.0940;08870 P002.0927;11984 R002.0932;12103 P002.0929;07217 P002.0942;12336 P002.0931;09800 P002.0943;12587 P002.0933;09951 P002.0944;12715 P002.0935;13057 P002.0945;13365 P002.0937"
+
+theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
+
+theorem witnessOK15 :
+    degreeRowCachedMasksOK pattern15 sizeOK15 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00185.vertex1 witnesses15 row15 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern15 sizeOK15 1 row15
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK15)
+
+noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7, row8, row9, row10, row11, row12, row13, row14, row15]
+
+theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
+  intro row hr
+  simp only [rows, List.mem_cons, List.mem_nil_iff, or_false] at hr
+  rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact rowOK0 H w D hD
+  · exact rowOK1 H w D hD
+  · exact rowOK2 H w D hD
+  · exact rowOK3 H w D hD
+  · exact rowOK4 H w D hD
+  · exact rowOK5 H w D hD
+  · exact rowOK6 H w D hD
+  · exact rowOK7 H w D hD
+  · exact rowOK8 H w D hD
+  · exact rowOK9 H w D hD
+  · exact rowOK10 H w D hD
+  · exact rowOK11 H w D hD
+  · exact rowOK12 H w D hD
+  · exact rowOK13 H w D hD
+  · exact rowOK14 H w D hD
+  · exact rowOK15 H w D hD
+
+theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ((rows.map degreeReplayTerms).map fun (q, l) =>
+      (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
+  degreeReplayTerms_zero H w D rows (verifiedRows H w D hD)
+
+end EN.Certificate.ReplayDegreeRows.Rows05200
+end
+
+section
+namespace EN.Certificate.ReplayDegreeRows.Rows05216
+
+set_option maxRecDepth 30000
+set_option maxHeartbeats 20000000
+
+noncomputable def pattern0 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨185, (1, 2), (1, 2), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01957 (by decide +kernel))
+
+noncomputable def row0 : WeightedRow := ⟨mkRat (-264235) 67108864, degreeTerms% "01957 1;01962 -1;05069 -1;08620 -1;06336 -1;09158 -1;07098 -1;11984 -1;08805 -1;12103 -1;09509 -1;12748 -1;12517 -1;13006 -1;09800 -1;13057 -1;12587 -1;13365 -1"⟩
+
+noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01962 P002.0921;05069 P002.0947;06336 P002.0924;07098 R002.0933;08805 P002.0925;08620 P002.0948;09158 P002.0928;11984 R002.0932;12103 P002.0929;09509 P002.0949;12517 P003.0963;09800 P002.0943;12587 P002.0933;12748 P002.0950;13006 P002.0936;13057 P002.0945;13365 P002.0937"
+
+theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
+
+theorem witnessOK0 :
+    degreeRowCachedMasksOK pattern0 sizeOK0 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00185.vertex2 witnesses0 row0 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern0 sizeOK0 2 row0
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK0)
+
+noncomputable def pattern1 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨185, (1, 2), (1, 2), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01957 (by decide +kernel))
+
+noncomputable def row1 : WeightedRow := ⟨mkRat (112977) 67108864, degreeTerms% "01957 1;01958 -1;06027 -1;09579 -1;12287 -1;12571 -1;07217 -1;09951 -1;12336 -1;12715 -1;09509 -1;12748 -1;12517 -1;13006 -1;09800 -1;13057 -1;12587 -1;13365 -1"⟩
+
+noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01958 P002.0921;06027 P002.0951;12287 P002.0955;07217 P002.0942;12336 P002.0931;09509 P002.0949;12517 P003.0963;09800 P002.0943;12587 P002.0933;09579 P002.0952;12571 P002.0934;09951 P002.0944;12715 P002.0935;12748 P002.0950;13006 P002.0936;13057 P002.0945;13365 P002.0937"
+
+theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
+
+theorem witnessOK1 :
+    degreeRowCachedMasksOK pattern1 sizeOK1 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00185.vertex4 witnesses1 row1 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern1 sizeOK1 4 row1
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK1)
+
+noncomputable def pattern2 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨15, (1, 2), (1, 2), #[0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00450 (by decide +kernel))
+
+noncomputable def row2 : WeightedRow := ⟨mkRat (-405629) 67108864, degreeTerms% "00450 1;00462 -1;00989 -1;01667 -1;01663 -1;02394 -1;02494 -1;03065 -1;03056 -1;03511 -1"⟩
+
+noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00462 P001.0481;00989 P001.0523;01663 P001.0524;01667 P001.0525;02394 P001.0526;02494 P001.0527;03056 P001.0528;03065 P001.0570;03511 P001.0530"
+
+theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
+
+theorem witnessOK2 :
+    degreeRowCachedMasksOK pattern2 sizeOK2 0 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00015.vertex0 witnesses2 row2 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern2 sizeOK2 0 row2
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK2)
+
+noncomputable def pattern3 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨15, (1, 2), (1, 2), #[0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00450 (by decide +kernel))
+
+noncomputable def row3 : WeightedRow := ⟨mkRat (-850171) 33554432, degreeTerms% "00450 1;00453 -1;01177 -1;01667 -1;02208 -1;02394 -1;02732 -1;03065 -1;03265 -1;03511 -1"⟩
+
+noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00453 P001.0481;01177 P001.0580;01667 P001.0525;02208 P001.0532;02394 P001.0526;02732 P001.0581;03065 P001.0570;03265 P001.0534;03511 P001.0530"
+
+theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
+
+theorem witnessOK3 :
+    degreeRowCachedMasksOK pattern3 sizeOK3 2 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00015.vertex2 witnesses3 row3 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern3 sizeOK3 2 row3
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK3)
+
+noncomputable def pattern4 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨15, (1, 2), (1, 2), #[0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00450 (by decide +kernel))
+
+noncomputable def row4 : WeightedRow := ⟨mkRat (-473491) 67108864, degreeTerms% "00450 1;00456 -1;01168 -1;01663 -1;02208 -1;02394 -1;02718 -1;03056 -1;03265 -1;03511 -1"⟩
+
+noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00456 P001.0481;01168 P001.0531;01663 P001.0524;02208 P001.0532;02394 P001.0526;02718 P001.0533;03056 P001.0528;03265 P001.0534;03511 P001.0530"
+
+theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
+
+theorem witnessOK4 :
+    degreeRowCachedMasksOK pattern4 sizeOK4 1 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00015.vertex1 witnesses4 row4 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern4 sizeOK4 1 row4
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK4)
+
+noncomputable def pattern5 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨15, (1, 2), (1, 2), #[0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00450 (by decide +kernel))
+
+noncomputable def row5 : WeightedRow := ⟨mkRat (-3059563) 67108864, degreeTerms% "00450 1;00451 -1;02015 -1;02494 -1;02732 -1;03065 -1;02718 -1;03056 -1;03265 -1;03511 -1"⟩
+
+noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00451 P001.0481;02015 P001.0537;02494 P001.0527;02718 P001.0533;03056 P001.0528;02732 P001.0581;03065 P001.0570;03265 P001.0534;03511 P001.0530"
+
+theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
+
+theorem witnessOK5 :
+    degreeRowCachedMasksOK pattern5 sizeOK5 3 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00015.vertex3 witnesses5 row5 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern5 sizeOK5 3 row5
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK5)
+
+noncomputable def pattern6 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨59, (0, 2), (0, 2), #[0, 0, 0, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01163 (by decide +kernel))
+
+noncomputable def row6 : WeightedRow := ⟨mkRat (-296701) 67108864, degreeTerms% "01163 1;01173 -1;04052 -1;05669 -1;04273 -1;06637 -1;05369 -1;08440 -1;05906 -1;09050 -1;06107 -1;09735 -1;06509 -1;10248 -1;08713 -1;10707 -1;08971 -1;10892 -1"⟩
+
+noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01173 P002.0680;04052 P002.0681;04273 P002.0653;05369 P002.0669;05906 P002.0655;06107 P002.0677;06509 P002.0657;08713 P002.0671;08971 P002.0659;05669 P002.0682;06637 P002.0661;08440 P002.0673;09050 P002.0663;09735 P002.0679;10248 P002.0687;10707 P002.0675;10892 P002.0667"
+
+theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
+
+theorem witnessOK6 :
+    degreeRowCachedMasksOK pattern6 sizeOK6 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00059.vertex1 witnesses6 row6 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern6 sizeOK6 1 row6
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK6)
+
+noncomputable def pattern7 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨59, (0, 2), (0, 2), #[0, 0, 0, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01163 (by decide +kernel))
+
+noncomputable def row7 : WeightedRow := ⟨mkRat (246275) 33554432, degreeTerms% "01163 1;01164 -1;05211 -1;05669 -1;06192 -1;06637 -1;08298 -1;08440 -1;08840 -1;09050 -1;09576 -1;09735 -1;09667 -1;10248 -1;10374 -1;10707 -1;10657 -1;10892 -1"⟩
+
+noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01164 P002.0680;05211 P002.0683;06192 R002.0853;05669 P002.0682;06637 P002.0661;08298 P002.0672;08840 P002.0662;08440 P002.0673;09050 P002.0663;09576 P002.0678;09667 P002.0686;09735 P002.0679;10248 P002.0687;10374 P002.0674;10657 P002.0666;10707 P002.0675;10892 P002.0667"
+
+theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
+
+theorem witnessOK7 :
+    degreeRowCachedMasksOK pattern7 sizeOK7 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00059.vertex4 witnesses7 row7 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern7 sizeOK7 4 row7
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK7)
+
+noncomputable def pattern8 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨59, (0, 2), (0, 2), #[0, 0, 0, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01163 (by decide +kernel))
+
+noncomputable def row8 : WeightedRow := ⟨mkRat (105907) 67108864, degreeTerms% "01163 1;01178 -1;03999 -1;04273 -1;06192 -1;06637 -1;05263 -1;05906 -1;08840 -1;09050 -1;05582 -1;06509 -1;09667 -1;10248 -1;08393 -1;08971 -1;10657 -1;10892 -1"⟩
+
+noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01178 P002.0680;03999 P005.1672;04273 P002.0653;05263 P002.0654;05906 P002.0655;05582 P002.0656;06509 P002.0657;08393 P002.0658;08971 P002.0659;06192 R002.0853;06637 P002.0661;08840 P002.0662;09050 P002.0663;09667 P002.0686;10248 P002.0687;10657 P002.0666;10892 P002.0667"
+
+theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
+
+theorem witnessOK8 :
+    degreeRowCachedMasksOK pattern8 sizeOK8 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00059.vertex0 witnesses8 row8 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern8 sizeOK8 0 row8
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK8)
+
+noncomputable def pattern9 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨59, (0, 2), (0, 2), #[0, 0, 0, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01163 (by decide +kernel))
+
+noncomputable def row9 : WeightedRow := ⟨mkRat (-602755) 67108864, degreeTerms% "01163 1;01169 -1;04905 -1;05369 -1;08298 -1;08440 -1;05263 -1;05906 -1;08840 -1;09050 -1;08228 -1;08713 -1;10374 -1;10707 -1;08393 -1;08971 -1;10657 -1;10892 -1"⟩
+
+noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01169 P002.0680;04905 P002.0688;05263 P002.0654;05369 P002.0669;05906 P002.0655;08228 P002.0689;08393 P002.0658;08713 P002.0671;08971 P002.0659;08298 P002.0672;08840 P002.0662;08440 P002.0673;09050 P002.0663;10374 P002.0674;10657 P002.0666;10707 P002.0675;10892 P002.0667"
+
+theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
+
+theorem witnessOK9 :
+    degreeRowCachedMasksOK pattern9 sizeOK9 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00059.vertex2 witnesses9 row9 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern9 sizeOK9 2 row9
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK9)
+
+noncomputable def pattern10 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨59, (0, 2), (0, 2), #[0, 0, 0, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01163 (by decide +kernel))
+
+noncomputable def row10 : WeightedRow := ⟨mkRat (-17905) 8388608, degreeTerms% "01163 1;01166 -1;05109 -1;06107 -1;09576 -1;09735 -1;05582 -1;06509 -1;09667 -1;10248 -1;08228 -1;08713 -1;10374 -1;10707 -1;08393 -1;08971 -1;10657 -1;10892 -1"⟩
+
+noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01166 P002.0680;05109 P002.0676;05582 P002.0656;06107 P002.0677;06509 P002.0657;08228 P002.0689;08393 P002.0658;08713 P002.0671;08971 P002.0659;09576 P002.0678;09667 P002.0686;09735 P002.0679;10248 P002.0687;10374 P002.0674;10657 P002.0666;10707 P002.0675;10892 P002.0667"
+
+theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
+
+theorem witnessOK10 :
+    degreeRowCachedMasksOK pattern10 sizeOK10 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00059.vertex3 witnesses10 row10 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern10 sizeOK10 3 row10
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK10)
+
+noncomputable def pattern11 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨694, (2, 3), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05206 (by decide +kernel))
+
+noncomputable def row11 : WeightedRow := ⟨mkRat (-299295) 67108864, degreeTerms% "05206 1;05212 -1;16303 -1;16968 -1;17052 -1;18556 -1;18152 -1;18884 -1;21985 -1;22610 -1;18246 -1;22216 -1;19092 -1;22799 -1;25686 -1;25919 -1;26057 -1;26838 -1;24172 -1;24235 -1;24750 -1;26457 -1;26541 -1;26651 -1;28134 -1;28255 -1;27440 -1;28310 -1;27753 -1;28432 -1;28532 -1;28653 -1;28774 -1;28918 -1"⟩
+
+noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05212 R002.0854;16303 R002.0855;16968 R002.0856;17052 R002.0857;18556 R002.0858;18152 R002.0859;18884 R002.0860;21985 R002.0861;22610 R002.0862;18246 R002.0863;22216 R002.0864;19092 R002.0865;22799 R002.0866;25686 R002.0867;25919 R002.0868;26057 R002.0869;26838 R002.0870;24172 R002.0871;24235 R002.0872;24750 R002.0873;26457 R002.0874;26541 R002.0875;26651 R002.0876;28134 R002.0877;28255 R002.0878;27440 R002.0879;28310 R002.0880;27753 R002.0881;28432 R002.0882;28532 R002.0883;28653 R002.0884;28774 R002.0885;28918 R002.0886"
+
+theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
+
+theorem witnessOK11 :
+    degreeRowCachedMasksOK pattern11 sizeOK11 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00694.vertex0 witnesses11 row11 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern11 sizeOK11 0 row11
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK11)
+
+noncomputable def pattern12 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨694, (2, 3), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05206 (by decide +kernel))
+
+noncomputable def row12 : WeightedRow := ⟨mkRat (-145637) 8388608, degreeTerms% "05206 1;05211 -1;16436 -1;16968 -1;18404 -1;18556 -1;18464 -1;18884 -1;22543 -1;22610 -1;22072 -1;22216 -1;22702 -1;22799 -1;25864 -1;25919 -1;26772 -1;26838 -1;22180 -1;24235 -1;25780 -1;26457 -1;26103 -1;26651 -1;28189 -1;28255 -1;28279 -1;28310 -1;28366 -1;28432 -1;28587 -1;28653 -1;28840 -1;28918 -1"⟩
+
+noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05211 R002.0854;16436 R002.0887;16968 R002.0856;18404 R002.0928;18556 R002.0858;18464 R002.0889;18884 R002.0860;22543 R002.0929;22610 R002.0862;22072 R002.0891;22216 R002.0864;22702 R002.0892;22799 R002.0866;25864 R002.0920;25919 R002.0868;26772 R002.0894;26838 R002.0870;22180 R002.0895;24235 R002.0872;25780 R002.0896;26457 R002.0874;26103 R002.0897;26651 R002.0876;28189 R002.0898;28255 R002.0878;28279 R002.0899;28310 R002.0880;28366 R002.0900;28432 R002.0882;28587 R002.0901;28653 R002.0884;28840 R002.0902;28918 R002.0886"
+
+theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
+
+theorem witnessOK12 :
+    degreeRowCachedMasksOK pattern12 sizeOK12 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00694.vertex1 witnesses12 row12 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern12 sizeOK12 1 row12
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK12)
+
+noncomputable def pattern13 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨694, (2, 3), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05206 (by decide +kernel))
+
+noncomputable def row13 : WeightedRow := ⟨mkRat (616691) 67108864, degreeTerms% "05206 1;05210 -1;16707 -1;17052 -1;18404 -1;18556 -1;21852 -1;21985 -1;22543 -1;22610 -1;18958 -1;19092 -1;22702 -1;22799 -1;26017 -1;26057 -1;26772 -1;26838 -1;24501 -1;24750 -1;25780 -1;26457 -1;28100 -1;28134 -1;28189 -1;28255 -1;27489 -1;27753 -1;28366 -1;28432 -1;28708 -1;28774 -1;28840 -1;28918 -1"⟩
+
+noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05210 R002.0854;16707 R002.0903;17052 R002.0857;18404 R002.0928;18556 R002.0858;21852 R002.0904;21985 R002.0861;22543 R002.0929;22610 R002.0862;18958 R002.0905;19092 R002.0865;22702 R002.0892;22799 R002.0866;26017 R002.0906;26057 R002.0869;26772 R002.0894;26838 R002.0870;24501 R002.0907;24750 R002.0873;25780 R002.0896;26457 R002.0874;28100 R002.0908;28134 R002.0877;28189 R002.0898;28255 R002.0878;27489 R002.0909;27753 R002.0881;28366 R002.0900;28432 R002.0882;28708 R002.0910;28774 R002.0885;28840 R002.0902;28918 R002.0886"
+
+theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
+
+theorem witnessOK13 :
+    degreeRowCachedMasksOK pattern13 sizeOK13 2 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00694.vertex2 witnesses13 row13 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern13 sizeOK13 2 row13
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK13)
+
+noncomputable def pattern14 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨694, (2, 3), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05206 (by decide +kernel))
+
+noncomputable def row14 : WeightedRow := ⟨mkRat (-563665) 67108864, degreeTerms% "05206 1;05209 -1;17929 -1;18152 -1;18464 -1;18884 -1;21852 -1;21985 -1;22543 -1;22610 -1;25637 -1;25686 -1;25864 -1;25919 -1;26017 -1;26057 -1;26772 -1;26838 -1;25978 -1;26541 -1;26103 -1;26651 -1;28100 -1;28134 -1;28189 -1;28255 -1;28477 -1;28532 -1;28587 -1;28653 -1;28708 -1;28774 -1;28840 -1;28918 -1"⟩
+
+noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05209 R002.0854;17929 R002.0930;18152 R002.0859;18464 R002.0889;18884 R002.0860;21852 R002.0904;21985 R002.0861;22543 R002.0929;22610 R002.0862;25637 R002.0912;25686 R002.0867;25864 R002.0920;25919 R002.0868;26017 R002.0906;26057 R002.0869;26772 R002.0894;26838 R002.0870;25978 R002.0931;26541 R002.0875;26103 R002.0897;26651 R002.0876;28100 R002.0908;28134 R002.0877;28189 R002.0898;28255 R002.0878;28477 R002.0914;28532 R002.0883;28587 R002.0901;28653 R002.0884;28708 R002.0910;28774 R002.0885;28840 R002.0902;28918 R002.0886"
+
+theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
+
+theorem witnessOK14 :
+    degreeRowCachedMasksOK pattern14 sizeOK14 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00694.vertex3 witnesses14 row14 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern14 sizeOK14 3 row14
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK14)
+
+noncomputable def pattern15 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨694, (2, 3), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05206 (by decide +kernel))
+
+noncomputable def row15 : WeightedRow := ⟨mkRat (-238543) 16777216, degreeTerms% "05206 1;05208 -1;18018 -1;18246 -1;22072 -1;22216 -1;18958 -1;19092 -1;22702 -1;22799 -1;25637 -1;25686 -1;25864 -1;25919 -1;26017 -1;26057 -1;26772 -1;26838 -1;27410 -1;27440 -1;28279 -1;28310 -1;27489 -1;27753 -1;28366 -1;28432 -1;28477 -1;28532 -1;28587 -1;28653 -1;28708 -1;28774 -1;28840 -1;28918 -1"⟩
+
+noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05208 R002.0854;18018 R002.0915;18246 R002.0863;22072 R002.0891;22216 R002.0864;18958 R002.0905;19092 R002.0865;22702 R002.0892;22799 R002.0866;25637 R002.0912;25686 R002.0867;25864 R002.0920;25919 R002.0868;26017 R002.0906;26057 R002.0869;26772 R002.0894;26838 R002.0870;27410 R002.0922;27440 R002.0879;28279 R002.0899;28310 R002.0880;27489 R002.0909;27753 R002.0881;28366 R002.0900;28432 R002.0882;28477 R002.0914;28532 R002.0883;28587 R002.0901;28653 R002.0884;28708 R002.0910;28774 R002.0885;28840 R002.0902;28918 R002.0886"
+
+theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
+
+theorem witnessOK15 :
+    degreeRowCachedMasksOK pattern15 sizeOK15 4 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00694.vertex4 witnesses15 row15 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern15 sizeOK15 4 row15
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK15)
+
+noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7, row8, row9, row10, row11, row12, row13, row14, row15]
+
+theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
+  intro row hr
+  simp only [rows, List.mem_cons, List.mem_nil_iff, or_false] at hr
+  rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact rowOK0 H w D hD
+  · exact rowOK1 H w D hD
+  · exact rowOK2 H w D hD
+  · exact rowOK3 H w D hD
+  · exact rowOK4 H w D hD
+  · exact rowOK5 H w D hD
+  · exact rowOK6 H w D hD
+  · exact rowOK7 H w D hD
+  · exact rowOK8 H w D hD
+  · exact rowOK9 H w D hD
+  · exact rowOK10 H w D hD
+  · exact rowOK11 H w D hD
+  · exact rowOK12 H w D hD
+  · exact rowOK13 H w D hD
+  · exact rowOK14 H w D hD
+  · exact rowOK15 H w D hD
+
+theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ((rows.map degreeReplayTerms).map fun (q, l) =>
+      (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
+  degreeReplayTerms_zero H w D rows (verifiedRows H w D hD)
+
+end EN.Certificate.ReplayDegreeRows.Rows05216
+end
+
+section
+namespace EN.Certificate.ReplayDegreeRows.Rows05232
+
+set_option maxRecDepth 30000
+set_option maxHeartbeats 20000000
+
+noncomputable def pattern0 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨694, (2, 3), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05206 (by decide +kernel))
+
+noncomputable def row0 : WeightedRow := ⟨mkRat (-913667) 67108864, degreeTerms% "05206 1;05207 -1;21799 -1;24172 -1;22180 -1;24235 -1;24501 -1;24750 -1;25780 -1;26457 -1;25978 -1;26541 -1;26103 -1;26651 -1;28100 -1;28134 -1;28189 -1;28255 -1;27410 -1;27440 -1;28279 -1;28310 -1;27489 -1;27753 -1;28366 -1;28432 -1;28477 -1;28532 -1;28587 -1;28653 -1;28708 -1;28774 -1;28840 -1;28918 -1"⟩
+
+noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05207 R002.0854;21799 R002.0921;24172 R002.0871;22180 R002.0895;24235 R002.0872;24501 R002.0907;24750 R002.0873;25780 R002.0896;26457 R002.0874;25978 R002.0931;26541 R002.0875;26103 R002.0897;26651 R002.0876;28100 R002.0908;28134 R002.0877;28189 R002.0898;28255 R002.0878;27410 R002.0922;27440 R002.0879;28279 R002.0899;28310 R002.0880;27489 R002.0909;27753 R002.0881;28366 R002.0900;28432 R002.0882;28477 R002.0914;28532 R002.0883;28587 R002.0901;28653 R002.0884;28708 R002.0910;28774 R002.0885;28840 R002.0902;28918 R002.0886"
+
+theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
+
+theorem witnessOK0 :
+    degreeRowCachedMasksOK pattern0 sizeOK0 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00694.vertex5 witnesses0 row0 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern0 sizeOK0 5 row0
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK0)
+
+noncomputable def pattern1 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 2), (0, 2), #[1, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00598 (by decide +kernel))
+
+noncomputable def row1 : WeightedRow := ⟨mkRat (-3933949) 67108864, degreeTerms% "00598 1;00607 -1;01538 -1;02804 -1;01788 -1;03353 -1;02941 -1;03534 -1;03476 -1;03715 -1"⟩
+
+noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00607 P001.0478;01538 P002.0776;01788 P002.0769;02804 P002.0817;03353 P002.0771;02941 P002.0820;03476 P002.0773;03534 P002.0813;03715 P002.0775"
+
+theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
+
+theorem witnessOK1 :
+    degreeRowCachedMasksOK pattern1 sizeOK1 0 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex0 witnesses1 row1 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern1 sizeOK1 0 row1
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK1)
+
+noncomputable def pattern2 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 2), (0, 2), #[1, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00598 (by decide +kernel))
+
+noncomputable def row2 : WeightedRow := ⟨mkRat (-3565535) 67108864, degreeTerms% "00598 1;00600 -1;02047 -1;02804 -1;03029 -1;03353 -1;03107 -1;03534 -1;03611 -1;03715 -1"⟩
+
+noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00600 P001.0478;02047 P002.0780;02804 P002.0817;03029 P002.0770;03353 P002.0771;03107 P002.0781;03534 P002.0813;03611 P002.0822;03715 P002.0775"
+
+theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
+
+theorem witnessOK2 :
+    degreeRowCachedMasksOK pattern2 sizeOK2 2 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex2 witnesses2 row2 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern2 sizeOK2 2 row2
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK2)
+
+noncomputable def pattern3 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 2), (0, 2), #[1, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00598 (by decide +kernel))
+
+noncomputable def row3 : WeightedRow := ⟨mkRat (-156041) 4194304, degreeTerms% "00598 1;00603 -1;01670 -1;01788 -1;03029 -1;03353 -1;03066 -1;03476 -1;03611 -1;03715 -1"⟩
+
+noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00603 P001.0478;01670 P002.0768;01788 P002.0769;03029 P002.0770;03353 P002.0771;03066 P002.0772;03476 P002.0773;03611 P002.0822;03715 P002.0775"
+
+theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
+
+theorem witnessOK3 :
+    degreeRowCachedMasksOK pattern3 sizeOK3 1 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex1 witnesses3 row3 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern3 sizeOK3 1 row3
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK3)
+
+noncomputable def pattern4 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 2), (0, 2), #[1, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00598 (by decide +kernel))
+
+noncomputable def row4 : WeightedRow := ⟨mkRat (-1672185) 33554432, degreeTerms% "00598 1;00599 -1;02251 -1;02941 -1;03107 -1;03534 -1;03066 -1;03476 -1;03611 -1;03715 -1"⟩
+
+noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00599 P001.0478;02251 P002.0814;02941 P002.0820;03066 P002.0772;03476 P002.0773;03107 P002.0781;03534 P002.0813;03611 P002.0822;03715 P002.0775"
+
+theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
+
+theorem witnessOK4 :
+    degreeRowCachedMasksOK pattern4 sizeOK4 3 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex3 witnesses4 row4 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern4 sizeOK4 3 row4
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK4)
+
+noncomputable def pattern5 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (0, 1), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02038 (by decide +kernel))
+
+noncomputable def row5 : WeightedRow := ⟨mkRat (1374109) 67108864, degreeTerms% "02038 1;02042 -1;05219 -1;06408 -1;07502 -1;08913 -1;08661 -1;09182 -1;12023 -1;12141 -1;09861 -1;12649 -1;11001 -1;13419 -1;13462 -1;13665 -1;13969 -1;14245 -1"⟩
+
+noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02042 P003.0966;05219 P003.0983;06408 P003.0968;07502 P003.0984;08913 P003.0970;08661 P003.0985;09182 P003.0972;12023 P003.0986;12141 P003.0974;09861 P003.0987;12649 P003.0999;11001 P003.0988;13419 P003.1000;13462 P003.0989;13665 P003.0980;13969 P003.0990;14245 P003.0982"
+
+theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
+
+theorem witnessOK5 :
+    degreeRowCachedMasksOK pattern5 sizeOK5 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex1 witnesses5 row5 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern5 sizeOK5 1 row5
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK5)
+
+noncomputable def pattern6 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (0, 1), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02038 (by decide +kernel))
+
+noncomputable def row6 : WeightedRow := ⟨mkRat (-102725) 16777216, degreeTerms% "02038 1;02047 -1;04564 -1;06408 -1;06463 -1;08913 -1;06659 -1;09182 -1;09220 -1;12141 -1;12376 -1;12649 -1;12674 -1;13419 -1;12877 -1;13665 -1;13724 -1;14245 -1"⟩
+
+noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02047 P003.0966;04564 P003.0967;06408 P003.0968;06463 P003.0969;08913 P003.0970;06659 P003.0971;09182 P003.0972;09220 P003.0973;12141 P003.0974;12376 P003.0975;12649 P003.0999;12674 P003.0977;13419 P003.1000;12877 P003.0979;13665 P003.0980;13724 P003.0981;14245 P003.0982"
+
+theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
+
+theorem witnessOK6 :
+    degreeRowCachedMasksOK pattern6 sizeOK6 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex0 witnesses6 row6 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern6 sizeOK6 0 row6
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK6)
+
+noncomputable def pattern7 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (0, 1), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02038 (by decide +kernel))
+
+noncomputable def row7 : WeightedRow := ⟨mkRat (-40671) 33554432, degreeTerms% "02038 1;02041 -1;05371 -1;07502 -1;06463 -1;08913 -1;08715 -1;12023 -1;09220 -1;12141 -1;09986 -1;11001 -1;12674 -1;13419 -1;13521 -1;13969 -1;13724 -1;14245 -1"⟩
+
+noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02041 P003.0966;05371 P003.0991;06463 P003.0969;07502 P003.0984;08913 P003.0970;08715 P003.0992;09220 P003.0973;12023 P003.0986;12141 P003.0974;09986 P003.0993;12674 P003.0977;11001 P003.0988;13419 P003.1000;13521 P003.0994;13724 P003.0981;13969 P003.0990;14245 P003.0982"
+
+theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
+
+theorem witnessOK7 :
+    degreeRowCachedMasksOK pattern7 sizeOK7 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex2 witnesses7 row7 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern7 sizeOK7 2 row7
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK7)
+
+noncomputable def pattern8 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (0, 1), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02038 (by decide +kernel))
+
+noncomputable def row8 : WeightedRow := ⟨mkRat (-214905) 33554432, degreeTerms% "02038 1;02040 -1;05825 -1;08661 -1;06659 -1;09182 -1;08715 -1;12023 -1;09220 -1;12141 -1;12749 -1;13462 -1;12877 -1;13665 -1;13521 -1;13969 -1;13724 -1;14245 -1"⟩
+
+noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02040 P003.0966;05825 P003.0995;06659 P003.0971;08661 P003.0985;09182 P003.0972;08715 P003.0992;09220 P003.0973;12023 P003.0986;12141 P003.0974;12749 P003.0996;12877 P003.0979;13462 P003.0989;13665 P003.0980;13521 P003.0994;13724 P003.0981;13969 P003.0990;14245 P003.0982"
+
+theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
+
+theorem witnessOK8 :
+    degreeRowCachedMasksOK pattern8 sizeOK8 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex3 witnesses8 row8 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern8 sizeOK8 3 row8
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK8)
+
+noncomputable def pattern9 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (0, 1), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02038 (by decide +kernel))
+
+noncomputable def row9 : WeightedRow := ⟨mkRat (-585953) 16777216, degreeTerms% "02038 1;02039 -1;08621 -1;09861 -1;12376 -1;12649 -1;09986 -1;11001 -1;12674 -1;13419 -1;12749 -1;13462 -1;12877 -1;13665 -1;13521 -1;13969 -1;13724 -1;14245 -1"⟩
+
+noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02039 P003.0966;08621 P003.0997;12376 P003.0975;09861 P003.0987;12649 P003.0999;09986 P003.0993;12674 P003.0977;11001 P003.0988;13419 P003.1000;12749 P003.0996;12877 P003.0979;13462 P003.0989;13665 P003.0980;13521 P003.0994;13724 P003.0981;13969 P003.0990;14245 P003.0982"
+
+theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
+
+theorem witnessOK9 :
+    degreeRowCachedMasksOK pattern9 sizeOK9 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex4 witnesses9 row9 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern9 sizeOK9 4 row9
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK9)
+
+noncomputable def pattern10 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (0, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01526 (by decide +kernel))
+
+noncomputable def row10 : WeightedRow := ⟨mkRat (-272405) 16777216, degreeTerms% "01526 1;01538 -1;04153 -1;05691 -1;04397 -1;06859 -1;05743 -1;08482 -1;06912 -1;09405 -1;07358 -1;10114 -1;07983 -1;10796 -1;10140 -1;11343 -1;10827 -1;11683 -1"⟩
+
+noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01538 P002.0776;04153 P002.0782;04397 P002.0783;05691 P002.0823;06859 P002.0785;05743 P002.0824;06912 P002.0787;08482 P002.0815;09405 P002.0789;07358 P002.0790;07983 P002.0791;10114 P002.0792;10796 P002.0793;10140 P002.0825;10827 P002.0826;11343 P002.0796;11683 P002.0797"
+
+theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
+
+theorem witnessOK10 :
+    degreeRowCachedMasksOK pattern10 sizeOK10 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex0 witnesses10 row10 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern10 sizeOK10 0 row10
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK10)
+
+noncomputable def pattern11 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (0, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01526 (by decide +kernel))
+
+noncomputable def row11 : WeightedRow := ⟨mkRat (-223673) 67108864, degreeTerms% "01526 1;01529 -1;05218 -1;05691 -1;06463 -1;06859 -1;08342 -1;08482 -1;09220 -1;09405 -1;09858 -1;10114 -1;10477 -1;10796 -1;11118 -1;11343 -1;11528 -1;11683 -1"⟩
+
+noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01529 P002.0776;05218 P002.0807;05691 P002.0823;06463 P002.0799;06859 P002.0785;08342 P002.0808;08482 P002.0815;09220 P002.0801;09405 P002.0789;09858 P002.0809;10114 P002.0792;10477 P002.0803;10796 P002.0793;11118 P002.0810;11343 P002.0796;11528 P002.0805;11683 P002.0797"
+
+theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
+
+theorem witnessOK11 :
+    degreeRowCachedMasksOK pattern11 sizeOK11 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex2 witnesses11 row11 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern11 sizeOK11 2 row11
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK11)
+
+noncomputable def pattern12 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (0, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01526 (by decide +kernel))
+
+noncomputable def row12 : WeightedRow := ⟨mkRat (149939) 16777216, degreeTerms% "01526 1;01533 -1;04276 -1;04397 -1;06463 -1;06859 -1;06510 -1;06912 -1;09220 -1;09405 -1;07680 -1;07983 -1;10477 -1;10796 -1;10580 -1;10827 -1;11528 -1;11683 -1"⟩
+
+noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01533 P002.0776;04276 P002.0798;04397 P002.0783;06463 P002.0799;06859 P002.0785;06510 P002.0800;06912 P002.0787;09220 P002.0801;09405 P002.0789;07680 P002.0802;07983 P002.0791;10477 P002.0803;10796 P002.0793;10580 P002.0804;10827 P002.0826;11528 P002.0805;11683 P002.0797"
+
+theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
+
+theorem witnessOK12 :
+    degreeRowCachedMasksOK pattern12 sizeOK12 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex1 witnesses12 row12 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern12 sizeOK12 1 row12
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK12)
+
+noncomputable def pattern13 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (0, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01526 (by decide +kernel))
+
+noncomputable def row13 : WeightedRow := ⟨mkRat (-554751) 67108864, degreeTerms% "01526 1;01528 -1;05307 -1;05743 -1;08342 -1;08482 -1;06510 -1;06912 -1;09220 -1;09405 -1;09947 -1;10140 -1;11118 -1;11343 -1;10580 -1;10827 -1;11528 -1;11683 -1"⟩
+
+noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01528 P002.0776;05307 P002.0816;05743 P002.0824;06510 P002.0800;06912 P002.0787;08342 P002.0808;08482 P002.0815;09220 P002.0801;09405 P002.0789;09947 P002.0812;10140 P002.0825;10580 P002.0804;10827 P002.0826;11118 P002.0810;11343 P002.0796;11528 P002.0805;11683 P002.0797"
+
+theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
+
+theorem witnessOK13 :
+    degreeRowCachedMasksOK pattern13 sizeOK13 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex3 witnesses13 row13 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern13 sizeOK13 3 row13
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK13)
+
+noncomputable def pattern14 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (0, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01526 (by decide +kernel))
+
+noncomputable def row14 : WeightedRow := ⟨mkRat (664409) 67108864, degreeTerms% "01526 1;01527 -1;07157 -1;07358 -1;09858 -1;10114 -1;07680 -1;07983 -1;10477 -1;10796 -1;09947 -1;10140 -1;11118 -1;11343 -1;10580 -1;10827 -1;11528 -1;11683 -1"⟩
+
+noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01527 P002.0776;07157 P002.0811;07358 P002.0790;07680 P002.0802;07983 P002.0791;09858 P002.0809;10114 P002.0792;10477 P002.0803;10796 P002.0793;09947 P002.0812;10140 P002.0825;10580 P002.0804;10827 P002.0826;11118 P002.0810;11343 P002.0796;11528 P002.0805;11683 P002.0797"
+
+theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
+
+theorem witnessOK14 :
+    degreeRowCachedMasksOK pattern14 sizeOK14 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex4 witnesses14 row14 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern14 sizeOK14 4 row14
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK14)
+
+noncomputable def pattern15 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (0, 1), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05213 (by decide +kernel))
+
+noncomputable def row15 : WeightedRow := ⟨mkRat (-162221) 33554432, degreeTerms% "05213 1;05219 -1;16304 -1;16969 -1;17087 -1;18557 -1;18155 -1;18886 -1;21989 -1;22612 -1;18307 -1;22281 -1;19232 -1;22851 -1;25695 -1;25920 -1;26237 -1;26917 -1;24175 -1;24237 -1;24811 -1;26459 -1;26542 -1;26652 -1;28201 -1;28965 -1;27574 -1;28388 -1;27889 -1;29057 -1;29175 -1;29319 -1;29463 -1;29632 -1"⟩
+
+noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05219 R002.0936;16304 R002.0937;16969 R002.0938;17087 R002.0939;18557 R002.0940;18155 R002.0941;18886 R002.0942;21989 R002.0943;22612 R002.0944;18307 R002.0945;22281 R002.0946;19232 R002.0947;22851 R002.0948;25695 R002.0949;25920 R002.0950;26237 R002.0951;26917 R002.0952;24175 R002.0953;24237 R002.0954;24811 R002.0955;26459 R002.0956;26542 R002.0957;26652 R002.0958;28201 R002.0959;28965 R003.0960;27574 R003.0961;28388 R003.0962;27889 R003.0963;29057 R003.0964;29175 R003.0965;29319 R003.0966;29463 R003.0967;29632 R003.0968"
+
+theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
+
+theorem witnessOK15 :
+    degreeRowCachedMasksOK pattern15 sizeOK15 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex0 witnesses15 row15 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern15 sizeOK15 0 row15
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK15)
+
+noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7, row8, row9, row10, row11, row12, row13, row14, row15]
+
+theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
+  intro row hr
+  simp only [rows, List.mem_cons, List.mem_nil_iff, or_false] at hr
+  rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact rowOK0 H w D hD
+  · exact rowOK1 H w D hD
+  · exact rowOK2 H w D hD
+  · exact rowOK3 H w D hD
+  · exact rowOK4 H w D hD
+  · exact rowOK5 H w D hD
+  · exact rowOK6 H w D hD
+  · exact rowOK7 H w D hD
+  · exact rowOK8 H w D hD
+  · exact rowOK9 H w D hD
+  · exact rowOK10 H w D hD
+  · exact rowOK11 H w D hD
+  · exact rowOK12 H w D hD
+  · exact rowOK13 H w D hD
+  · exact rowOK14 H w D hD
+  · exact rowOK15 H w D hD
+
+theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ((rows.map degreeReplayTerms).map fun (q, l) =>
+      (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
+  degreeReplayTerms_zero H w D rows (verifiedRows H w D hD)
+
+end EN.Certificate.ReplayDegreeRows.Rows05232
+end
+end
+
+/- ENReplay.Batches.Degree.B0082 -/
+section
+section
+namespace EN.Certificate.ReplayDegreeRows.Rows05248
+
+set_option maxRecDepth 30000
+set_option maxHeartbeats 20000000
+
+noncomputable def pattern0 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (0, 1), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05213 (by decide +kernel))
+
+noncomputable def row0 : WeightedRow := ⟨mkRat (-410561) 67108864, degreeTerms% "05213 1;05218 -1;16437 -1;16969 -1;18406 -1;18557 -1;18467 -1;18886 -1;22547 -1;22612 -1;22116 -1;22281 -1;22764 -1;22851 -1;25865 -1;25920 -1;26839 -1;26917 -1;22226 -1;24237 -1;25783 -1;26459 -1;26106 -1;26652 -1;28919 -1;28965 -1;28322 -1;28388 -1;29014 -1;29057 -1;29241 -1;29319 -1;29541 -1;29632 -1"⟩
+
+noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05218 R002.0936;16437 R003.0969;16969 R002.0938;18406 R003.0970;18557 R002.0940;18467 R003.0971;18886 R002.0942;22547 R003.0972;22612 R002.0944;22116 R003.0973;22281 R002.0946;22764 R003.0974;22851 R002.0948;25865 R003.0975;25920 R002.0950;26839 R003.0976;26917 R002.0952;22226 R003.0977;24237 R002.0954;25783 R003.0978;26459 R002.0956;26106 R003.0979;26652 R002.0958;28919 R003.0980;28965 R003.0960;28322 R003.0981;28388 R003.0962;29014 R003.0982;29057 R003.0964;29241 R003.0983;29319 R003.0966;29541 R003.0984;29632 R003.0968"
+
+theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
+
+theorem witnessOK0 :
+    degreeRowCachedMasksOK pattern0 sizeOK0 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex1 witnesses0 row0 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern0 sizeOK0 1 row0
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK0)
+
+noncomputable def pattern1 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (0, 1), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05213 (by decide +kernel))
+
+noncomputable def row1 : WeightedRow := ⟨mkRat (589231) 67108864, degreeTerms% "05213 1;05217 -1;16880 -1;17087 -1;18406 -1;18557 -1;21858 -1;21989 -1;22547 -1;22612 -1;19062 -1;19232 -1;22764 -1;22851 -1;26171 -1;26237 -1;26839 -1;26917 -1;24654 -1;24811 -1;25783 -1;26459 -1;28135 -1;28201 -1;28919 -1;28965 -1;27823 -1;27889 -1;29014 -1;29057 -1;29385 -1;29463 -1;29541 -1;29632 -1"⟩
+
+noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05217 R002.0936;16880 R003.0985;17087 R002.0939;18406 R003.0970;18557 R002.0940;21858 R003.0986;21989 R002.0943;22547 R003.0972;22612 R002.0944;19062 R003.0987;19232 R002.0947;22764 R003.0974;22851 R002.0948;26171 R003.0988;26237 R002.0951;26839 R003.0976;26917 R002.0952;24654 R003.0989;24811 R002.0955;25783 R003.0978;26459 R002.0956;28135 R003.0990;28201 R002.0959;28919 R003.0980;28965 R003.0960;27823 R003.0991;27889 R003.0963;29014 R003.0982;29057 R003.0964;29385 R003.0992;29463 R003.0967;29541 R003.0984;29632 R003.0968"
+
+theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
+
+theorem witnessOK1 :
+    degreeRowCachedMasksOK pattern1 sizeOK1 2 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex2 witnesses1 row1 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern1 sizeOK1 2 row1
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK1)
+
+noncomputable def pattern2 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (0, 1), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05213 (by decide +kernel))
+
+noncomputable def row2 : WeightedRow := ⟨mkRat (-193229) 67108864, degreeTerms% "05213 1;05216 -1;17942 -1;18155 -1;18467 -1;18886 -1;21858 -1;21989 -1;22547 -1;22612 -1;25668 -1;25695 -1;25865 -1;25920 -1;26171 -1;26237 -1;26839 -1;26917 -1;25982 -1;26542 -1;26106 -1;26652 -1;28135 -1;28201 -1;28919 -1;28965 -1;29109 -1;29175 -1;29241 -1;29319 -1;29385 -1;29463 -1;29541 -1;29632 -1"⟩
+
+noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05216 R002.0936;17942 R003.0993;18155 R002.0941;18467 R003.0971;18886 R002.0942;21858 R003.0986;21989 R002.0943;22547 R003.0972;22612 R002.0944;25668 R003.0994;25695 R002.0949;25865 R003.0975;25920 R002.0950;26171 R003.0988;26237 R002.0951;26839 R003.0976;26917 R002.0952;25982 R003.0995;26542 R002.0957;26106 R003.0979;26652 R002.0958;28135 R003.0990;28201 R002.0959;28919 R003.0980;28965 R003.0960;29109 R003.0996;29175 R003.0965;29241 R003.0983;29319 R003.0966;29385 R003.0992;29463 R003.0967;29541 R003.0984;29632 R003.0968"
+
+theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
+
+theorem witnessOK2 :
+    degreeRowCachedMasksOK pattern2 sizeOK2 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex3 witnesses2 row2 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern2 sizeOK2 3 row2
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK2)
+
+noncomputable def pattern3 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (0, 1), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05213 (by decide +kernel))
+
+noncomputable def row3 : WeightedRow := ⟨mkRat (937525) 67108864, degreeTerms% "05213 1;05215 -1;18127 -1;18307 -1;22116 -1;22281 -1;19062 -1;19232 -1;22764 -1;22851 -1;25668 -1;25695 -1;25865 -1;25920 -1;26171 -1;26237 -1;26839 -1;26917 -1;27519 -1;27574 -1;28322 -1;28388 -1;27823 -1;27889 -1;29014 -1;29057 -1;29109 -1;29175 -1;29241 -1;29319 -1;29385 -1;29463 -1;29541 -1;29632 -1"⟩
+
+noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05215 R002.0936;18127 R003.0997;18307 R002.0945;22116 R003.0973;22281 R002.0946;19062 R003.0987;19232 R002.0947;22764 R003.0974;22851 R002.0948;25668 R003.0994;25695 R002.0949;25865 R003.0975;25920 R002.0950;26171 R003.0988;26237 R002.0951;26839 R003.0976;26917 R002.0952;27519 R003.0998;27574 R003.0961;28322 R003.0981;28388 R003.0962;27823 R003.0991;27889 R003.0963;29014 R003.0982;29057 R003.0964;29109 R003.0996;29175 R003.0965;29241 R003.0983;29319 R003.0966;29385 R003.0992;29463 R003.0967;29541 R003.0984;29632 R003.0968"
+
+theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
+
+theorem witnessOK3 :
+    degreeRowCachedMasksOK pattern3 sizeOK3 4 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex4 witnesses3 row3 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern3 sizeOK3 4 row3
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK3)
+
+noncomputable def pattern4 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (0, 1), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05213 (by decide +kernel))
+
+noncomputable def row4 : WeightedRow := ⟨mkRat (-531237) 67108864, degreeTerms% "05213 1;05214 -1;21822 -1;24175 -1;22226 -1;24237 -1;24654 -1;24811 -1;25783 -1;26459 -1;25982 -1;26542 -1;26106 -1;26652 -1;28135 -1;28201 -1;28919 -1;28965 -1;27519 -1;27574 -1;28322 -1;28388 -1;27823 -1;27889 -1;29014 -1;29057 -1;29109 -1;29175 -1;29241 -1;29319 -1;29385 -1;29463 -1;29541 -1;29632 -1"⟩
+
+noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05214 R002.0936;21822 R003.0999;24175 R002.0953;22226 R003.0977;24237 R002.0954;24654 R003.0989;24811 R002.0955;25783 R003.0978;26459 R002.0956;25982 R003.0995;26542 R002.0957;26106 R003.0979;26652 R002.0958;28135 R003.0990;28201 R002.0959;28919 R003.0980;28965 R003.0960;27519 R003.0998;27574 R003.0961;28322 R003.0981;28388 R003.0962;27823 R003.0991;27889 R003.0963;29014 R003.0982;29057 R003.0964;29109 R003.0996;29175 R003.0965;29241 R003.0983;29319 R003.0966;29385 R003.0992;29463 R003.0967;29541 R003.0984;29632 R003.0968"
+
+theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
+
+theorem witnessOK4 :
+    degreeRowCachedMasksOK pattern4 sizeOK4 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex5 witnesses4 row4 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern4 sizeOK4 5 row4
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK4)
+
+noncomputable def pattern5 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 1), (0, 2), #[1, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00563 (by decide +kernel))
+
+noncomputable def row5 : WeightedRow := ⟨mkRat (-444409) 67108864, degreeTerms% "00563 1;00572 -1;01480 -1;02817 -1;01772 -1;03304 -1;02856 -1;03559 -1;03319 -1;03682 -1"⟩
+
+noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00572 P001.0478;01480 P002.0776;01772 P002.0769;02817 P002.0777;03304 P002.0771;02856 P002.0778;03319 P002.0773;03559 P002.0779;03682 P002.0775"
+
+theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
+
+theorem witnessOK5 :
+    degreeRowCachedMasksOK pattern5 sizeOK5 0 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex0 witnesses5 row5 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern5 sizeOK5 0 row5
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK5)
+
+noncomputable def pattern6 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 1), (0, 2), #[1, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00563 (by decide +kernel))
+
+noncomputable def row6 : WeightedRow := ⟨mkRat (-609255) 67108864, degreeTerms% "00563 1;00565 -1;02105 -1;02817 -1;02874 -1;03304 -1;03215 -1;03559 -1;03573 -1;03682 -1"⟩
+
+noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00565 P001.0478;02105 P002.0780;02817 P002.0777;02874 P002.0770;03304 P002.0771;03215 P002.0781;03559 P002.0779;03573 P002.0774;03682 P002.0775"
+
+theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
+
+theorem witnessOK6 :
+    degreeRowCachedMasksOK pattern6 sizeOK6 2 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex2 witnesses6 row6 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern6 sizeOK6 2 row6
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK6)
+
+noncomputable def pattern7 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 1), (0, 2), #[1, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00563 (by decide +kernel))
+
+noncomputable def row7 : WeightedRow := ⟨mkRat (-552877) 67108864, degreeTerms% "00563 1;00568 -1;01512 -1;01772 -1;02874 -1;03304 -1;02893 -1;03319 -1;03573 -1;03682 -1"⟩
+
+noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00568 P001.0478;01512 P002.0768;01772 P002.0769;02874 P002.0770;03304 P002.0771;02893 P002.0772;03319 P002.0773;03573 P002.0774;03682 P002.0775"
+
+theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
+
+theorem witnessOK7 :
+    degreeRowCachedMasksOK pattern7 sizeOK7 1 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex1 witnesses7 row7 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern7 sizeOK7 1 row7
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK7)
+
+noncomputable def pattern8 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 1), (0, 2), #[1, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00563 (by decide +kernel))
+
+noncomputable def row8 : WeightedRow := ⟨mkRat (-1351573) 67108864, degreeTerms% "00563 1;00564 -1;02230 -1;02856 -1;03215 -1;03559 -1;02893 -1;03319 -1;03573 -1;03682 -1"⟩
+
+noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00564 P001.0478;02230 P002.0814;02856 P002.0778;02893 P002.0772;03319 P002.0773;03215 P002.0781;03559 P002.0779;03573 P002.0774;03682 P002.0775"
+
+theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
+
+theorem witnessOK8 :
+    degreeRowCachedMasksOK pattern8 sizeOK8 3 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex3 witnesses8 row8 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern8 sizeOK8 3 row8
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK8)
+
+noncomputable def pattern9 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (1, 2), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02096 (by decide +kernel))
+
+noncomputable def row9 : WeightedRow := ⟨mkRat (296113) 33554432, degreeTerms% "02096 1;02100 -1;05226 -1;06436 -1;07484 -1;08940 -1;08689 -1;09208 -1;12040 -1;12160 -1;09812 -1;12599 -1;10982 -1;13400 -1;13509 -1;13712 -1;13989 -1;14265 -1"⟩
+
+noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02100 P003.0966;05226 P003.0983;06436 P003.0968;07484 P003.0984;08940 P003.0970;08689 P003.0985;09208 P003.0972;12040 P003.0986;12160 P003.0974;09812 P003.0987;12599 P003.0976;10982 P003.0988;13400 P003.0978;13509 P003.0989;13712 P003.0980;13989 P003.0990;14265 P003.0982"
+
+theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
+
+theorem witnessOK9 :
+    degreeRowCachedMasksOK pattern9 sizeOK9 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex1 witnesses9 row9 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern9 sizeOK9 1 row9
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK9)
+
+noncomputable def pattern10 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (1, 2), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02096 (by decide +kernel))
+
+noncomputable def row10 : WeightedRow := ⟨mkRat (-457281) 67108864, degreeTerms% "02096 1;02105 -1;04582 -1;06436 -1;06484 -1;08940 -1;06707 -1;09208 -1;09247 -1;12160 -1;12393 -1;12599 -1;12619 -1;13400 -1;12925 -1;13712 -1;13757 -1;14265 -1"⟩
+
+noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02105 P003.0966;04582 P003.0967;06436 P003.0968;06484 P003.0969;08940 P003.0970;06707 P003.0971;09208 P003.0972;09247 P003.0973;12160 P003.0974;12393 P003.0975;12599 P003.0976;12619 P003.1002;13400 P003.0978;12925 P003.0979;13712 P003.0980;13757 P003.0981;14265 P003.0982"
+
+theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
+
+theorem witnessOK10 :
+    degreeRowCachedMasksOK pattern10 sizeOK10 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex0 witnesses10 row10 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern10 sizeOK10 0 row10
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK10)
+
+noncomputable def pattern11 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (1, 2), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02096 (by decide +kernel))
+
+noncomputable def row11 : WeightedRow := ⟨mkRat (997) 16777216, degreeTerms% "02096 1;02099 -1;05287 -1;07484 -1;06484 -1;08940 -1;08736 -1;12040 -1;09247 -1;12160 -1;09832 -1;10982 -1;12619 -1;13400 -1;13554 -1;13989 -1;13757 -1;14265 -1"⟩
+
+noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02099 P003.0966;05287 P003.0991;06484 P003.0969;07484 P003.0984;08940 P003.0970;08736 P003.0992;09247 P003.0973;12040 P003.0986;12160 P003.0974;09832 P003.0993;12619 P003.1002;10982 P003.0988;13400 P003.0978;13554 P003.0994;13757 P003.0981;13989 P003.0990;14265 P003.0982"
+
+theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
+
+theorem witnessOK11 :
+    degreeRowCachedMasksOK pattern11 sizeOK11 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex2 witnesses11 row11 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern11 sizeOK11 2 row11
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK11)
+
+noncomputable def pattern12 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (1, 2), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02096 (by decide +kernel))
+
+noncomputable def row12 : WeightedRow := ⟨mkRat (-217363) 16777216, degreeTerms% "02096 1;02098 -1;05861 -1;08689 -1;06707 -1;09208 -1;08736 -1;12040 -1;09247 -1;12160 -1;12792 -1;13509 -1;12925 -1;13712 -1;13554 -1;13989 -1;13757 -1;14265 -1"⟩
+
+noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02098 P003.0966;05861 P003.0995;06707 P003.0971;08689 P003.0985;09208 P003.0972;08736 P003.0992;09247 P003.0973;12040 P003.0986;12160 P003.0974;12792 P003.0996;12925 P003.0979;13509 P003.0989;13712 P003.0980;13554 P003.0994;13757 P003.0981;13989 P003.0990;14265 P003.0982"
+
+theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
+
+theorem witnessOK12 :
+    degreeRowCachedMasksOK pattern12 sizeOK12 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex3 witnesses12 row12 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern12 sizeOK12 3 row12
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK12)
+
+noncomputable def pattern13 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (1, 2), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02096 (by decide +kernel))
+
+noncomputable def row13 : WeightedRow := ⟨mkRat (145551) 67108864, degreeTerms% "02096 1;02097 -1;08607 -1;09812 -1;12393 -1;12599 -1;09832 -1;10982 -1;12619 -1;13400 -1;12792 -1;13509 -1;12925 -1;13712 -1;13554 -1;13989 -1;13757 -1;14265 -1"⟩
+
+noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02097 P003.0966;08607 P003.0997;12393 P003.0975;09812 P003.0987;12599 P003.0976;09832 P003.0993;12619 P003.1002;10982 P003.0988;13400 P003.0978;12792 P003.0996;12925 P003.0979;13509 P003.0989;13712 P003.0980;13554 P003.0994;13757 P003.0981;13989 P003.0990;14265 P003.0982"
+
+theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
+
+theorem witnessOK13 :
+    degreeRowCachedMasksOK pattern13 sizeOK13 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex4 witnesses13 row13 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern13 sizeOK13 4 row13
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK13)
+
+noncomputable def pattern14 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 1), (0, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01468 (by decide +kernel))
+
+noncomputable def row14 : WeightedRow := ⟨mkRat (-143653) 67108864, degreeTerms% "01468 1;01480 -1;04135 -1;05696 -1;04380 -1;06821 -1;05707 -1;08492 -1;06826 -1;09372 -1;07310 -1;10066 -1;07887 -1;10741 -1;10078 -1;11310 -1;10753 -1;11645 -1"⟩
+
+noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01480 P002.0776;04135 P002.0782;04380 P002.0783;05696 P002.0784;06821 P002.0785;05707 P002.0786;06826 P002.0787;08492 P002.0788;09372 P002.0789;07310 P002.0790;07887 P002.0791;10066 P002.0792;10741 P002.0793;10078 P002.0794;10753 P002.0795;11310 P002.0796;11645 P002.0797"
+
+theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
+
+theorem witnessOK14 :
+    degreeRowCachedMasksOK pattern14 sizeOK14 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex0 witnesses14 row14 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern14 sizeOK14 0 row14
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK14)
+
+noncomputable def pattern15 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 1), (0, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01468 (by decide +kernel))
+
+noncomputable def row15 : WeightedRow := ⟨mkRat (-228805) 33554432, degreeTerms% "01468 1;01471 -1;05225 -1;05696 -1;06414 -1;06821 -1;08355 -1;08492 -1;09187 -1;09372 -1;09809 -1;10066 -1;10421 -1;10741 -1;11085 -1;11310 -1;11490 -1;11645 -1"⟩
+
+noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01471 P002.0776;05225 P002.0807;05696 P002.0784;06414 P002.0799;06821 P002.0785;08355 P002.0808;08492 P002.0788;09187 P002.0801;09372 P002.0789;09809 P002.0809;10066 P002.0792;10421 P002.0803;10741 P002.0793;11085 P002.0810;11310 P002.0796;11490 P002.0805;11645 P002.0797"
+
+theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
+
+theorem witnessOK15 :
+    degreeRowCachedMasksOK pattern15 sizeOK15 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex2 witnesses15 row15 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern15 sizeOK15 2 row15
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK15)
+
+noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7, row8, row9, row10, row11, row12, row13, row14, row15]
+
+theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
+  intro row hr
+  simp only [rows, List.mem_cons, List.mem_nil_iff, or_false] at hr
+  rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact rowOK0 H w D hD
+  · exact rowOK1 H w D hD
+  · exact rowOK2 H w D hD
+  · exact rowOK3 H w D hD
+  · exact rowOK4 H w D hD
+  · exact rowOK5 H w D hD
+  · exact rowOK6 H w D hD
+  · exact rowOK7 H w D hD
+  · exact rowOK8 H w D hD
+  · exact rowOK9 H w D hD
+  · exact rowOK10 H w D hD
+  · exact rowOK11 H w D hD
+  · exact rowOK12 H w D hD
+  · exact rowOK13 H w D hD
+  · exact rowOK14 H w D hD
+  · exact rowOK15 H w D hD
+
+theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ((rows.map degreeReplayTerms).map fun (q, l) =>
+      (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
+  degreeReplayTerms_zero H w D rows (verifiedRows H w D hD)
+
+end EN.Certificate.ReplayDegreeRows.Rows05248
+end
+
+section
+namespace EN.Certificate.ReplayDegreeRows.Rows05264
+
+set_option maxRecDepth 30000
+set_option maxHeartbeats 20000000
+
+noncomputable def pattern0 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 1), (0, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01468 (by decide +kernel))
+
+noncomputable def row0 : WeightedRow := ⟨mkRat (-842837) 67108864, degreeTerms% "01468 1;01475 -1;04263 -1;04380 -1;06414 -1;06821 -1;06419 -1;06826 -1;09187 -1;09372 -1;07639 -1;07887 -1;10421 -1;10741 -1;10433 -1;10753 -1;11490 -1;11645 -1"⟩
+
+noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01475 P002.0776;04263 P002.0798;04380 P002.0783;06414 P002.0799;06821 P002.0785;06419 P002.0800;06826 P002.0787;09187 P002.0801;09372 P002.0789;07639 P002.0802;07887 P002.0791;10421 P002.0803;10741 P002.0793;10433 P002.0804;10753 P002.0795;11490 P002.0805;11645 P002.0797"
+
+theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
+
+theorem witnessOK0 :
+    degreeRowCachedMasksOK pattern0 sizeOK0 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex1 witnesses0 row0 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern0 sizeOK0 1 row0
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK0)
+
+noncomputable def pattern1 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 1), (0, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01468 (by decide +kernel))
+
+noncomputable def row1 : WeightedRow := ⟨mkRat (-516907) 33554432, degreeTerms% "01468 1;01470 -1;05272 -1;05707 -1;08355 -1;08492 -1;06419 -1;06826 -1;09187 -1;09372 -1;09821 -1;10078 -1;11085 -1;11310 -1;10433 -1;10753 -1;11490 -1;11645 -1"⟩
+
+noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01470 P002.0776;05272 P002.0816;05707 P002.0786;06419 P002.0800;06826 P002.0787;08355 P002.0808;08492 P002.0788;09187 P002.0801;09372 P002.0789;09821 P002.0812;10078 P002.0794;10433 P002.0804;10753 P002.0795;11085 P002.0810;11310 P002.0796;11490 P002.0805;11645 P002.0797"
+
+theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
+
+theorem witnessOK1 :
+    degreeRowCachedMasksOK pattern1 sizeOK1 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex3 witnesses1 row1 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern1 sizeOK1 3 row1
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK1)
+
+noncomputable def pattern2 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 1), (0, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01468 (by decide +kernel))
+
+noncomputable def row2 : WeightedRow := ⟨mkRat (-1071309) 67108864, degreeTerms% "01468 1;01469 -1;07111 -1;07310 -1;09809 -1;10066 -1;07639 -1;07887 -1;10421 -1;10741 -1;09821 -1;10078 -1;11085 -1;11310 -1;10433 -1;10753 -1;11490 -1;11645 -1"⟩
+
+noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01469 P002.0776;07111 P002.0811;07310 P002.0790;07639 P002.0802;07887 P002.0791;09809 P002.0809;10066 P002.0792;10421 P002.0803;10741 P002.0793;09821 P002.0812;10078 P002.0794;10433 P002.0804;10753 P002.0795;11085 P002.0810;11310 P002.0796;11490 P002.0805;11645 P002.0797"
+
+theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
+
+theorem witnessOK2 :
+    degreeRowCachedMasksOK pattern2 sizeOK2 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex4 witnesses2 row2 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern2 sizeOK2 4 row2
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK2)
+
+noncomputable def pattern3 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (0, 2), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05220 (by decide +kernel))
+
+noncomputable def row3 : WeightedRow := ⟨mkRat (-962099) 67108864, degreeTerms% "05220 1;05226 -1;16305 -1;16970 -1;17081 -1;18558 -1;18157 -1;18888 -1;21990 -1;22613 -1;18299 -1;22272 -1;19226 -1;22844 -1;25698 -1;25923 -1;26228 -1;26918 -1;24178 -1;24240 -1;24802 -1;26462 -1;26547 -1;26658 -1;28202 -1;28966 -1;27566 -1;28379 -1;27880 -1;29047 -1;29176 -1;29320 -1;29464 -1;29633 -1"⟩
+
+noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05226 R002.0936;16305 R002.0937;16970 R002.0938;17081 R002.0939;18558 R002.0940;18157 R002.0941;18888 R002.0942;21990 R002.0943;22613 R002.0944;18299 R002.0945;22272 R002.0946;19226 R002.0947;22844 R002.0948;25698 R002.0949;25923 R002.0950;26228 R002.0951;26918 R002.0952;24178 R002.0953;24240 R002.0954;24802 R002.0955;26462 R002.0956;26547 R002.0957;26658 R002.0958;28202 R002.0959;28966 R003.0960;27566 R003.0961;28379 R003.0962;27880 R003.0963;29047 R003.0964;29176 R003.0965;29320 R003.0966;29464 R003.0967;29633 R003.0968"
+
+theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
+
+theorem witnessOK3 :
+    degreeRowCachedMasksOK pattern3 sizeOK3 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex0 witnesses3 row3 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern3 sizeOK3 0 row3
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK3)
+
+noncomputable def pattern4 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (0, 2), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05220 (by decide +kernel))
+
+noncomputable def row4 : WeightedRow := ⟨mkRat (-46555) 16777216, degreeTerms% "05220 1;05225 -1;16440 -1;16970 -1;18407 -1;18558 -1;18472 -1;18888 -1;22548 -1;22613 -1;22109 -1;22272 -1;22755 -1;22844 -1;25867 -1;25923 -1;26840 -1;26918 -1;22232 -1;24240 -1;25787 -1;26462 -1;26112 -1;26658 -1;28920 -1;28966 -1;28313 -1;28379 -1;29004 -1;29047 -1;29242 -1;29320 -1;29542 -1;29633 -1"⟩
+
+noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05225 R002.0936;16440 R003.0969;16970 R002.0938;18407 R003.0970;18558 R002.0940;18472 R003.0971;18888 R002.0942;22548 R003.0972;22613 R002.0944;22109 R003.0973;22272 R002.0946;22755 R003.0974;22844 R002.0948;25867 R003.0975;25923 R002.0950;26840 R003.0976;26918 R002.0952;22232 R003.0977;24240 R002.0954;25787 R003.0978;26462 R002.0956;26112 R003.0979;26658 R002.0958;28920 R003.0980;28966 R003.0960;28313 R003.0981;28379 R003.0962;29004 R003.0982;29047 R003.0964;29242 R003.0983;29320 R003.0966;29542 R003.0984;29633 R003.0968"
+
+theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
+
+theorem witnessOK4 :
+    degreeRowCachedMasksOK pattern4 sizeOK4 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex1 witnesses4 row4 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern4 sizeOK4 1 row4
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK4)
+
+noncomputable def pattern5 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (0, 2), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05220 (by decide +kernel))
+
+noncomputable def row5 : WeightedRow := ⟨mkRat (525289) 33554432, degreeTerms% "05220 1;05224 -1;16876 -1;17081 -1;18407 -1;18558 -1;21859 -1;21990 -1;22548 -1;22613 -1;19054 -1;19226 -1;22755 -1;22844 -1;26162 -1;26228 -1;26840 -1;26918 -1;24649 -1;24802 -1;25787 -1;26462 -1;28136 -1;28202 -1;28920 -1;28966 -1;27814 -1;27880 -1;29004 -1;29047 -1;29386 -1;29464 -1;29542 -1;29633 -1"⟩
+
+noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05224 R002.0936;16876 R003.0985;17081 R002.0939;18407 R003.0970;18558 R002.0940;21859 R003.0986;21990 R002.0943;22548 R003.0972;22613 R002.0944;19054 R003.0987;19226 R002.0947;22755 R003.0974;22844 R002.0948;26162 R003.0988;26228 R002.0951;26840 R003.0976;26918 R002.0952;24649 R003.0989;24802 R002.0955;25787 R003.0978;26462 R002.0956;28136 R003.0990;28202 R002.0959;28920 R003.0980;28966 R003.0960;27814 R003.0991;27880 R003.0963;29004 R003.0982;29047 R003.0964;29386 R003.0992;29464 R003.0967;29542 R003.0984;29633 R003.0968"
+
+theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
+
+theorem witnessOK5 :
+    degreeRowCachedMasksOK pattern5 sizeOK5 2 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex2 witnesses5 row5 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern5 sizeOK5 2 row5
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK5)
+
+noncomputable def pattern6 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (0, 2), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05220 (by decide +kernel))
+
+noncomputable def row6 : WeightedRow := ⟨mkRat (2101) 1048576, degreeTerms% "05220 1;05223 -1;17944 -1;18157 -1;18472 -1;18888 -1;21859 -1;21990 -1;22548 -1;22613 -1;25670 -1;25698 -1;25867 -1;25923 -1;26162 -1;26228 -1;26840 -1;26918 -1;25987 -1;26547 -1;26112 -1;26658 -1;28136 -1;28202 -1;28920 -1;28966 -1;29110 -1;29176 -1;29242 -1;29320 -1;29386 -1;29464 -1;29542 -1;29633 -1"⟩
+
+noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05223 R002.0936;17944 R003.0993;18157 R002.0941;18472 R003.0971;18888 R002.0942;21859 R003.0986;21990 R002.0943;22548 R003.0972;22613 R002.0944;25670 R003.0994;25698 R002.0949;25867 R003.0975;25923 R002.0950;26162 R003.0988;26228 R002.0951;26840 R003.0976;26918 R002.0952;25987 R003.0995;26547 R002.0957;26112 R003.0979;26658 R002.0958;28136 R003.0990;28202 R002.0959;28920 R003.0980;28966 R003.0960;29110 R003.0996;29176 R003.0965;29242 R003.0983;29320 R003.0966;29386 R003.0992;29464 R003.0967;29542 R003.0984;29633 R003.0968"
+
+theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
+
+theorem witnessOK6 :
+    degreeRowCachedMasksOK pattern6 sizeOK6 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex3 witnesses6 row6 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern6 sizeOK6 3 row6
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK6)
+
+noncomputable def pattern7 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (0, 2), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05220 (by decide +kernel))
+
+noncomputable def row7 : WeightedRow := ⟨mkRat (-395257) 67108864, degreeTerms% "05220 1;05222 -1;18120 -1;18299 -1;22109 -1;22272 -1;19054 -1;19226 -1;22755 -1;22844 -1;25670 -1;25698 -1;25867 -1;25923 -1;26162 -1;26228 -1;26840 -1;26918 -1;27511 -1;27566 -1;28313 -1;28379 -1;27814 -1;27880 -1;29004 -1;29047 -1;29110 -1;29176 -1;29242 -1;29320 -1;29386 -1;29464 -1;29542 -1;29633 -1"⟩
+
+noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05222 R002.0936;18120 R003.0997;18299 R002.0945;22109 R003.0973;22272 R002.0946;19054 R003.0987;19226 R002.0947;22755 R003.0974;22844 R002.0948;25670 R003.0994;25698 R002.0949;25867 R003.0975;25923 R002.0950;26162 R003.0988;26228 R002.0951;26840 R003.0976;26918 R002.0952;27511 R003.0998;27566 R003.0961;28313 R003.0981;28379 R003.0962;27814 R003.0991;27880 R003.0963;29004 R003.0982;29047 R003.0964;29110 R003.0996;29176 R003.0965;29242 R003.0983;29320 R003.0966;29386 R003.0992;29464 R003.0967;29542 R003.0984;29633 R003.0968"
+
+theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
+
+theorem witnessOK7 :
+    degreeRowCachedMasksOK pattern7 sizeOK7 4 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex4 witnesses7 row7 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern7 sizeOK7 4 row7
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK7)
+
+noncomputable def pattern8 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (0, 2), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05220 (by decide +kernel))
+
+noncomputable def row8 : WeightedRow := ⟨mkRat (-79411) 67108864, degreeTerms% "05220 1;05221 -1;21827 -1;24178 -1;22232 -1;24240 -1;24649 -1;24802 -1;25787 -1;26462 -1;25987 -1;26547 -1;26112 -1;26658 -1;28136 -1;28202 -1;28920 -1;28966 -1;27511 -1;27566 -1;28313 -1;28379 -1;27814 -1;27880 -1;29004 -1;29047 -1;29110 -1;29176 -1;29242 -1;29320 -1;29386 -1;29464 -1;29542 -1;29633 -1"⟩
+
+noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05221 R002.0936;21827 R003.0999;24178 R002.0953;22232 R003.0977;24240 R002.0954;24649 R003.0989;24802 R002.0955;25787 R003.0978;26462 R002.0956;25987 R003.0995;26547 R002.0957;26112 R003.0979;26658 R002.0958;28136 R003.0990;28202 R002.0959;28920 R003.0980;28966 R003.0960;27511 R003.0998;27566 R003.0961;28313 R003.0981;28379 R003.0962;27814 R003.0991;27880 R003.0963;29004 R003.0982;29047 R003.0964;29110 R003.0996;29176 R003.0965;29242 R003.0983;29320 R003.0966;29386 R003.0992;29464 R003.0967;29542 R003.0984;29633 R003.0968"
+
+theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
+
+theorem witnessOK8 :
+    degreeRowCachedMasksOK pattern8 sizeOK8 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex5 witnesses8 row8 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern8 sizeOK8 5 row8
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK8)
+
+noncomputable def pattern9 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 2), (0, 3), #[1, 0, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00624 (by decide +kernel))
+
+noncomputable def row9 : WeightedRow := ⟨mkRat (-240173) 67108864, degreeTerms% "00624 1;00631 -1;01554 -1;02838 -1;01804 -1;03390 -1;02836 -1;03546 -1;03388 -1;03727 -1"⟩
+
+noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00631 P001.0478;01554 P002.0776;01804 P002.0769;02836 P002.0817;03388 P002.0771;02838 P002.0820;03390 P002.0773;03546 P002.0813;03727 P002.0775"
+
+theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
+
+theorem witnessOK9 :
+    degreeRowCachedMasksOK pattern9 sizeOK9 0 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex0 witnesses9 row9 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern9 sizeOK9 0 row9
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK9)
+
+noncomputable def pattern10 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 2), (0, 3), #[1, 0, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00624 (by decide +kernel))
+
+noncomputable def row10 : WeightedRow := ⟨mkRat (13217) 16777216, degreeTerms% "00624 1;00625 -1;02126 -1;02838 -1;03047 -1;03390 -1;03160 -1;03546 -1;03624 -1;03727 -1"⟩
+
+noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00625 P001.0478;02126 P002.0814;02838 P002.0820;03047 P002.0772;03390 P002.0773;03160 P002.0781;03546 P002.0813;03624 P002.0774;03727 P002.0775"
+
+theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
+
+theorem witnessOK10 :
+    degreeRowCachedMasksOK pattern10 sizeOK10 3 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex3 witnesses10 row10 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern10 sizeOK10 3 row10
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK10)
+
+noncomputable def pattern11 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 2), (0, 3), #[1, 0, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00624 (by decide +kernel))
+
+noncomputable def row11 : WeightedRow := ⟨mkRat (-751059) 16777216, degreeTerms% "00624 1;00628 -1;01687 -1;01804 -1;03047 -1;03390 -1;03045 -1;03388 -1;03624 -1;03727 -1"⟩
+
+noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00628 P001.0478;01687 P002.0768;01804 P002.0769;03045 P002.0770;03388 P002.0771;03047 P002.0772;03390 P002.0773;03624 P002.0774;03727 P002.0775"
+
+theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
+
+theorem witnessOK11 :
+    degreeRowCachedMasksOK pattern11 sizeOK11 1 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex1 witnesses11 row11 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern11 sizeOK11 1 row11
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK11)
+
+noncomputable def pattern12 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 2), (0, 3), #[1, 0, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00624 (by decide +kernel))
+
+noncomputable def row12 : WeightedRow := ⟨mkRat (-3353789) 67108864, degreeTerms% "00624 1;00626 -1;02119 -1;02836 -1;03160 -1;03546 -1;03045 -1;03388 -1;03624 -1;03727 -1"⟩
+
+noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00626 P001.0478;02119 P002.0780;02836 P002.0817;03045 P002.0770;03388 P002.0771;03160 P002.0781;03546 P002.0813;03624 P002.0774;03727 P002.0775"
+
+theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
+
+theorem witnessOK12 :
+    degreeRowCachedMasksOK pattern12 sizeOK12 2 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex2 witnesses12 row12 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern12 sizeOK12 2 row12
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK12)
+
+noncomputable def pattern13 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (1, 3), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02117 (by decide +kernel))
+
+noncomputable def row13 : WeightedRow := ⟨mkRat (10403) 67108864, degreeTerms% "02117 1;02121 -1;05233 -1;06443 -1;07509 -1;08954 -1;08682 -1;09201 -1;12047 -1;12166 -1;09875 -1;12663 -1;11014 -1;13432 -1;13502 -1;13705 -1;13996 -1;14272 -1"⟩
+
+noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02121 P003.0966;05233 P003.0983;06443 P003.0968;07509 P003.0984;08954 P003.0970;08682 P003.0985;09201 P003.0972;12047 P003.0986;12166 P003.0974;09875 P003.0987;12663 P003.0976;11014 P003.0988;13432 P003.0978;13502 P003.0989;13705 P003.0980;13996 P003.0990;14272 P003.0982"
+
+theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
+
+theorem witnessOK13 :
+    degreeRowCachedMasksOK pattern13 sizeOK13 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex1 witnesses13 row13 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern13 sizeOK13 1 row13
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK13)
+
+noncomputable def pattern14 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (1, 3), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02117 (by decide +kernel))
+
+noncomputable def row14 : WeightedRow := ⟨mkRat (-672549) 67108864, degreeTerms% "02117 1;02126 -1;04588 -1;06443 -1;06505 -1;08954 -1;06686 -1;09201 -1;09261 -1;12166 -1;12399 -1;12663 -1;12706 -1;13432 -1;12911 -1;13705 -1;13764 -1;14272 -1"⟩
+
+noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02126 P003.0966;04588 P003.0967;06443 P003.0968;06505 P003.0969;08954 P003.0970;06686 P003.0971;09201 P003.0972;09261 P003.0973;12166 P003.0974;12399 P003.0975;12663 P003.0976;12706 P003.0977;13432 P003.0978;12911 P003.0979;13705 P003.0980;13764 P003.0981;14272 P003.0982"
+
+theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
+
+theorem witnessOK14 :
+    degreeRowCachedMasksOK pattern14 sizeOK14 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex0 witnesses14 row14 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern14 sizeOK14 0 row14
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK14)
+
+noncomputable def pattern15 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (1, 3), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02117 (by decide +kernel))
+
+noncomputable def row15 : WeightedRow := ⟨mkRat (-816041) 67108864, degreeTerms% "02117 1;02120 -1;05385 -1;07509 -1;06505 -1;08954 -1;08750 -1;12047 -1;09261 -1;12166 -1;09993 -1;11014 -1;12706 -1;13432 -1;13561 -1;13996 -1;13764 -1;14272 -1"⟩
+
+noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02120 P003.0966;05385 P003.0991;06505 P003.0969;07509 P003.0984;08954 P003.0970;08750 P003.0992;09261 P003.0973;12047 P003.0986;12166 P003.0974;09993 P003.0993;12706 P003.0977;11014 P003.0988;13432 P003.0978;13561 P003.0994;13764 P003.0981;13996 P003.0990;14272 P003.0982"
+
+theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
+
+theorem witnessOK15 :
+    degreeRowCachedMasksOK pattern15 sizeOK15 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex2 witnesses15 row15 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern15 sizeOK15 2 row15
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK15)
+
+noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7, row8, row9, row10, row11, row12, row13, row14, row15]
+
+theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
+  intro row hr
+  simp only [rows, List.mem_cons, List.mem_nil_iff, or_false] at hr
+  rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact rowOK0 H w D hD
+  · exact rowOK1 H w D hD
+  · exact rowOK2 H w D hD
+  · exact rowOK3 H w D hD
+  · exact rowOK4 H w D hD
+  · exact rowOK5 H w D hD
+  · exact rowOK6 H w D hD
+  · exact rowOK7 H w D hD
+  · exact rowOK8 H w D hD
+  · exact rowOK9 H w D hD
+  · exact rowOK10 H w D hD
+  · exact rowOK11 H w D hD
+  · exact rowOK12 H w D hD
+  · exact rowOK13 H w D hD
+  · exact rowOK14 H w D hD
+  · exact rowOK15 H w D hD
+
+theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ((rows.map degreeReplayTerms).map fun (q, l) =>
+      (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
+  degreeReplayTerms_zero H w D rows (verifiedRows H w D hD)
+
+end EN.Certificate.ReplayDegreeRows.Rows05264
+end
+
+section
+namespace EN.Certificate.ReplayDegreeRows.Rows05280
+
+set_option maxRecDepth 30000
+set_option maxHeartbeats 20000000
+
+noncomputable def pattern0 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (1, 3), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02117 (by decide +kernel))
+
+noncomputable def row0 : WeightedRow := ⟨mkRat (170045) 67108864, degreeTerms% "02117 1;02119 -1;05844 -1;08682 -1;06686 -1;09201 -1;08750 -1;12047 -1;09261 -1;12166 -1;12783 -1;13502 -1;12911 -1;13705 -1;13561 -1;13996 -1;13764 -1;14272 -1"⟩
+
+noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02119 P003.0966;05844 P003.0995;06686 P003.0971;08682 P003.0985;09201 P003.0972;08750 P003.0992;09261 P003.0973;12047 P003.0986;12166 P003.0974;12783 P003.1003;12911 P003.0979;13502 P003.0989;13705 P003.0980;13561 P003.0994;13764 P003.0981;13996 P003.0990;14272 P003.0982"
+
+theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
+
+theorem witnessOK0 :
+    degreeRowCachedMasksOK pattern0 sizeOK0 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex3 witnesses0 row0 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern0 sizeOK0 3 row0
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK0)
+
+noncomputable def pattern1 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (1, 3), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02117 (by decide +kernel))
+
+noncomputable def row1 : WeightedRow := ⟨mkRat (-287185) 8388608, degreeTerms% "02117 1;02118 -1;08628 -1;09875 -1;12399 -1;12663 -1;09993 -1;11014 -1;12706 -1;13432 -1;12783 -1;13502 -1;12911 -1;13705 -1;13561 -1;13996 -1;13764 -1;14272 -1"⟩
+
+noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02118 P003.0966;08628 P003.0997;12399 P003.0975;09875 P003.0987;12663 P003.0976;09993 P003.0993;12706 P003.0977;11014 P003.0988;13432 P003.0978;12783 P003.1003;12911 P003.0979;13502 P003.0989;13705 P003.0980;13561 P003.0994;13764 P003.0981;13996 P003.0990;14272 P003.0982"
+
+theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
+
+theorem witnessOK1 :
+    degreeRowCachedMasksOK pattern1 sizeOK1 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex4 witnesses1 row1 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern1 sizeOK1 4 row1
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK1)
+
+noncomputable def pattern2 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (0, 3), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01544 (by decide +kernel))
+
+noncomputable def row2 : WeightedRow := ⟨mkRat (-2339555) 67108864, degreeTerms% "01544 1;01554 -1;04158 -1;05703 -1;04403 -1;06872 -1;05701 -1;08487 -1;06870 -1;09410 -1;07363 -1;10120 -1;07989 -1;10802 -1;10119 -1;11349 -1;10801 -1;11689 -1"⟩
+
+noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01554 P002.0776;04158 P002.0782;04403 P002.0783;05701 P002.0823;06870 P002.0785;05703 P002.0824;06872 P002.0787;08487 P002.0815;09410 P002.0789;07363 P002.0790;07989 P002.0791;10119 P002.0827;10801 P002.0828;10120 P002.0825;10802 P002.0826;11349 P002.0796;11689 P002.0797"
+
+theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
+
+theorem witnessOK2 :
+    degreeRowCachedMasksOK pattern2 sizeOK2 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex0 witnesses2 row2 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern2 sizeOK2 0 row2
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK2)
+
+noncomputable def pattern3 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (0, 3), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01544 (by decide +kernel))
+
+noncomputable def row3 : WeightedRow := ⟨mkRat (-100761) 4194304, degreeTerms% "01544 1;01546 -1;05232 -1;05703 -1;06470 -1;06872 -1;08348 -1;08487 -1;09226 -1;09410 -1;09872 -1;10120 -1;10491 -1;10802 -1;11124 -1;11349 -1;11534 -1;11689 -1"⟩
+
+noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01546 P002.0776;05232 P002.0816;05703 P002.0824;06470 P002.0800;06872 P002.0787;08348 P002.0808;08487 P002.0815;09226 P002.0801;09410 P002.0789;09872 P002.0812;10120 P002.0825;10491 P002.0804;10802 P002.0826;11124 P002.0810;11349 P002.0796;11534 P002.0805;11689 P002.0797"
+
+theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
+
+theorem witnessOK3 :
+    degreeRowCachedMasksOK pattern3 sizeOK3 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex3 witnesses3 row3 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern3 sizeOK3 3 row3
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK3)
+
+noncomputable def pattern4 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (0, 3), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01544 (by decide +kernel))
+
+noncomputable def row4 : WeightedRow := ⟨mkRat (423349) 67108864, degreeTerms% "01544 1;01550 -1;04282 -1;04403 -1;06470 -1;06872 -1;06468 -1;06870 -1;09226 -1;09410 -1;07686 -1;07989 -1;10491 -1;10802 -1;10489 -1;10801 -1;11534 -1;11689 -1"⟩
+
+noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01550 P002.0776;04282 P002.0798;04403 P002.0783;06468 P002.0799;06870 P002.0785;06470 P002.0800;06872 P002.0787;09226 P002.0801;09410 P002.0789;07686 P002.0802;07989 P002.0791;10489 P002.0803;10801 P002.0828;10491 P002.0804;10802 P002.0826;11534 P002.0805;11689 P002.0797"
+
+theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
+
+theorem witnessOK4 :
+    degreeRowCachedMasksOK pattern4 sizeOK4 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex1 witnesses4 row4 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern4 sizeOK4 1 row4
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK4)
+
+noncomputable def pattern5 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (0, 3), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01544 (by decide +kernel))
+
+noncomputable def row5 : WeightedRow := ⟨mkRat (-3116119) 67108864, degreeTerms% "01544 1;01547 -1;05230 -1;05701 -1;08348 -1;08487 -1;06468 -1;06870 -1;09226 -1;09410 -1;09870 -1;10119 -1;11124 -1;11349 -1;10489 -1;10801 -1;11534 -1;11689 -1"⟩
+
+noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01547 P002.0776;05230 P002.0807;05701 P002.0823;06468 P002.0799;06870 P002.0785;08348 P002.0808;08487 P002.0815;09226 P002.0801;09410 P002.0789;09870 P002.0809;10119 P002.0827;10489 P002.0803;10801 P002.0828;11124 P002.0810;11349 P002.0796;11534 P002.0805;11689 P002.0797"
+
+theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
+
+theorem witnessOK5 :
+    degreeRowCachedMasksOK pattern5 sizeOK5 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex2 witnesses5 row5 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern5 sizeOK5 2 row5
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK5)
+
+noncomputable def pattern6 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (0, 3), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01544 (by decide +kernel))
+
+noncomputable def row6 : WeightedRow := ⟨mkRat (-18239) 16777216, degreeTerms% "01544 1;01545 -1;07163 -1;07363 -1;09872 -1;10120 -1;07686 -1;07989 -1;10491 -1;10802 -1;09870 -1;10119 -1;11124 -1;11349 -1;10489 -1;10801 -1;11534 -1;11689 -1"⟩
+
+noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01545 P002.0776;07163 P002.0811;07363 P002.0790;07686 P002.0802;07989 P002.0791;09870 P002.0809;10119 P002.0827;10489 P002.0803;10801 P002.0828;09872 P002.0812;10120 P002.0825;10491 P002.0804;10802 P002.0826;11124 P002.0810;11349 P002.0796;11534 P002.0805;11689 P002.0797"
+
+theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
+
+theorem witnessOK6 :
+    degreeRowCachedMasksOK pattern6 sizeOK6 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex4 witnesses6 row6 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern6 sizeOK6 4 row6
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK6)
+
+noncomputable def pattern7 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05227 (by decide +kernel))
+
+noncomputable def row7 : WeightedRow := ⟨mkRat (313717) 33554432, degreeTerms% "05227 1;05233 -1;16306 -1;16971 -1;17088 -1;18560 -1;18156 -1;18887 -1;21991 -1;22614 -1;18309 -1;22283 -1;19234 -1;22853 -1;25697 -1;25922 -1;26238 -1;26919 -1;24180 -1;24241 -1;24814 -1;26463 -1;26546 -1;26657 -1;28203 -1;28967 -1;27575 -1;28389 -1;27890 -1;29058 -1;29177 -1;29321 -1;29465 -1;29634 -1"⟩
+
+noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05233 R002.0936;16306 R002.0937;16971 R002.0938;17088 R002.0939;18560 R002.0940;18156 R002.0941;18887 R002.0942;21991 R002.0943;22614 R002.0944;18309 R002.0945;22283 R002.0946;19234 R002.0947;22853 R002.0948;25697 R002.0949;25922 R002.0950;26238 R002.0951;26919 R002.0952;24180 R002.0953;24241 R003.1000;24814 R002.0955;26463 R003.1001;26546 R002.0957;26657 R002.0958;28203 R002.0959;28967 R003.0960;27575 R003.0961;28389 R003.0962;27890 R003.0963;29058 R003.0964;29177 R003.0965;29321 R003.0966;29465 R003.0967;29634 R003.0968"
+
+theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
+
+theorem witnessOK7 :
+    degreeRowCachedMasksOK pattern7 sizeOK7 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex0 witnesses7 row7 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern7 sizeOK7 0 row7
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK7)
+
+noncomputable def pattern8 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05227 (by decide +kernel))
+
+noncomputable def row8 : WeightedRow := ⟨mkRat (432083) 67108864, degreeTerms% "05227 1;05232 -1;16441 -1;16971 -1;18408 -1;18560 -1;18471 -1;18887 -1;22549 -1;22614 -1;22117 -1;22283 -1;22765 -1;22853 -1;25866 -1;25922 -1;26841 -1;26919 -1;22233 -1;24241 -1;25789 -1;26463 -1;26110 -1;26657 -1;28921 -1;28967 -1;28323 -1;28389 -1;29015 -1;29058 -1;29243 -1;29321 -1;29543 -1;29634 -1"⟩
+
+noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05232 R002.0936;16441 R003.0969;16971 R002.0938;18408 R003.0970;18560 R002.0940;18471 R003.0971;18887 R002.0942;22549 R003.0972;22614 R002.0944;22117 R003.0973;22283 R002.0946;22765 R003.0974;22853 R002.0948;25866 R003.0975;25922 R002.0950;26841 R003.0976;26919 R002.0952;22233 R003.0977;24241 R003.1000;25789 R003.0978;26463 R003.1001;26110 R003.0979;26657 R002.0958;28921 R003.0980;28967 R003.0960;28323 R003.0981;28389 R003.0962;29015 R003.0982;29058 R003.0964;29243 R003.0983;29321 R003.0966;29543 R003.0984;29634 R003.0968"
+
+theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
+
+theorem witnessOK8 :
+    degreeRowCachedMasksOK pattern8 sizeOK8 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex1 witnesses8 row8 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern8 sizeOK8 1 row8
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK8)
+
+noncomputable def pattern9 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05227 (by decide +kernel))
+
+noncomputable def row9 : WeightedRow := ⟨mkRat (-1573639) 67108864, degreeTerms% "05227 1;05231 -1;16881 -1;17088 -1;18408 -1;18560 -1;21860 -1;21991 -1;22549 -1;22614 -1;19063 -1;19234 -1;22765 -1;22853 -1;26172 -1;26238 -1;26841 -1;26919 -1;24656 -1;24814 -1;25789 -1;26463 -1;28137 -1;28203 -1;28921 -1;28967 -1;27824 -1;27890 -1;29015 -1;29058 -1;29387 -1;29465 -1;29543 -1;29634 -1"⟩
+
+noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05231 R002.0936;16881 R003.0985;17088 R002.0939;18408 R003.0970;18560 R002.0940;21860 R003.0986;21991 R002.0943;22549 R003.0972;22614 R002.0944;19063 R003.0987;19234 R002.0947;22765 R003.0974;22853 R002.0948;26172 R003.0988;26238 R002.0951;26841 R003.0976;26919 R002.0952;24656 R003.0989;24814 R002.0955;25789 R003.0978;26463 R003.1001;28137 R003.0990;28203 R002.0959;28921 R003.0980;28967 R003.0960;27824 R003.0991;27890 R003.0963;29015 R003.0982;29058 R003.0964;29387 R003.0992;29465 R003.0967;29543 R003.0984;29634 R003.0968"
+
+theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
+
+theorem witnessOK9 :
+    degreeRowCachedMasksOK pattern9 sizeOK9 2 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex2 witnesses9 row9 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern9 sizeOK9 2 row9
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK9)
+
+noncomputable def pattern10 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05227 (by decide +kernel))
+
+noncomputable def row10 : WeightedRow := ⟨mkRat (-427945) 33554432, degreeTerms% "05227 1;05230 -1;17943 -1;18156 -1;18471 -1;18887 -1;21860 -1;21991 -1;22549 -1;22614 -1;25669 -1;25697 -1;25866 -1;25922 -1;26172 -1;26238 -1;26841 -1;26919 -1;25985 -1;26546 -1;26110 -1;26657 -1;28137 -1;28203 -1;28921 -1;28967 -1;29111 -1;29177 -1;29243 -1;29321 -1;29387 -1;29465 -1;29543 -1;29634 -1"⟩
+
+noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05230 R002.0936;17943 R003.0993;18156 R002.0941;18471 R003.0971;18887 R002.0942;21860 R003.0986;21991 R002.0943;22549 R003.0972;22614 R002.0944;25669 R003.0994;25697 R002.0949;25866 R003.0975;25922 R002.0950;26172 R003.0988;26238 R002.0951;26841 R003.0976;26919 R002.0952;25985 R003.0995;26546 R002.0957;26110 R003.0979;26657 R002.0958;28137 R003.0990;28203 R002.0959;28921 R003.0980;28967 R003.0960;29111 R003.0996;29177 R003.0965;29243 R003.0983;29321 R003.0966;29387 R003.0992;29465 R003.0967;29543 R003.0984;29634 R003.0968"
+
+theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
+
+theorem witnessOK10 :
+    degreeRowCachedMasksOK pattern10 sizeOK10 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex3 witnesses10 row10 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern10 sizeOK10 3 row10
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK10)
+
+noncomputable def pattern11 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05227 (by decide +kernel))
+
+noncomputable def row11 : WeightedRow := ⟨mkRat (-76775) 16777216, degreeTerms% "05227 1;05229 -1;18128 -1;18309 -1;22117 -1;22283 -1;19063 -1;19234 -1;22765 -1;22853 -1;25669 -1;25697 -1;25866 -1;25922 -1;26172 -1;26238 -1;26841 -1;26919 -1;27520 -1;27575 -1;28323 -1;28389 -1;27824 -1;27890 -1;29015 -1;29058 -1;29111 -1;29177 -1;29243 -1;29321 -1;29387 -1;29465 -1;29543 -1;29634 -1"⟩
+
+noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05229 R002.0936;18128 R003.0997;18309 R002.0945;22117 R003.0973;22283 R002.0946;19063 R003.0987;19234 R002.0947;22765 R003.0974;22853 R002.0948;25669 R003.0994;25697 R002.0949;25866 R003.0975;25922 R002.0950;26172 R003.0988;26238 R002.0951;26841 R003.0976;26919 R002.0952;27520 R003.0998;27575 R003.0961;28323 R003.0981;28389 R003.0962;27824 R003.0991;27890 R003.0963;29015 R003.0982;29058 R003.0964;29111 R003.0996;29177 R003.0965;29243 R003.0983;29321 R003.0966;29387 R003.0992;29465 R003.0967;29543 R003.0984;29634 R003.0968"
+
+theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
+
+theorem witnessOK11 :
+    degreeRowCachedMasksOK pattern11 sizeOK11 4 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex4 witnesses11 row11 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern11 sizeOK11 4 row11
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK11)
+
+noncomputable def pattern12 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05227 (by decide +kernel))
+
+noncomputable def row12 : WeightedRow := ⟨mkRat (-786251) 67108864, degreeTerms% "05227 1;05228 -1;21828 -1;24180 -1;22233 -1;24241 -1;24656 -1;24814 -1;25789 -1;26463 -1;25985 -1;26546 -1;26110 -1;26657 -1;28137 -1;28203 -1;28921 -1;28967 -1;27520 -1;27575 -1;28323 -1;28389 -1;27824 -1;27890 -1;29015 -1;29058 -1;29111 -1;29177 -1;29243 -1;29321 -1;29387 -1;29465 -1;29543 -1;29634 -1"⟩
+
+noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05228 R002.0936;21828 R003.0999;24180 R002.0953;22233 R003.0977;24241 R003.1000;24656 R003.0989;24814 R002.0955;25789 R003.0978;26463 R003.1001;25985 R003.0995;26546 R002.0957;26110 R003.0979;26657 R002.0958;28137 R003.0990;28203 R002.0959;28921 R003.0980;28967 R003.0960;27520 R003.0998;27575 R003.0961;28323 R003.0981;28389 R003.0962;27824 R003.0991;27890 R003.0963;29015 R003.0982;29058 R003.0964;29111 R003.0996;29177 R003.0965;29243 R003.0983;29321 R003.0966;29387 R003.0992;29465 R003.0967;29543 R003.0984;29634 R003.0968"
+
+theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
+
+theorem witnessOK12 :
+    degreeRowCachedMasksOK pattern12 sizeOK12 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex5 witnesses12 row12 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern12 sizeOK12 5 row12
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK12)
+
+noncomputable def pattern13 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (0, 4), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01563 (by decide +kernel))
+
+noncomputable def row13 : WeightedRow := ⟨mkRat (101019) 8388608, degreeTerms% "01563 1;01575 -1;04165 -1;05717 -1;04409 -1;06879 -1;05755 -1;08498 -1;06918 -1;09416 -1;07338 -1;10120 -1;07957 -1;10802 -1;10146 -1;11356 -1;10833 -1;11696 -1"⟩
+
+noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01575 P002.0776;04165 P002.0782;04409 P002.0783;05717 P002.0823;06879 P002.0785;05755 P002.0824;06918 P002.0787;08498 P002.0815;09416 P002.0789;07338 P002.0790;07957 P002.0791;10120 P002.0792;10802 P002.0793;10146 P002.0794;10833 P002.0795;11356 P002.0796;11696 P002.0797"
+
+theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
+
+theorem witnessOK13 :
+    degreeRowCachedMasksOK pattern13 sizeOK13 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex0 witnesses13 row13 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern13 sizeOK13 0 row13
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK13)
+
+noncomputable def pattern14 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (0, 4), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01563 (by decide +kernel))
+
+noncomputable def row14 : WeightedRow := ⟨mkRat (-1086247) 67108864, degreeTerms% "01563 1;01566 -1;05239 -1;05717 -1;06477 -1;06879 -1;08362 -1;08498 -1;09233 -1;09416 -1;09865 -1;10120 -1;10484 -1;10802 -1;11131 -1;11356 -1;11541 -1;11696 -1"⟩
+
+noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01566 P002.0776;05239 P002.0807;05717 P002.0823;06477 P002.0799;06879 P002.0785;08362 P002.0808;08498 P002.0815;09233 P002.0801;09416 P002.0789;09865 P002.0809;10120 P002.0792;10484 P002.0803;10802 P002.0793;11131 P002.0810;11356 P002.0796;11541 P002.0805;11696 P002.0797"
+
+theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
+
+theorem witnessOK14 :
+    degreeRowCachedMasksOK pattern14 sizeOK14 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex2 witnesses14 row14 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern14 sizeOK14 2 row14
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK14)
+
+noncomputable def pattern15 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (0, 4), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01563 (by decide +kernel))
+
+noncomputable def row15 : WeightedRow := ⟨mkRat (721649) 67108864, degreeTerms% "01563 1;01570 -1;04289 -1;04409 -1;06477 -1;06879 -1;06517 -1;06918 -1;09233 -1;09416 -1;07656 -1;07957 -1;10484 -1;10802 -1;10538 -1;10833 -1;11541 -1;11696 -1"⟩
+
+noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01570 P002.0776;04289 P002.0798;04409 P002.0783;06477 P002.0799;06879 P002.0785;06517 P002.0800;06918 P002.0787;09233 P002.0801;09416 P002.0789;07656 P002.0802;07957 P002.0791;10484 P002.0803;10802 P002.0793;10538 P002.0804;10833 P002.0795;11541 P002.0805;11696 P002.0797"
+
+theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
+
+theorem witnessOK15 :
+    degreeRowCachedMasksOK pattern15 sizeOK15 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex1 witnesses15 row15 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern15 sizeOK15 1 row15
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK15)
+
+noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7, row8, row9, row10, row11, row12, row13, row14, row15]
+
+theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
+  intro row hr
+  simp only [rows, List.mem_cons, List.mem_nil_iff, or_false] at hr
+  rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact rowOK0 H w D hD
+  · exact rowOK1 H w D hD
+  · exact rowOK2 H w D hD
+  · exact rowOK3 H w D hD
+  · exact rowOK4 H w D hD
+  · exact rowOK5 H w D hD
+  · exact rowOK6 H w D hD
+  · exact rowOK7 H w D hD
+  · exact rowOK8 H w D hD
+  · exact rowOK9 H w D hD
+  · exact rowOK10 H w D hD
+  · exact rowOK11 H w D hD
+  · exact rowOK12 H w D hD
+  · exact rowOK13 H w D hD
+  · exact rowOK14 H w D hD
+  · exact rowOK15 H w D hD
+
+theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ((rows.map degreeReplayTerms).map fun (q, l) =>
+      (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
+  degreeReplayTerms_zero H w D rows (verifiedRows H w D hD)
+
+end EN.Certificate.ReplayDegreeRows.Rows05280
+end
+
+section
+namespace EN.Certificate.ReplayDegreeRows.Rows05296
+
+set_option maxRecDepth 30000
+set_option maxHeartbeats 20000000
+
+noncomputable def pattern0 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (0, 4), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01563 (by decide +kernel))
+
+noncomputable def row0 : WeightedRow := ⟨mkRat (-3715121) 67108864, degreeTerms% "01563 1;01565 -1;05314 -1;05755 -1;08362 -1;08498 -1;06517 -1;06918 -1;09233 -1;09416 -1;09912 -1;10146 -1;11131 -1;11356 -1;10538 -1;10833 -1;11541 -1;11696 -1"⟩
+
+noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01565 P002.0776;05314 P002.0816;05755 P002.0824;06517 P002.0800;06918 P002.0787;08362 P002.0808;08498 P002.0815;09233 P002.0801;09416 P002.0789;09912 P002.0812;10146 P002.0794;10538 P002.0804;10833 P002.0795;11131 P002.0810;11356 P002.0796;11541 P002.0805;11696 P002.0797"
+
+theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
+
+theorem witnessOK0 :
+    degreeRowCachedMasksOK pattern0 sizeOK0 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex3 witnesses0 row0 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern0 sizeOK0 3 row0
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK0)
+
+noncomputable def pattern1 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (0, 4), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01563 (by decide +kernel))
+
+noncomputable def row1 : WeightedRow := ⟨mkRat (37305) 67108864, degreeTerms% "01563 1;01564 -1;07137 -1;07338 -1;09865 -1;10120 -1;07656 -1;07957 -1;10484 -1;10802 -1;09912 -1;10146 -1;11131 -1;11356 -1;10538 -1;10833 -1;11541 -1;11696 -1"⟩
+
+noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01564 P002.0776;07137 P002.0811;07338 P002.0790;07656 P002.0802;07957 P002.0791;09865 P002.0809;10120 P002.0792;10484 P002.0803;10802 P002.0793;09912 P002.0812;10146 P002.0794;10538 P002.0804;10833 P002.0795;11131 P002.0810;11356 P002.0796;11541 P002.0805;11696 P002.0797"
+
+theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
+
+theorem witnessOK1 :
+    degreeRowCachedMasksOK pattern1 sizeOK1 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex4 witnesses1 row1 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern1 sizeOK1 4 row1
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK1)
+
+noncomputable def pattern2 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (0, 5), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05234 (by decide +kernel))
+
+noncomputable def row2 : WeightedRow := ⟨mkRat (-131777) 8388608, degreeTerms% "05234 1;05240 -1;16307 -1;16973 -1;17089 -1;18561 -1;18159 -1;18889 -1;21992 -1;22615 -1;18310 -1;22284 -1;19235 -1;22854 -1;25699 -1;25924 -1;26239 -1;26920 -1;24179 -1;24241 -1;24813 -1;26463 -1;26548 -1;26659 -1;28204 -1;28968 -1;27576 -1;28390 -1;27891 -1;29059 -1;29178 -1;29322 -1;29466 -1;29635 -1"⟩
+
+noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05240 R002.0936;16307 R002.0937;16973 R002.0938;17089 R002.0939;18561 R002.0940;18159 R002.0941;18889 R002.0942;21992 R002.0943;22615 R002.0944;18310 R002.0945;22284 R002.0946;19235 R002.0947;22854 R002.0948;25699 R002.0949;25924 R002.0950;26239 R002.0951;26920 R002.0952;24179 R002.0953;24241 R002.0954;24813 R002.0955;26463 R002.0956;26548 R002.0957;26659 R002.0958;28204 R002.0959;28968 R003.0960;27576 R003.0961;28390 R003.0962;27891 R003.0963;29059 R003.0964;29178 R003.0965;29322 R003.0966;29466 R003.0967;29635 R003.0968"
+
+theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
+
+theorem witnessOK2 :
+    degreeRowCachedMasksOK pattern2 sizeOK2 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex0 witnesses2 row2 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern2 sizeOK2 0 row2
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK2)
+
+noncomputable def pattern3 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (0, 5), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05234 (by decide +kernel))
+
+noncomputable def row3 : WeightedRow := ⟨mkRat (191837) 8388608, degreeTerms% "05234 1;05239 -1;16442 -1;16973 -1;18409 -1;18561 -1;18473 -1;18889 -1;22550 -1;22615 -1;22118 -1;22284 -1;22766 -1;22854 -1;25868 -1;25924 -1;26842 -1;26920 -1;22230 -1;24241 -1;25788 -1;26463 -1;26111 -1;26659 -1;28922 -1;28968 -1;28324 -1;28390 -1;29016 -1;29059 -1;29244 -1;29322 -1;29544 -1;29635 -1"⟩
+
+noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05239 R002.0936;16442 R003.0969;16973 R002.0938;18409 R003.0970;18561 R002.0940;18473 R003.0971;18889 R002.0942;22550 R003.0972;22615 R002.0944;22118 R003.0973;22284 R002.0946;22766 R003.0974;22854 R002.0948;25868 R003.0975;25924 R002.0950;26842 R003.0976;26920 R002.0952;22230 R003.0977;24241 R002.0954;25788 R003.0978;26463 R002.0956;26111 R003.0979;26659 R002.0958;28922 R003.0980;28968 R003.0960;28324 R003.0981;28390 R003.0962;29016 R003.0982;29059 R003.0964;29244 R003.0983;29322 R003.0966;29544 R003.0984;29635 R003.0968"
+
+theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
+
+theorem witnessOK3 :
+    degreeRowCachedMasksOK pattern3 sizeOK3 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex1 witnesses3 row3 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern3 sizeOK3 1 row3
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK3)
+
+noncomputable def pattern4 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (0, 5), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05234 (by decide +kernel))
+
+noncomputable def row4 : WeightedRow := ⟨mkRat (-3439775) 67108864, degreeTerms% "05234 1;05238 -1;16882 -1;17089 -1;18409 -1;18561 -1;21861 -1;21992 -1;22550 -1;22615 -1;19064 -1;19235 -1;22766 -1;22854 -1;26173 -1;26239 -1;26842 -1;26920 -1;24655 -1;24813 -1;25788 -1;26463 -1;28138 -1;28204 -1;28922 -1;28968 -1;27825 -1;27891 -1;29016 -1;29059 -1;29388 -1;29466 -1;29544 -1;29635 -1"⟩
+
+noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05238 R002.0936;16882 R003.0985;17089 R002.0939;18409 R003.0970;18561 R002.0940;21861 R003.0986;21992 R002.0943;22550 R003.0972;22615 R002.0944;19064 R003.0987;19235 R002.0947;22766 R003.0974;22854 R002.0948;26173 R003.0988;26239 R002.0951;26842 R003.0976;26920 R002.0952;24655 R003.0989;24813 R002.0955;25788 R003.0978;26463 R002.0956;28138 R003.0990;28204 R002.0959;28922 R003.0980;28968 R003.0960;27825 R003.0991;27891 R003.0963;29016 R003.0982;29059 R003.0964;29388 R003.0992;29466 R003.0967;29544 R003.0984;29635 R003.0968"
+
+theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
+
+theorem witnessOK4 :
+    degreeRowCachedMasksOK pattern4 sizeOK4 2 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex2 witnesses4 row4 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern4 sizeOK4 2 row4
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK4)
+
+noncomputable def pattern5 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (0, 5), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05234 (by decide +kernel))
+
+noncomputable def row5 : WeightedRow := ⟨mkRat (-19785) 4194304, degreeTerms% "05234 1;05237 -1;17945 -1;18159 -1;18473 -1;18889 -1;21861 -1;21992 -1;22550 -1;22615 -1;25671 -1;25699 -1;25868 -1;25924 -1;26173 -1;26239 -1;26842 -1;26920 -1;25986 -1;26548 -1;26111 -1;26659 -1;28138 -1;28204 -1;28922 -1;28968 -1;29112 -1;29178 -1;29244 -1;29322 -1;29388 -1;29466 -1;29544 -1;29635 -1"⟩
+
+noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05237 R002.0936;17945 R003.0993;18159 R002.0941;18473 R003.0971;18889 R002.0942;21861 R003.0986;21992 R002.0943;22550 R003.0972;22615 R002.0944;25671 R003.0994;25699 R002.0949;25868 R003.0975;25924 R002.0950;26173 R003.0988;26239 R002.0951;26842 R003.0976;26920 R002.0952;25986 R003.0995;26548 R002.0957;26111 R003.0979;26659 R002.0958;28138 R003.0990;28204 R002.0959;28922 R003.0980;28968 R003.0960;29112 R003.0996;29178 R003.0965;29244 R003.0983;29322 R003.0966;29388 R003.0992;29466 R003.0967;29544 R003.0984;29635 R003.0968"
+
+theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
+
+theorem witnessOK5 :
+    degreeRowCachedMasksOK pattern5 sizeOK5 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex3 witnesses5 row5 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern5 sizeOK5 3 row5
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK5)
+
+noncomputable def pattern6 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (0, 5), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05234 (by decide +kernel))
+
+noncomputable def row6 : WeightedRow := ⟨mkRat (611517) 67108864, degreeTerms% "05234 1;05236 -1;18129 -1;18310 -1;22118 -1;22284 -1;19064 -1;19235 -1;22766 -1;22854 -1;25671 -1;25699 -1;25868 -1;25924 -1;26173 -1;26239 -1;26842 -1;26920 -1;27521 -1;27576 -1;28324 -1;28390 -1;27825 -1;27891 -1;29016 -1;29059 -1;29112 -1;29178 -1;29244 -1;29322 -1;29388 -1;29466 -1;29544 -1;29635 -1"⟩
+
+noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05236 R002.0936;18129 R003.0997;18310 R002.0945;22118 R003.0973;22284 R002.0946;19064 R003.0987;19235 R002.0947;22766 R003.0974;22854 R002.0948;25671 R003.0994;25699 R002.0949;25868 R003.0975;25924 R002.0950;26173 R003.0988;26239 R002.0951;26842 R003.0976;26920 R002.0952;27521 R003.0998;27576 R003.0961;28324 R003.0981;28390 R003.0962;27825 R003.0991;27891 R003.0963;29016 R003.0982;29059 R003.0964;29112 R003.0996;29178 R003.0965;29244 R003.0983;29322 R003.0966;29388 R003.0992;29466 R003.0967;29544 R003.0984;29635 R003.0968"
+
+theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
+
+theorem witnessOK6 :
+    degreeRowCachedMasksOK pattern6 sizeOK6 4 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex4 witnesses6 row6 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern6 sizeOK6 4 row6
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK6)
+
+noncomputable def pattern7 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (0, 5), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05234 (by decide +kernel))
+
+noncomputable def row7 : WeightedRow := ⟨mkRat (243875) 16777216, degreeTerms% "05234 1;05235 -1;21825 -1;24179 -1;22230 -1;24241 -1;24655 -1;24813 -1;25788 -1;26463 -1;25986 -1;26548 -1;26111 -1;26659 -1;28138 -1;28204 -1;28922 -1;28968 -1;27521 -1;27576 -1;28324 -1;28390 -1;27825 -1;27891 -1;29016 -1;29059 -1;29112 -1;29178 -1;29244 -1;29322 -1;29388 -1;29466 -1;29544 -1;29635 -1"⟩
+
+noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05235 R002.0936;21825 R003.0999;24179 R002.0953;22230 R003.0977;24241 R002.0954;24655 R003.0989;24813 R002.0955;25788 R003.0978;26463 R002.0956;25986 R003.0995;26548 R002.0957;26111 R003.0979;26659 R002.0958;28138 R003.0990;28204 R002.0959;28922 R003.0980;28968 R003.0960;27521 R003.0998;27576 R003.0961;28324 R003.0981;28390 R003.0962;27825 R003.0991;27891 R003.0963;29016 R003.0982;29059 R003.0964;29112 R003.0996;29178 R003.0965;29244 R003.0983;29322 R003.0966;29388 R003.0992;29466 R003.0967;29544 R003.0984;29635 R003.0968"
+
+theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
+
+theorem witnessOK7 :
+    degreeRowCachedMasksOK pattern7 sizeOK7 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex5 witnesses7 row7 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern7 sizeOK7 5 row7
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK7)
+
+noncomputable def pattern8 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 2), (1, 2), #[0, 1, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00647 (by decide +kernel))
+
+noncomputable def row8 : WeightedRow := ⟨mkRat (-105193) 8388608, degreeTerms% "00647 1;00652 -1;01596 -1;02880 -1;01816 -1;03406 -1;03017 -1;03580 -1;03488 -1;03742 -1"⟩
+
+noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00652 P001.0478;01596 P002.0768;01816 P002.0769;02880 P002.0821;03406 P002.0771;03017 P002.0829;03488 P002.0773;03580 P002.0822;03742 P002.0775"
+
+theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
+
+theorem witnessOK8 :
+    degreeRowCachedMasksOK pattern8 sizeOK8 1 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex1 witnesses8 row8 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern8 sizeOK8 1 row8
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK8)
+
+noncomputable def pattern9 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 2), (1, 2), #[0, 1, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00647 (by decide +kernel))
+
+noncomputable def row9 : WeightedRow := ⟨mkRat (-4869863) 67108864, degreeTerms% "00647 1;00649 -1;02063 -1;02880 -1;02874 -1;03406 -1;03123 -1;03580 -1;03573 -1;03742 -1"⟩
+
+noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00649 P001.0478;02063 P002.0780;02874 P002.0817;02880 P002.0821;03406 P002.0771;03123 P002.0781;03573 P002.0813;03580 P002.0822;03742 P002.0775"
+
+theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
+
+theorem witnessOK9 :
+    degreeRowCachedMasksOK pattern9 sizeOK9 2 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex2 witnesses9 row9 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern9 sizeOK9 2 row9
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK9)
+
+noncomputable def pattern10 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 2), (1, 2), #[0, 1, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00647 (by decide +kernel))
+
+noncomputable def row10 : WeightedRow := ⟨mkRat (-2775693) 33554432, degreeTerms% "00647 1;00656 -1;01591 -1;01816 -1;02874 -1;03406 -1;03008 -1;03488 -1;03573 -1;03742 -1"⟩
+
+noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00656 P001.0478;01591 P002.0776;01816 P002.0769;02874 P002.0817;03406 P002.0771;03008 P002.0820;03488 P002.0773;03573 P002.0813;03742 P002.0775"
+
+theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
+
+theorem witnessOK10 :
+    degreeRowCachedMasksOK pattern10 sizeOK10 0 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex0 witnesses10 row10 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern10 sizeOK10 0 row10
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK10)
+
+noncomputable def pattern11 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 2), (1, 2), #[0, 1, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00647 (by decide +kernel))
+
+noncomputable def row11 : WeightedRow := ⟨mkRat (-2190635) 67108864, degreeTerms% "00647 1;00648 -1;02268 -1;03017 -1;03123 -1;03580 -1;03008 -1;03488 -1;03573 -1;03742 -1"⟩
+
+noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00648 P001.0478;02268 P002.0814;03008 P002.0820;03017 P002.0829;03488 P002.0773;03123 P002.0781;03573 P002.0813;03580 P002.0822;03742 P002.0775"
+
+theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
+
+theorem witnessOK11 :
+    degreeRowCachedMasksOK pattern11 sizeOK11 3 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex3 witnesses11 row11 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern11 sizeOK11 3 row11
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK11)
+
+noncomputable def pattern12 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (0, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02055 (by decide +kernel))
+
+noncomputable def row12 : WeightedRow := ⟨mkRat (-1195163) 67108864, degreeTerms% "02055 1;02058 -1;05247 -1;06415 -1;07514 -1;08919 -1;08668 -1;09189 -1;12028 -1;12147 -1;09882 -1;12654 -1;11020 -1;13423 -1;13469 -1;13672 -1;13975 -1;14251 -1"⟩
+
+noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02058 P003.0966;05247 P003.0991;06415 P003.0969;07514 P003.0984;08919 P003.0970;08668 P003.0992;09189 P003.0973;12028 P003.0986;12147 P003.0974;09882 P003.0993;12654 P003.0977;11020 P003.0988;13423 P003.1000;13469 P003.0994;13672 P003.0981;13975 P003.0990;14251 P003.0982"
+
+theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
+
+theorem witnessOK12 :
+    degreeRowCachedMasksOK pattern12 sizeOK12 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex2 witnesses12 row12 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern12 sizeOK12 2 row12
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK12)
+
+noncomputable def pattern13 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (0, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02055 (by decide +kernel))
+
+noncomputable def row13 : WeightedRow := ⟨mkRat (-992427) 33554432, degreeTerms% "02055 1;02063 -1;04569 -1;06415 -1;06414 -1;08919 -1;06665 -1;09189 -1;09187 -1;12147 -1;12381 -1;12654 -1;12653 -1;13423 -1;12883 -1;13672 -1;13670 -1;14251 -1"⟩
+
+noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02063 P003.0966;04569 P003.0967;06414 P003.0968;06415 P003.0969;08919 P003.0970;06665 P003.0971;09187 P003.0972;09189 P003.0973;12147 P003.0974;12381 P003.0975;12653 P003.0999;12654 P003.0977;13423 P003.1000;12883 P003.0979;13670 P003.0980;13672 P003.0981;14251 P003.0982"
+
+theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
+
+theorem witnessOK13 :
+    degreeRowCachedMasksOK pattern13 sizeOK13 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex0 witnesses13 row13 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern13 sizeOK13 0 row13
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK13)
+
+noncomputable def pattern14 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (0, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02055 (by decide +kernel))
+
+noncomputable def row14 : WeightedRow := ⟨mkRat (-3402747) 67108864, degreeTerms% "02055 1;02059 -1;05245 -1;07514 -1;06414 -1;08919 -1;08666 -1;12028 -1;09187 -1;12147 -1;09881 -1;11020 -1;12653 -1;13423 -1;13467 -1;13975 -1;13670 -1;14251 -1"⟩
+
+noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02059 P003.0966;05245 P003.0983;06414 P003.0968;07514 P003.0984;08919 P003.0970;08666 P003.0985;09187 P003.0972;12028 P003.0986;12147 P003.0974;09881 P003.0987;12653 P003.0999;11020 P003.0988;13423 P003.1000;13467 P003.0989;13670 P003.0980;13975 P003.0990;14251 P003.0982"
+
+theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
+
+theorem witnessOK14 :
+    degreeRowCachedMasksOK pattern14 sizeOK14 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex1 witnesses14 row14 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern14 sizeOK14 1 row14
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK14)
+
+noncomputable def pattern15 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (0, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02055 (by decide +kernel))
+
+noncomputable def row15 : WeightedRow := ⟨mkRat (-2490201) 67108864, degreeTerms% "02055 1;02057 -1;05831 -1;08668 -1;06665 -1;09189 -1;08666 -1;12028 -1;09187 -1;12147 -1;12755 -1;13469 -1;12883 -1;13672 -1;13467 -1;13975 -1;13670 -1;14251 -1"⟩
+
+noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02057 P003.0966;05831 P003.0995;06665 P003.0971;08666 P003.0985;09187 P003.0972;08668 P003.0992;09189 P003.0973;12028 P003.0986;12147 P003.0974;12755 P003.0996;12883 P003.0979;13467 P003.0989;13670 P003.0980;13469 P003.0994;13672 P003.0981;13975 P003.0990;14251 P003.0982"
+
+theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
+
+theorem witnessOK15 :
+    degreeRowCachedMasksOK pattern15 sizeOK15 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex3 witnesses15 row15 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern15 sizeOK15 3 row15
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK15)
+
+noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7, row8, row9, row10, row11, row12, row13, row14, row15]
+
+theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
+  intro row hr
+  simp only [rows, List.mem_cons, List.mem_nil_iff, or_false] at hr
+  rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact rowOK0 H w D hD
+  · exact rowOK1 H w D hD
+  · exact rowOK2 H w D hD
+  · exact rowOK3 H w D hD
+  · exact rowOK4 H w D hD
+  · exact rowOK5 H w D hD
+  · exact rowOK6 H w D hD
+  · exact rowOK7 H w D hD
+  · exact rowOK8 H w D hD
+  · exact rowOK9 H w D hD
+  · exact rowOK10 H w D hD
+  · exact rowOK11 H w D hD
+  · exact rowOK12 H w D hD
+  · exact rowOK13 H w D hD
+  · exact rowOK14 H w D hD
+  · exact rowOK15 H w D hD
+
+theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ((rows.map degreeReplayTerms).map fun (q, l) =>
+      (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
+  degreeReplayTerms_zero H w D rows (verifiedRows H w D hD)
+
+end EN.Certificate.ReplayDegreeRows.Rows05296
+end
+end
+
+/- ENReplay.Batches.Degree.B0083 -/
+section
+section
+namespace EN.Certificate.ReplayDegreeRows.Rows05312
+
+set_option maxRecDepth 30000
+set_option maxHeartbeats 20000000
+
+noncomputable def pattern0 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (0, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02055 (by decide +kernel))
+
+noncomputable def row0 : WeightedRow := ⟨mkRat (-269335) 8388608, degreeTerms% "02055 1;02056 -1;08634 -1;09882 -1;12381 -1;12654 -1;09881 -1;11020 -1;12653 -1;13423 -1;12755 -1;13469 -1;12883 -1;13672 -1;13467 -1;13975 -1;13670 -1;14251 -1"⟩
+
+noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02056 P003.0966;08634 P003.0997;12381 P003.0975;09881 P003.0987;12653 P003.0999;09882 P003.0993;12654 P003.0977;11020 P003.0988;13423 P003.1000;12755 P003.0996;12883 P003.0979;13467 P003.0989;13670 P003.0980;13469 P003.0994;13672 P003.0981;13975 P003.0990;14251 P003.0982"
+
+theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
+
+theorem witnessOK0 :
+    degreeRowCachedMasksOK pattern0 sizeOK0 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex4 witnesses0 row0 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern0 sizeOK0 4 row0
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK0)
+
+noncomputable def pattern1 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (1, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01584 (by decide +kernel))
+
+noncomputable def row1 : WeightedRow := ⟨mkRat (-190625) 16777216, degreeTerms% "01584 1;01596 -1;04171 -1;05724 -1;04415 -1;06886 -1;05776 -1;08505 -1;06931 -1;09428 -1;07369 -1;10127 -1;08003 -1;10814 -1;10173 -1;11384 -1;10867 -1;11721 -1"⟩
+
+noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01596 P002.0776;04171 P002.0782;04415 P002.0783;05724 P002.0823;06886 P002.0785;05776 P002.0824;06931 P002.0787;08505 P002.0815;09428 P002.0789;07369 P002.0790;08003 P002.0791;10127 P002.0792;10814 P002.0793;10173 P002.0825;10867 P002.0826;11384 P002.0796;11721 P002.0797"
+
+theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
+
+theorem witnessOK1 :
+    degreeRowCachedMasksOK pattern1 sizeOK1 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex0 witnesses1 row1 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern1 sizeOK1 0 row1
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK1)
+
+noncomputable def pattern2 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (1, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01584 (by decide +kernel))
+
+noncomputable def row2 : WeightedRow := ⟨mkRat (-51667) 33554432, degreeTerms% "01584 1;01587 -1;05246 -1;05724 -1;06484 -1;06886 -1;08369 -1;08505 -1;09247 -1;09428 -1;09879 -1;10127 -1;10505 -1;10814 -1;11159 -1;11384 -1;11566 -1;11721 -1"⟩
+
+noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01587 P002.0776;05246 P002.0807;05724 P002.0823;06484 P002.0799;06886 P002.0785;08369 P002.0808;08505 P002.0815;09247 P002.0801;09428 P002.0789;09879 P002.0809;10127 P002.0792;10505 P002.0803;10814 P002.0793;11159 P002.0810;11384 P002.0796;11566 P002.0805;11721 P002.0797"
+
+theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
+
+theorem witnessOK2 :
+    degreeRowCachedMasksOK pattern2 sizeOK2 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex2 witnesses2 row2 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern2 sizeOK2 2 row2
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK2)
+
+noncomputable def pattern3 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (1, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01584 (by decide +kernel))
+
+noncomputable def row3 : WeightedRow := ⟨mkRat (-589759) 67108864, degreeTerms% "01584 1;01591 -1;04295 -1;04415 -1;06484 -1;06886 -1;06538 -1;06931 -1;09247 -1;09428 -1;07693 -1;08003 -1;10505 -1;10814 -1;10601 -1;10867 -1;11566 -1;11721 -1"⟩
+
+noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01591 P002.0776;04295 P002.0798;04415 P002.0783;06484 P002.0799;06886 P002.0785;06538 P002.0800;06931 P002.0787;09247 P002.0801;09428 P002.0789;07693 P002.0802;08003 P002.0791;10505 P002.0803;10814 P002.0793;10601 P002.0804;10867 P002.0826;11566 P002.0805;11721 P002.0797"
+
+theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
+
+theorem witnessOK3 :
+    degreeRowCachedMasksOK pattern3 sizeOK3 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex1 witnesses3 row3 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern3 sizeOK3 1 row3
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK3)
+
+noncomputable def pattern4 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (1, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01584 (by decide +kernel))
+
+noncomputable def row4 : WeightedRow := ⟨mkRat (-284385) 16777216, degreeTerms% "01584 1;01586 -1;05335 -1;05776 -1;08369 -1;08505 -1;06538 -1;06931 -1;09247 -1;09428 -1;09961 -1;10173 -1;11159 -1;11384 -1;10601 -1;10867 -1;11566 -1;11721 -1"⟩
+
+noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01586 P002.0776;05335 P002.0816;05776 P002.0824;06538 P002.0800;06931 P002.0787;08369 P002.0808;08505 P002.0815;09247 P002.0801;09428 P002.0789;09961 P002.0812;10173 P002.0825;10601 P002.0804;10867 P002.0826;11159 P002.0810;11384 P002.0796;11566 P002.0805;11721 P002.0797"
+
+theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
+
+theorem witnessOK4 :
+    degreeRowCachedMasksOK pattern4 sizeOK4 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex3 witnesses4 row4 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern4 sizeOK4 3 row4
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK4)
+
+noncomputable def pattern5 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (1, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01584 (by decide +kernel))
+
+noncomputable def row5 : WeightedRow := ⟨mkRat (-1236649) 67108864, degreeTerms% "01584 1;01585 -1;07170 -1;07369 -1;09879 -1;10127 -1;07693 -1;08003 -1;10505 -1;10814 -1;09961 -1;10173 -1;11159 -1;11384 -1;10601 -1;10867 -1;11566 -1;11721 -1"⟩
+
+noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01585 P002.0776;07170 P002.0811;07369 P002.0790;07693 P002.0802;08003 P002.0791;09879 P002.0809;10127 P002.0792;10505 P002.0803;10814 P002.0793;09961 P002.0812;10173 P002.0825;10601 P002.0804;10867 P002.0826;11159 P002.0810;11384 P002.0796;11566 P002.0805;11721 P002.0797"
+
+theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
+
+theorem witnessOK5 :
+    degreeRowCachedMasksOK pattern5 sizeOK5 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex4 witnesses5 row5 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern5 sizeOK5 4 row5
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK5)
+
+noncomputable def pattern6 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (1, 2), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05241 (by decide +kernel))
+
+noncomputable def row6 : WeightedRow := ⟨mkRat (-6307) 262144, degreeTerms% "05241 1;05247 -1;16308 -1;16974 -1;17090 -1;18562 -1;18160 -1;18890 -1;21993 -1;22616 -1;18311 -1;22285 -1;19236 -1;22855 -1;25700 -1;25926 -1;26243 -1;26925 -1;24176 -1;24238 -1;24815 -1;26460 -1;26543 -1;26654 -1;28208 -1;28973 -1;27579 -1;28394 -1;27895 -1;29063 -1;29179 -1;29323 -1;29467 -1;29636 -1"⟩
+
+noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05247 R002.0936;16308 R002.0937;16974 R002.0938;17090 R002.0939;18562 R002.0940;18160 R002.0941;18890 R002.0942;21993 R002.0943;22616 R002.0944;18311 R002.0945;22285 R002.0946;19236 R002.0947;22855 R002.0948;25700 R002.0949;25926 R002.0950;26243 R002.0951;26925 R002.0952;24176 R002.0953;24238 R002.0954;24815 R002.0955;26460 R002.0956;26543 R002.0957;26654 R002.0958;28208 R002.0959;28973 R003.0960;27579 R003.0961;28394 R003.0962;27895 R003.0963;29063 R003.0964;29179 R003.0965;29323 R003.0966;29467 R003.0967;29636 R003.0968"
+
+theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
+
+theorem witnessOK6 :
+    degreeRowCachedMasksOK pattern6 sizeOK6 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex0 witnesses6 row6 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern6 sizeOK6 0 row6
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK6)
+
+noncomputable def pattern7 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (1, 2), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05241 (by decide +kernel))
+
+noncomputable def row7 : WeightedRow := ⟨mkRat (-1075697) 67108864, degreeTerms% "05241 1;05246 -1;16438 -1;16974 -1;18407 -1;18562 -1;18468 -1;18890 -1;22548 -1;22616 -1;22119 -1;22285 -1;22767 -1;22855 -1;25870 -1;25926 -1;26847 -1;26925 -1;22227 -1;24238 -1;25784 -1;26460 -1;26108 -1;26654 -1;28927 -1;28973 -1;28328 -1;28394 -1;29020 -1;29063 -1;29245 -1;29323 -1;29545 -1;29636 -1"⟩
+
+noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05246 R002.0936;16438 R003.0969;16974 R002.0938;18407 R003.1002;18562 R002.0940;18468 R003.0971;18890 R002.0942;22548 R003.1003;22616 R002.0944;22119 R003.0973;22285 R002.0946;22767 R003.0974;22855 R002.0948;25870 R003.0975;25926 R002.0950;26847 R003.0976;26925 R002.0952;22227 R003.0977;24238 R002.0954;25784 R003.0978;26460 R002.0956;26108 R003.0979;26654 R002.0958;28927 R003.0980;28973 R003.0960;28328 R003.0981;28394 R003.0962;29020 R003.0982;29063 R003.0964;29245 R003.0983;29323 R003.0966;29545 R003.0984;29636 R003.0968"
+
+theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
+
+theorem witnessOK7 :
+    degreeRowCachedMasksOK pattern7 sizeOK7 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex1 witnesses7 row7 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern7 sizeOK7 1 row7
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK7)
+
+noncomputable def pattern8 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (1, 2), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05241 (by decide +kernel))
+
+noncomputable def row8 : WeightedRow := ⟨mkRat (-24081) 4194304, degreeTerms% "05241 1;05245 -1;16883 -1;17090 -1;18407 -1;18562 -1;21862 -1;21993 -1;22548 -1;22616 -1;19065 -1;19236 -1;22767 -1;22855 -1;26177 -1;26243 -1;26847 -1;26925 -1;24657 -1;24815 -1;25784 -1;26460 -1;28142 -1;28208 -1;28927 -1;28973 -1;27829 -1;27895 -1;29020 -1;29063 -1;29389 -1;29467 -1;29545 -1;29636 -1"⟩
+
+noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05245 R002.0936;16883 R003.0985;17090 R002.0939;18407 R003.1002;18562 R002.0940;21862 R003.0986;21993 R002.0943;22548 R003.1003;22616 R002.0944;19065 R003.0987;19236 R002.0947;22767 R003.0974;22855 R002.0948;26177 R003.0988;26243 R002.0951;26847 R003.0976;26925 R002.0952;24657 R003.0989;24815 R002.0955;25784 R003.0978;26460 R002.0956;28142 R003.0990;28208 R002.0959;28927 R003.0980;28973 R003.0960;27829 R003.0991;27895 R003.0963;29020 R003.0982;29063 R003.0964;29389 R003.0992;29467 R003.0967;29545 R003.0984;29636 R003.0968"
+
+theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
+
+theorem witnessOK8 :
+    degreeRowCachedMasksOK pattern8 sizeOK8 2 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex2 witnesses8 row8 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern8 sizeOK8 2 row8
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK8)
+
+noncomputable def pattern9 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (1, 2), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05241 (by decide +kernel))
+
+noncomputable def row9 : WeightedRow := ⟨mkRat (-317619) 67108864, degreeTerms% "05241 1;05244 -1;17946 -1;18160 -1;18468 -1;18890 -1;21862 -1;21993 -1;22548 -1;22616 -1;25672 -1;25700 -1;25870 -1;25926 -1;26177 -1;26243 -1;26847 -1;26925 -1;25983 -1;26543 -1;26108 -1;26654 -1;28142 -1;28208 -1;28927 -1;28973 -1;29113 -1;29179 -1;29245 -1;29323 -1;29389 -1;29467 -1;29545 -1;29636 -1"⟩
+
+noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05244 R002.0936;17946 R003.0993;18160 R002.0941;18468 R003.0971;18890 R002.0942;21862 R003.0986;21993 R002.0943;22548 R003.1003;22616 R002.0944;25672 R003.0994;25700 R002.0949;25870 R003.0975;25926 R002.0950;26177 R003.0988;26243 R002.0951;26847 R003.0976;26925 R002.0952;25983 R003.0995;26543 R002.0957;26108 R003.0979;26654 R002.0958;28142 R003.0990;28208 R002.0959;28927 R003.0980;28973 R003.0960;29113 R003.0996;29179 R003.0965;29245 R003.0983;29323 R003.0966;29389 R003.0992;29467 R003.0967;29545 R003.0984;29636 R003.0968"
+
+theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
+
+theorem witnessOK9 :
+    degreeRowCachedMasksOK pattern9 sizeOK9 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex3 witnesses9 row9 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern9 sizeOK9 3 row9
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK9)
+
+noncomputable def pattern10 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (1, 2), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05241 (by decide +kernel))
+
+noncomputable def row10 : WeightedRow := ⟨mkRat (-1072625) 16777216, degreeTerms% "05241 1;05243 -1;18132 -1;18311 -1;22119 -1;22285 -1;19065 -1;19236 -1;22767 -1;22855 -1;25672 -1;25700 -1;25870 -1;25926 -1;26177 -1;26243 -1;26847 -1;26925 -1;27524 -1;27579 -1;28328 -1;28394 -1;27829 -1;27895 -1;29020 -1;29063 -1;29113 -1;29179 -1;29245 -1;29323 -1;29389 -1;29467 -1;29545 -1;29636 -1"⟩
+
+noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05243 R002.0936;18132 R003.0997;18311 R002.0945;22119 R003.0973;22285 R002.0946;19065 R003.0987;19236 R002.0947;22767 R003.0974;22855 R002.0948;25672 R003.0994;25700 R002.0949;25870 R003.0975;25926 R002.0950;26177 R003.0988;26243 R002.0951;26847 R003.0976;26925 R002.0952;27524 R003.0998;27579 R003.0961;28328 R003.0981;28394 R003.0962;27829 R003.0991;27895 R003.0963;29020 R003.0982;29063 R003.0964;29113 R003.0996;29179 R003.0965;29245 R003.0983;29323 R003.0966;29389 R003.0992;29467 R003.0967;29545 R003.0984;29636 R003.0968"
+
+theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
+
+theorem witnessOK10 :
+    degreeRowCachedMasksOK pattern10 sizeOK10 4 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex4 witnesses10 row10 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern10 sizeOK10 4 row10
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK10)
+
+noncomputable def pattern11 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (1, 2), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05241 (by decide +kernel))
+
+noncomputable def row11 : WeightedRow := ⟨mkRat (-1070643) 67108864, degreeTerms% "05241 1;05242 -1;21823 -1;24176 -1;22227 -1;24238 -1;24657 -1;24815 -1;25784 -1;26460 -1;25983 -1;26543 -1;26108 -1;26654 -1;28142 -1;28208 -1;28927 -1;28973 -1;27524 -1;27579 -1;28328 -1;28394 -1;27829 -1;27895 -1;29020 -1;29063 -1;29113 -1;29179 -1;29245 -1;29323 -1;29389 -1;29467 -1;29545 -1;29636 -1"⟩
+
+noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05242 R002.0936;21823 R003.0999;24176 R002.0953;22227 R003.0977;24238 R002.0954;24657 R003.0989;24815 R002.0955;25784 R003.0978;26460 R002.0956;25983 R003.0995;26543 R002.0957;26108 R003.0979;26654 R002.0958;28142 R003.0990;28208 R002.0959;28927 R003.0980;28973 R003.0960;27524 R003.0998;27579 R003.0961;28328 R003.0981;28394 R003.0962;27829 R003.0991;27895 R003.0963;29020 R003.0982;29063 R003.0964;29113 R003.0996;29179 R003.0965;29245 R003.0983;29323 R003.0966;29389 R003.0992;29467 R003.0967;29545 R003.0984;29636 R003.0968"
+
+theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
+
+theorem witnessOK11 :
+    degreeRowCachedMasksOK pattern11 sizeOK11 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex5 witnesses11 row11 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern11 sizeOK11 5 row11
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK11)
+
+noncomputable def pattern12 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (0, 4), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02075 (by decide +kernel))
+
+noncomputable def row12 : WeightedRow := ⟨mkRat (25449) 67108864, degreeTerms% "02075 1;02079 -1;05254 -1;06429 -1;07527 -1;08933 -1;08675 -1;09195 -1;12034 -1;12153 -1;09896 -1;12661 -1;11039 -1;13430 -1;13476 -1;13679 -1;13982 -1;14258 -1"⟩
+
+noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02079 P003.0966;05254 P003.0983;06429 P003.0968;07527 P003.0984;08933 P003.0970;08675 P003.0985;09195 P003.0972;12034 P003.0986;12153 P003.0974;09896 P003.0987;12661 P003.0999;11039 P003.0988;13430 P003.1000;13476 P003.0989;13679 P003.0980;13982 P003.0990;14258 P003.0982"
+
+theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
+
+theorem witnessOK12 :
+    degreeRowCachedMasksOK pattern12 sizeOK12 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex1 witnesses12 row12 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern12 sizeOK12 1 row12
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK12)
+
+noncomputable def pattern13 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (0, 4), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02075 (by decide +kernel))
+
+noncomputable def row13 : WeightedRow := ⟨mkRat (-228089) 67108864, degreeTerms% "02075 1;02084 -1;04576 -1;06429 -1;06477 -1;08933 -1;06679 -1;09195 -1;09233 -1;12153 -1;12345 -1;12661 -1;12681 -1;13430 -1;12890 -1;13679 -1;13731 -1;14258 -1"⟩
+
+noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02084 P003.0966;04576 P003.0967;06429 P003.0968;06477 P003.0969;08933 P003.0970;06679 P003.0971;09195 P003.0972;09233 P003.0973;12153 P003.0974;12345 P003.0975;12661 P003.0999;12681 P003.0977;13430 P003.1000;12890 P003.0979;13679 P003.0980;13731 P003.0981;14258 P003.0982"
+
+theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
+
+theorem witnessOK13 :
+    degreeRowCachedMasksOK pattern13 sizeOK13 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex0 witnesses13 row13 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern13 sizeOK13 0 row13
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK13)
+
+noncomputable def pattern14 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (0, 4), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02075 (by decide +kernel))
+
+noncomputable def row14 : WeightedRow := ⟨mkRat (-34103) 16777216, degreeTerms% "02075 1;02078 -1;05378 -1;07527 -1;06477 -1;08933 -1;08722 -1;12034 -1;09233 -1;12153 -1;10000 -1;11039 -1;12681 -1;13430 -1;13528 -1;13982 -1;13731 -1;14258 -1"⟩
+
+noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02078 P003.0966;05378 P003.0991;06477 P003.0969;07527 P003.0984;08933 P003.0970;08722 P003.0992;09233 P003.0973;12034 P003.0986;12153 P003.0974;10000 P003.0993;12681 P003.0977;11039 P003.0988;13430 P003.1000;13528 P003.0994;13731 P003.0981;13982 P003.0990;14258 P003.0982"
+
+theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
+
+theorem witnessOK14 :
+    degreeRowCachedMasksOK pattern14 sizeOK14 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex2 witnesses14 row14 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern14 sizeOK14 2 row14
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK14)
+
+noncomputable def pattern15 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (0, 4), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02075 (by decide +kernel))
+
+noncomputable def row15 : WeightedRow := ⟨mkRat (191481) 67108864, degreeTerms% "02075 1;02077 -1;05838 -1;08675 -1;06679 -1;09195 -1;08722 -1;12034 -1;09233 -1;12153 -1;12762 -1;13476 -1;12890 -1;13679 -1;13528 -1;13982 -1;13731 -1;14258 -1"⟩
+
+noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02077 P003.0966;05838 P003.0995;06679 P003.0971;08675 P003.0985;09195 P003.0972;08722 P003.0992;09233 P003.0973;12034 P003.0986;12153 P003.0974;12762 P003.0996;12890 P003.0979;13476 P003.0989;13679 P003.0980;13528 P003.0994;13731 P003.0981;13982 P003.0990;14258 P003.0982"
+
+theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
+
+theorem witnessOK15 :
+    degreeRowCachedMasksOK pattern15 sizeOK15 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex3 witnesses15 row15 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern15 sizeOK15 3 row15
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK15)
+
+noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7, row8, row9, row10, row11, row12, row13, row14, row15]
+
+theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
+  intro row hr
+  simp only [rows, List.mem_cons, List.mem_nil_iff, or_false] at hr
+  rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact rowOK0 H w D hD
+  · exact rowOK1 H w D hD
+  · exact rowOK2 H w D hD
+  · exact rowOK3 H w D hD
+  · exact rowOK4 H w D hD
+  · exact rowOK5 H w D hD
+  · exact rowOK6 H w D hD
+  · exact rowOK7 H w D hD
+  · exact rowOK8 H w D hD
+  · exact rowOK9 H w D hD
+  · exact rowOK10 H w D hD
+  · exact rowOK11 H w D hD
+  · exact rowOK12 H w D hD
+  · exact rowOK13 H w D hD
+  · exact rowOK14 H w D hD
+  · exact rowOK15 H w D hD
+
+theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ((rows.map degreeReplayTerms).map fun (q, l) =>
+      (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
+  degreeReplayTerms_zero H w D rows (verifiedRows H w D hD)
+
+end EN.Certificate.ReplayDegreeRows.Rows05312
+end
+
+section
+namespace EN.Certificate.ReplayDegreeRows.Rows05328
+
+set_option maxRecDepth 30000
+set_option maxHeartbeats 20000000
+
+noncomputable def pattern0 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (0, 4), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02075 (by decide +kernel))
+
+noncomputable def row0 : WeightedRow := ⟨mkRat (-466267) 16777216, degreeTerms% "02075 1;02076 -1;08561 -1;09896 -1;12345 -1;12661 -1;10000 -1;11039 -1;12681 -1;13430 -1;12762 -1;13476 -1;12890 -1;13679 -1;13528 -1;13982 -1;13731 -1;14258 -1"⟩
+
+noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02076 P003.0966;08561 P003.0997;12345 P003.0975;09896 P003.0987;12661 P003.0999;10000 P003.0993;12681 P003.0977;11039 P003.0988;13430 P003.1000;12762 P003.0996;12890 P003.0979;13476 P003.0989;13679 P003.0980;13528 P003.0994;13731 P003.0981;13982 P003.0990;14258 P003.0982"
+
+theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
+
+theorem witnessOK0 :
+    degreeRowCachedMasksOK pattern0 sizeOK0 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex4 witnesses0 row0 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern0 sizeOK0 4 row0
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK0)
+
+noncomputable def pattern1 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05248 (by decide +kernel))
+
+noncomputable def row1 : WeightedRow := ⟨mkRat (-1629621) 33554432, degreeTerms% "05248 1;05254 -1;16309 -1;16976 -1;17092 -1;18564 -1;18161 -1;18891 -1;21994 -1;22617 -1;18313 -1;22288 -1;19239 -1;22859 -1;25701 -1;25927 -1;26245 -1;26926 -1;24177 -1;24239 -1;24818 -1;26461 -1;26544 -1;26655 -1;28209 -1;28974 -1;27581 -1;28396 -1;27897 -1;29065 -1;29180 -1;29324 -1;29468 -1;29637 -1"⟩
+
+noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05254 R002.0936;16309 R002.0937;16976 R002.0938;17092 R002.0939;18564 R002.0940;18161 R002.0941;18891 R002.0942;21994 R002.0943;22617 R002.0944;18313 R002.0945;22288 R002.0946;19239 R002.0947;22859 R002.0948;25701 R002.0949;25927 R002.0950;26245 R002.0951;26926 R002.0952;24177 R002.0953;24239 R002.0954;24818 R002.0955;26461 R002.0956;26544 R002.0957;26655 R002.0958;28209 R002.0959;28974 R003.0960;27581 R003.0961;28396 R003.0962;27897 R003.0963;29065 R003.0964;29180 R003.0965;29324 R003.0966;29468 R003.0967;29637 R003.0968"
+
+theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
+
+theorem witnessOK1 :
+    degreeRowCachedMasksOK pattern1 sizeOK1 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex0 witnesses1 row1 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern1 sizeOK1 0 row1
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK1)
+
+noncomputable def pattern2 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05248 (by decide +kernel))
+
+noncomputable def row2 : WeightedRow := ⟨mkRat (1520917) 67108864, degreeTerms% "05248 1;05253 -1;16439 -1;16976 -1;18409 -1;18564 -1;18470 -1;18891 -1;22550 -1;22617 -1;22121 -1;22288 -1;22771 -1;22859 -1;25871 -1;25927 -1;26848 -1;26926 -1;22229 -1;24239 -1;25786 -1;26461 -1;26109 -1;26655 -1;28928 -1;28974 -1;28330 -1;28396 -1;29022 -1;29065 -1;29246 -1;29324 -1;29546 -1;29637 -1"⟩
+
+noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05253 R002.0936;16439 R003.0969;16976 R002.0938;18409 R003.1002;18564 R002.0940;18470 R003.0971;18891 R002.0942;22550 R003.1003;22617 R002.0944;22121 R003.0973;22288 R002.0946;22771 R003.0974;22859 R002.0948;25871 R003.0975;25927 R002.0950;26848 R003.0976;26926 R002.0952;22229 R003.0977;24239 R002.0954;25786 R003.0978;26461 R002.0956;26109 R003.0979;26655 R002.0958;28928 R003.0980;28974 R003.0960;28330 R003.0981;28396 R003.0962;29022 R003.0982;29065 R003.0964;29246 R003.0983;29324 R003.0966;29546 R003.0984;29637 R003.0968"
+
+theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
+
+theorem witnessOK2 :
+    degreeRowCachedMasksOK pattern2 sizeOK2 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex1 witnesses2 row2 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern2 sizeOK2 1 row2
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK2)
+
+noncomputable def pattern3 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05248 (by decide +kernel))
+
+noncomputable def row3 : WeightedRow := ⟨mkRat (-1228423) 33554432, degreeTerms% "05248 1;05252 -1;16886 -1;17092 -1;18409 -1;18564 -1;21863 -1;21994 -1;22550 -1;22617 -1;19068 -1;19239 -1;22771 -1;22859 -1;26179 -1;26245 -1;26848 -1;26926 -1;24660 -1;24818 -1;25786 -1;26461 -1;28143 -1;28209 -1;28928 -1;28974 -1;27831 -1;27897 -1;29022 -1;29065 -1;29390 -1;29468 -1;29546 -1;29637 -1"⟩
+
+noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05252 R002.0936;16886 R003.0985;17092 R002.0939;18409 R003.1002;18564 R002.0940;21863 R003.0986;21994 R002.0943;22550 R003.1003;22617 R002.0944;19068 R003.0987;19239 R002.0947;22771 R003.0974;22859 R002.0948;26179 R003.0988;26245 R002.0951;26848 R003.0976;26926 R002.0952;24660 R003.0989;24818 R002.0955;25786 R003.0978;26461 R002.0956;28143 R003.0990;28209 R002.0959;28928 R003.0980;28974 R003.0960;27831 R003.0991;27897 R003.0963;29022 R003.0982;29065 R003.0964;29390 R003.0992;29468 R003.0967;29546 R003.0984;29637 R003.0968"
+
+theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
+
+theorem witnessOK3 :
+    degreeRowCachedMasksOK pattern3 sizeOK3 2 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex2 witnesses3 row3 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern3 sizeOK3 2 row3
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK3)
+
+noncomputable def pattern4 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05248 (by decide +kernel))
+
+noncomputable def row4 : WeightedRow := ⟨mkRat (-1090339) 33554432, degreeTerms% "05248 1;05251 -1;17947 -1;18161 -1;18470 -1;18891 -1;21863 -1;21994 -1;22550 -1;22617 -1;25673 -1;25701 -1;25871 -1;25927 -1;26179 -1;26245 -1;26848 -1;26926 -1;25984 -1;26544 -1;26109 -1;26655 -1;28143 -1;28209 -1;28928 -1;28974 -1;29114 -1;29180 -1;29246 -1;29324 -1;29390 -1;29468 -1;29546 -1;29637 -1"⟩
+
+noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05251 R002.0936;17947 R003.0993;18161 R002.0941;18470 R003.0971;18891 R002.0942;21863 R003.0986;21994 R002.0943;22550 R003.1003;22617 R002.0944;25673 R003.0994;25701 R002.0949;25871 R003.0975;25927 R002.0950;26179 R003.0988;26245 R002.0951;26848 R003.0976;26926 R002.0952;25984 R003.0995;26544 R002.0957;26109 R003.0979;26655 R002.0958;28143 R003.0990;28209 R002.0959;28928 R003.0980;28974 R003.0960;29114 R003.0996;29180 R003.0965;29246 R003.0983;29324 R003.0966;29390 R003.0992;29468 R003.0967;29546 R003.0984;29637 R003.0968"
+
+theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
+
+theorem witnessOK4 :
+    degreeRowCachedMasksOK pattern4 sizeOK4 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex3 witnesses4 row4 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern4 sizeOK4 3 row4
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK4)
+
+noncomputable def pattern5 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05248 (by decide +kernel))
+
+noncomputable def row5 : WeightedRow := ⟨mkRat (-6450615) 67108864, degreeTerms% "05248 1;05250 -1;18130 -1;18313 -1;22121 -1;22288 -1;19068 -1;19239 -1;22771 -1;22859 -1;25673 -1;25701 -1;25871 -1;25927 -1;26179 -1;26245 -1;26848 -1;26926 -1;27526 -1;27581 -1;28330 -1;28396 -1;27831 -1;27897 -1;29022 -1;29065 -1;29114 -1;29180 -1;29246 -1;29324 -1;29390 -1;29468 -1;29546 -1;29637 -1"⟩
+
+noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05250 R002.0936;18130 R003.0997;18313 R002.0945;22121 R003.0973;22288 R002.0946;19068 R003.0987;19239 R002.0947;22771 R003.0974;22859 R002.0948;25673 R003.0994;25701 R002.0949;25871 R003.0975;25927 R002.0950;26179 R003.0988;26245 R002.0951;26848 R003.0976;26926 R002.0952;27526 R003.0998;27581 R003.0961;28330 R003.0981;28396 R003.0962;27831 R003.0991;27897 R003.0963;29022 R003.0982;29065 R003.0964;29114 R003.0996;29180 R003.0965;29246 R003.0983;29324 R003.0966;29390 R003.0992;29468 R003.0967;29546 R003.0984;29637 R003.0968"
+
+theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
+
+theorem witnessOK5 :
+    degreeRowCachedMasksOK pattern5 sizeOK5 4 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex4 witnesses5 row5 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern5 sizeOK5 4 row5
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK5)
+
+noncomputable def pattern6 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05248 (by decide +kernel))
+
+noncomputable def row6 : WeightedRow := ⟨mkRat (3505) 8388608, degreeTerms% "05248 1;05249 -1;21824 -1;24177 -1;22229 -1;24239 -1;24660 -1;24818 -1;25786 -1;26461 -1;25984 -1;26544 -1;26109 -1;26655 -1;28143 -1;28209 -1;28928 -1;28974 -1;27526 -1;27581 -1;28330 -1;28396 -1;27831 -1;27897 -1;29022 -1;29065 -1;29114 -1;29180 -1;29246 -1;29324 -1;29390 -1;29468 -1;29546 -1;29637 -1"⟩
+
+noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05249 R002.0936;21824 R003.0999;24177 R002.0953;22229 R003.0977;24239 R002.0954;24660 R003.0989;24818 R002.0955;25786 R003.0978;26461 R002.0956;25984 R003.0995;26544 R002.0957;26109 R003.0979;26655 R002.0958;28143 R003.0990;28209 R002.0959;28928 R003.0980;28974 R003.0960;27526 R003.0998;27581 R003.0961;28330 R003.0981;28396 R003.0962;27831 R003.0991;27897 R003.0963;29022 R003.0982;29065 R003.0964;29114 R003.0996;29180 R003.0965;29246 R003.0983;29324 R003.0966;29390 R003.0992;29468 R003.0967;29546 R003.0984;29637 R003.0968"
+
+theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
+
+theorem witnessOK6 :
+    degreeRowCachedMasksOK pattern6 sizeOK6 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex5 witnesses6 row6 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern6 sizeOK6 5 row6
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK6)
+
+noncomputable def pattern7 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 2), (1, 3), #[0, 1, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00665 (by decide +kernel))
+
+noncomputable def row7 : WeightedRow := ⟨mkRat (-586447) 67108864, degreeTerms% "00665 1;00671 -1;01617 -1;02922 -1;01828 -1;03440 -1;02975 -1;03601 -1;03433 -1;03754 -1"⟩
+
+noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00671 P001.0478;01617 P002.0830;01828 P002.0769;02975 P002.0821;03433 P002.0771;02922 P002.0829;03440 P002.0831;03601 P002.0832;03754 P002.0775"
+
+theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
+
+theorem witnessOK7 :
+    degreeRowCachedMasksOK pattern7 sizeOK7 1 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex1 witnesses7 row7 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern7 sizeOK7 1 row7
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK7)
+
+noncomputable def pattern8 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 2), (1, 3), #[0, 1, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00665 (by decide +kernel))
+
+noncomputable def row8 : WeightedRow := ⟨mkRat (-561071) 33554432, degreeTerms% "00665 1;00666 -1;02147 -1;02922 -1;02971 -1;03440 -1;03172 -1;03601 -1;03590 -1;03754 -1"⟩
+
+noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00666 P001.0478;02147 P002.0833;02971 P002.0820;02922 P002.0829;03440 P002.0831;03172 P002.0781;03590 P002.0813;03601 P002.0832;03754 P002.0775"
+
+theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
+
+theorem witnessOK8 :
+    degreeRowCachedMasksOK pattern8 sizeOK8 3 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex3 witnesses8 row8 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern8 sizeOK8 3 row8
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK8)
+
+noncomputable def pattern9 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 2), (1, 3), #[0, 1, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00665 (by decide +kernel))
+
+noncomputable def row9 : WeightedRow := ⟨mkRat (-356983) 67108864, degreeTerms% "00665 1;00675 -1;01611 -1;01828 -1;02971 -1;03440 -1;02911 -1;03433 -1;03590 -1;03754 -1"⟩
+
+noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00675 P001.0478;01611 P002.0776;01828 P002.0769;02911 P002.0817;03433 P002.0771;02971 P002.0820;03440 P002.0831;03590 P002.0813;03754 P002.0775"
+
+theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
+
+theorem witnessOK9 :
+    degreeRowCachedMasksOK pattern9 sizeOK9 0 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex0 witnesses9 row9 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern9 sizeOK9 0 row9
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK9)
+
+noncomputable def pattern10 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 2), (1, 3), #[0, 1, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00665 (by decide +kernel))
+
+noncomputable def row10 : WeightedRow := ⟨mkRat (433351) 33554432, degreeTerms% "00665 1;00668 -1;02136 -1;02975 -1;03172 -1;03601 -1;02911 -1;03433 -1;03590 -1;03754 -1"⟩
+
+noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00668 P001.0478;02136 P002.0780;02911 P002.0817;02975 P002.0821;03433 P002.0771;03172 P002.0781;03590 P002.0813;03601 P002.0832;03754 P002.0775"
+
+theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
+
+theorem witnessOK10 :
+    degreeRowCachedMasksOK pattern10 sizeOK10 2 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex2 witnesses10 row10 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern10 sizeOK10 2 row10
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK10)
+
+noncomputable def pattern11 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (2, 3), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02138 (by decide +kernel))
+
+noncomputable def row11 : WeightedRow := ⟨mkRat (-4702843) 67108864, degreeTerms% "02138 1;02142 -1;05261 -1;06457 -1;07521 -1;08968 -1;08703 -1;09215 -1;12054 -1;12179 -1;09889 -1;12670 -1;11032 -1;13442 -1;13516 -1;13719 -1;14003 -1;14279 -1"⟩
+
+noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02142 P003.0966;05261 P003.0983;06457 P003.0968;07521 P003.0984;08968 P003.0970;08703 P003.0985;09215 P003.0972;12054 P003.0986;12179 P003.0974;09889 P003.0987;12670 P003.0976;11032 P003.0988;13442 P003.0978;13516 P003.0989;13719 P003.0980;14003 P003.0990;14279 P003.0982"
+
+theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
+
+theorem witnessOK11 :
+    degreeRowCachedMasksOK pattern11 sizeOK11 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex1 witnesses11 row11 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern11 sizeOK11 1 row11
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK11)
+
+noncomputable def pattern12 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (2, 3), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02138 (by decide +kernel))
+
+noncomputable def row12 : WeightedRow := ⟨mkRat (-1529365) 33554432, degreeTerms% "02138 1;02147 -1;04594 -1;06457 -1;06491 -1;08968 -1;06693 -1;09215 -1;09240 -1;12179 -1;12405 -1;12670 -1;12699 -1;13442 -1;12918 -1;13719 -1;13750 -1;14279 -1"⟩
+
+noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02147 P003.0966;04594 P003.0967;06457 P003.0968;06491 P003.0969;08968 P003.0970;06693 P003.0971;09215 P003.0972;09240 P003.0973;12179 P003.0974;12405 P003.0975;12670 P003.0976;12699 P003.0977;13442 P003.0978;12918 P003.0979;13719 P003.0980;13750 P003.0981;14279 P003.0982"
+
+theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
+
+theorem witnessOK12 :
+    degreeRowCachedMasksOK pattern12 sizeOK12 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex0 witnesses12 row12 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern12 sizeOK12 0 row12
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK12)
+
+noncomputable def pattern13 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (2, 3), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02138 (by decide +kernel))
+
+noncomputable def row13 : WeightedRow := ⟨mkRat (-3400217) 67108864, degreeTerms% "02138 1;02141 -1;05322 -1;07521 -1;06491 -1;08968 -1;08729 -1;12054 -1;09240 -1;12179 -1;09958 -1;11032 -1;12699 -1;13442 -1;13547 -1;14003 -1;13750 -1;14279 -1"⟩
+
+noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02141 P003.0966;05322 P003.0991;06491 P003.0969;07521 P003.0984;08968 P003.0970;08729 P003.0992;09240 P003.0973;12054 P003.0986;12179 P003.0974;09958 P003.0993;12699 P003.0977;11032 P003.0988;13442 P003.0978;13547 P003.0994;13750 P003.0981;14003 P003.0990;14279 P003.0982"
+
+theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
+
+theorem witnessOK13 :
+    degreeRowCachedMasksOK pattern13 sizeOK13 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex2 witnesses13 row13 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern13 sizeOK13 2 row13
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK13)
+
+noncomputable def pattern14 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (2, 3), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02138 (by decide +kernel))
+
+noncomputable def row14 : WeightedRow := ⟨mkRat (-3290301) 67108864, degreeTerms% "02138 1;02140 -1;05848 -1;08703 -1;06693 -1;09215 -1;08729 -1;12054 -1;09240 -1;12179 -1;12787 -1;13516 -1;12918 -1;13719 -1;13547 -1;14003 -1;13750 -1;14279 -1"⟩
+
+noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02140 P003.0966;05848 R000.0302;06693 P003.0971;08703 P003.0985;09215 P003.0972;08729 P003.0992;09240 P003.0973;12054 P003.0986;12179 P003.0974;12787 P003.1005;12918 P003.0979;13516 P003.0989;13719 P003.0980;13547 P003.0994;13750 P003.0981;14003 P003.0990;14279 P003.0982"
+
+theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
+
+theorem witnessOK14 :
+    degreeRowCachedMasksOK pattern14 sizeOK14 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex3 witnesses14 row14 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern14 sizeOK14 3 row14
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK14)
+
+noncomputable def pattern15 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (0, 1), (2, 3), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02138 (by decide +kernel))
+
+noncomputable def row15 : WeightedRow := ⟨mkRat (-3215793) 33554432, degreeTerms% "02138 1;02139 -1;08641 -1;09889 -1;12405 -1;12670 -1;09958 -1;11032 -1;12699 -1;13442 -1;12787 -1;13516 -1;12918 -1;13719 -1;13547 -1;14003 -1;13750 -1;14279 -1"⟩
+
+noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02139 P003.0966;08641 P003.0997;12405 P003.0975;09889 P003.0987;12670 P003.0976;09958 P003.0993;12699 P003.0977;11032 P003.0988;13442 P003.0978;12787 P003.1005;12918 P003.0979;13516 P003.0989;13719 P003.0980;13547 P003.0994;13750 P003.0981;14003 P003.0990;14279 P003.0982"
+
+theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
+
+theorem witnessOK15 :
+    degreeRowCachedMasksOK pattern15 sizeOK15 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex4 witnesses15 row15 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern15 sizeOK15 4 row15
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK15)
+
+noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7, row8, row9, row10, row11, row12, row13, row14, row15]
+
+theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
+  intro row hr
+  simp only [rows, List.mem_cons, List.mem_nil_iff, or_false] at hr
+  rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact rowOK0 H w D hD
+  · exact rowOK1 H w D hD
+  · exact rowOK2 H w D hD
+  · exact rowOK3 H w D hD
+  · exact rowOK4 H w D hD
+  · exact rowOK5 H w D hD
+  · exact rowOK6 H w D hD
+  · exact rowOK7 H w D hD
+  · exact rowOK8 H w D hD
+  · exact rowOK9 H w D hD
+  · exact rowOK10 H w D hD
+  · exact rowOK11 H w D hD
+  · exact rowOK12 H w D hD
+  · exact rowOK13 H w D hD
+  · exact rowOK14 H w D hD
+  · exact rowOK15 H w D hD
+
+theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ((rows.map degreeReplayTerms).map fun (q, l) =>
+      (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
+  degreeReplayTerms_zero H w D rows (verifiedRows H w D hD)
+
+end EN.Certificate.ReplayDegreeRows.Rows05328
+end
+
+section
+namespace EN.Certificate.ReplayDegreeRows.Rows05344
+
+set_option maxRecDepth 30000
+set_option maxHeartbeats 20000000
+
+noncomputable def pattern0 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (1, 3), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01605 (by decide +kernel))
+
+noncomputable def row0 : WeightedRow := ⟨mkRat (-1735447) 33554432, degreeTerms% "01605 1;01617 -1;04177 -1;05738 -1;04422 -1;06900 -1;05762 -1;08512 -1;06924 -1;09435 -1;07375 -1;10134 -1;08010 -1;10821 -1;10166 -1;11391 -1;10860 -1;11728 -1"⟩
+
+noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01617 P002.0776;04177 P002.0782;04422 P002.0783;05738 P002.0823;06900 P002.0785;05762 P002.0824;06924 P002.0787;08512 P002.0815;09435 P002.0789;07375 P002.0790;08010 P002.0791;10134 P002.0792;10821 P002.0793;10166 P002.0825;10860 P002.0826;11391 P002.0796;11728 P002.0797"
+
+theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
+
+theorem witnessOK0 :
+    degreeRowCachedMasksOK pattern0 sizeOK0 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex0 witnesses0 row0 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern0 sizeOK0 0 row0
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK0)
+
+noncomputable def pattern1 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (1, 3), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01605 (by decide +kernel))
+
+noncomputable def row1 : WeightedRow := ⟨mkRat (-5027461) 67108864, degreeTerms% "01605 1;01608 -1;05260 -1;05738 -1;06498 -1;06900 -1;08383 -1;08512 -1;09254 -1;09435 -1;09886 -1;10134 -1;10512 -1;10821 -1;11166 -1;11391 -1;11573 -1;11728 -1"⟩
+
+noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01608 P002.0776;05260 P002.0807;05738 P002.0823;06498 P002.0799;06900 P002.0785;08383 P002.0808;08512 P002.0815;09254 P002.0801;09435 P002.0789;09886 P002.0809;10134 P002.0792;10512 P002.0803;10821 P002.0793;11166 P002.0810;11391 P002.0796;11573 P002.0805;11728 P002.0797"
+
+theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
+
+theorem witnessOK1 :
+    degreeRowCachedMasksOK pattern1 sizeOK1 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex2 witnesses1 row1 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern1 sizeOK1 2 row1
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK1)
+
+noncomputable def pattern2 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (1, 3), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01605 (by decide +kernel))
+
+noncomputable def row2 : WeightedRow := ⟨mkRat (-201917) 33554432, degreeTerms% "01605 1;01612 -1;04299 -1;04422 -1;06498 -1;06900 -1;06524 -1;06924 -1;09254 -1;09435 -1;07697 -1;08010 -1;10512 -1;10821 -1;10594 -1;10860 -1;11573 -1;11728 -1"⟩
+
+noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01612 P002.0776;04299 P005.1849;04422 P002.0783;06498 P002.0799;06900 P002.0785;06524 P002.0800;06924 P002.0787;09254 P002.0801;09435 P002.0789;07697 P005.1850;08010 P002.0791;10512 P002.0803;10821 P002.0793;10594 P002.0804;10860 P002.0826;11573 P002.0805;11728 P002.0797"
+
+theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
+
+theorem witnessOK2 :
+    degreeRowCachedMasksOK pattern2 sizeOK2 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex1 witnesses2 row2 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern2 sizeOK2 1 row2
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK2)
+
+noncomputable def pattern3 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (1, 3), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01605 (by decide +kernel))
+
+noncomputable def row3 : WeightedRow := ⟨mkRat (-845889) 16777216, degreeTerms% "01605 1;01607 -1;05321 -1;05762 -1;08383 -1;08512 -1;06524 -1;06924 -1;09254 -1;09435 -1;09954 -1;10166 -1;11166 -1;11391 -1;10594 -1;10860 -1;11573 -1;11728 -1"⟩
+
+noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01607 P002.0776;05321 P002.0816;05762 P002.0824;06524 P002.0800;06924 P002.0787;08383 P002.0808;08512 P002.0815;09254 P002.0801;09435 P002.0789;09954 P002.0812;10166 P002.0825;10594 P002.0804;10860 P002.0826;11166 P002.0810;11391 P002.0796;11573 P002.0805;11728 P002.0797"
+
+theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
+
+theorem witnessOK3 :
+    degreeRowCachedMasksOK pattern3 sizeOK3 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex3 witnesses3 row3 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern3 sizeOK3 3 row3
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK3)
+
+noncomputable def pattern4 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 2), (1, 3), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01605 (by decide +kernel))
+
+noncomputable def row4 : WeightedRow := ⟨mkRat (-227153) 4194304, degreeTerms% "01605 1;01606 -1;07177 -1;07375 -1;09886 -1;10134 -1;07697 -1;08010 -1;10512 -1;10821 -1;09954 -1;10166 -1;11166 -1;11391 -1;10594 -1;10860 -1;11573 -1;11728 -1"⟩
+
+noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01606 P002.0776;07177 P002.0811;07375 P002.0790;07697 P005.1850;08010 P002.0791;09886 P002.0809;10134 P002.0792;10512 P002.0803;10821 P002.0793;09954 P002.0812;10166 P002.0825;10594 P002.0804;10860 P002.0826;11166 P002.0810;11391 P002.0796;11573 P002.0805;11728 P002.0797"
+
+theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
+
+theorem witnessOK4 :
+    degreeRowCachedMasksOK pattern4 sizeOK4 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex4 witnesses4 row4 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern4 sizeOK4 4 row4
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK4)
+
+noncomputable def pattern5 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05255 (by decide +kernel))
+
+noncomputable def row5 : WeightedRow := ⟨mkRat (-1634371) 67108864, degreeTerms% "05255 1;05261 -1;16310 -1;16977 -1;17091 -1;18566 -1;18162 -1;18892 -1;21995 -1;22619 -1;18312 -1;22286 -1;19238 -1;22857 -1;25704 -1;25930 -1;26244 -1;26927 -1;24181 -1;24242 -1;24817 -1;26465 -1;26551 -1;26662 -1;28210 -1;28975 -1;27580 -1;28395 -1;27896 -1;29064 -1;29181 -1;29325 -1;29469 -1;29638 -1"⟩
+
+noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05261 R002.0936;16310 R002.0937;16977 R002.0938;17091 R002.0939;18566 R002.0940;18162 R002.0941;18892 R002.0942;21995 R002.0943;22619 R002.0944;18312 R002.0945;22286 R002.0946;19238 R002.0947;22857 R002.0948;25704 R002.0949;25930 R002.0950;26244 R002.0951;26927 R002.0952;24181 R002.0953;24242 R002.0954;24817 R002.0955;26465 R002.0956;26551 R002.0957;26662 R002.0958;28210 R002.0959;28975 R003.0960;27580 R003.0961;28395 R003.0962;27896 R003.0963;29064 R003.0964;29181 R003.0965;29325 R003.0966;29469 R003.0967;29638 R003.0968"
+
+theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
+
+theorem witnessOK5 :
+    degreeRowCachedMasksOK pattern5 sizeOK5 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex0 witnesses5 row5 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern5 sizeOK5 0 row5
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK5)
+
+noncomputable def pattern6 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05255 (by decide +kernel))
+
+noncomputable def row6 : WeightedRow := ⟨mkRat (-626631) 67108864, degreeTerms% "05255 1;05260 -1;16443 -1;16977 -1;18410 -1;18566 -1;18474 -1;18892 -1;22551 -1;22619 -1;22120 -1;22286 -1;22769 -1;22857 -1;25874 -1;25930 -1;26849 -1;26927 -1;22234 -1;24242 -1;25791 -1;26465 -1;26114 -1;26662 -1;28929 -1;28975 -1;28329 -1;28395 -1;29021 -1;29064 -1;29247 -1;29325 -1;29547 -1;29638 -1"⟩
+
+noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05260 R002.0936;16443 R003.0969;16977 R002.0938;18410 R003.1002;18566 R002.0940;18474 R003.0971;18892 R002.0942;22551 R003.1003;22619 R002.0944;22120 R003.0973;22286 R002.0946;22769 R003.0974;22857 R002.0948;25874 R003.0975;25930 R002.0950;26849 R003.0976;26927 R002.0952;22234 R003.0977;24242 R002.0954;25791 R003.0978;26465 R002.0956;26114 R003.0979;26662 R002.0958;28929 R003.0980;28975 R003.0960;28329 R003.0981;28395 R003.0962;29021 R003.0982;29064 R003.0964;29247 R003.0983;29325 R003.0966;29547 R003.0984;29638 R003.0968"
+
+theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
+
+theorem witnessOK6 :
+    degreeRowCachedMasksOK pattern6 sizeOK6 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex1 witnesses6 row6 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern6 sizeOK6 1 row6
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK6)
+
+noncomputable def pattern7 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05255 (by decide +kernel))
+
+noncomputable def row7 : WeightedRow := ⟨mkRat (-2843775) 67108864, degreeTerms% "05255 1;05259 -1;16884 -1;17091 -1;18410 -1;18566 -1;21864 -1;21995 -1;22551 -1;22619 -1;19067 -1;19238 -1;22769 -1;22857 -1;26178 -1;26244 -1;26849 -1;26927 -1;24659 -1;24817 -1;25791 -1;26465 -1;28144 -1;28210 -1;28929 -1;28975 -1;27830 -1;27896 -1;29021 -1;29064 -1;29391 -1;29469 -1;29547 -1;29638 -1"⟩
+
+noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05259 R002.0936;16884 R003.0985;17091 R002.0939;18410 R003.1002;18566 R002.0940;21864 R003.0986;21995 R002.0943;22551 R003.1003;22619 R002.0944;19067 R003.0987;19238 R002.0947;22769 R003.0974;22857 R002.0948;26178 R003.0988;26244 R002.0951;26849 R003.0976;26927 R002.0952;24659 R003.0989;24817 R002.0955;25791 R003.0978;26465 R002.0956;28144 R003.0990;28210 R002.0959;28929 R003.0980;28975 R003.0960;27830 R003.0991;27896 R003.0963;29021 R003.0982;29064 R003.0964;29391 R003.0992;29469 R003.0967;29547 R003.0984;29638 R003.0968"
+
+theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
+
+theorem witnessOK7 :
+    degreeRowCachedMasksOK pattern7 sizeOK7 2 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex2 witnesses7 row7 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern7 sizeOK7 2 row7
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK7)
+
+noncomputable def pattern8 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05255 (by decide +kernel))
+
+noncomputable def row8 : WeightedRow := ⟨mkRat (-1969093) 67108864, degreeTerms% "05255 1;05258 -1;17948 -1;18162 -1;18474 -1;18892 -1;21864 -1;21995 -1;22551 -1;22619 -1;25676 -1;25704 -1;25874 -1;25930 -1;26178 -1;26244 -1;26849 -1;26927 -1;25989 -1;26551 -1;26114 -1;26662 -1;28144 -1;28210 -1;28929 -1;28975 -1;29115 -1;29181 -1;29247 -1;29325 -1;29391 -1;29469 -1;29547 -1;29638 -1"⟩
+
+noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05258 R002.0936;17948 R003.0993;18162 R002.0941;18474 R003.0971;18892 R002.0942;21864 R003.0986;21995 R002.0943;22551 R003.1003;22619 R002.0944;25676 R003.0994;25704 R002.0949;25874 R003.0975;25930 R002.0950;26178 R003.0988;26244 R002.0951;26849 R003.0976;26927 R002.0952;25989 R003.0995;26551 R002.0957;26114 R003.0979;26662 R002.0958;28144 R003.0990;28210 R002.0959;28929 R003.0980;28975 R003.0960;29115 R003.0996;29181 R003.0965;29247 R003.0983;29325 R003.0966;29391 R003.0992;29469 R003.0967;29547 R003.0984;29638 R003.0968"
+
+theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
+
+theorem witnessOK8 :
+    degreeRowCachedMasksOK pattern8 sizeOK8 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex3 witnesses8 row8 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern8 sizeOK8 3 row8
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK8)
+
+noncomputable def pattern9 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05255 (by decide +kernel))
+
+noncomputable def row9 : WeightedRow := ⟨mkRat (-3076689) 33554432, degreeTerms% "05255 1;05257 -1;18133 -1;18312 -1;22120 -1;22286 -1;19067 -1;19238 -1;22769 -1;22857 -1;25676 -1;25704 -1;25874 -1;25930 -1;26178 -1;26244 -1;26849 -1;26927 -1;27525 -1;27580 -1;28329 -1;28395 -1;27830 -1;27896 -1;29021 -1;29064 -1;29115 -1;29181 -1;29247 -1;29325 -1;29391 -1;29469 -1;29547 -1;29638 -1"⟩
+
+noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05257 R002.0936;18133 R003.0997;18312 R002.0945;22120 R003.0973;22286 R002.0946;19067 R003.0987;19238 R002.0947;22769 R003.0974;22857 R002.0948;25676 R003.0994;25704 R002.0949;25874 R003.0975;25930 R002.0950;26178 R003.0988;26244 R002.0951;26849 R003.0976;26927 R002.0952;27525 R003.0998;27580 R003.0961;28329 R003.0981;28395 R003.0962;27830 R003.0991;27896 R003.0963;29021 R003.0982;29064 R003.0964;29115 R003.0996;29181 R003.0965;29247 R003.0983;29325 R003.0966;29391 R003.0992;29469 R003.0967;29547 R003.0984;29638 R003.0968"
+
+theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
+
+theorem witnessOK9 :
+    degreeRowCachedMasksOK pattern9 sizeOK9 4 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex4 witnesses9 row9 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern9 sizeOK9 4 row9
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK9)
+
+noncomputable def pattern10 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 1), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05255 (by decide +kernel))
+
+noncomputable def row10 : WeightedRow := ⟨mkRat (-220993) 33554432, degreeTerms% "05255 1;05256 -1;21829 -1;24181 -1;22234 -1;24242 -1;24659 -1;24817 -1;25791 -1;26465 -1;25989 -1;26551 -1;26114 -1;26662 -1;28144 -1;28210 -1;28929 -1;28975 -1;27525 -1;27580 -1;28329 -1;28395 -1;27830 -1;27896 -1;29021 -1;29064 -1;29115 -1;29181 -1;29247 -1;29325 -1;29391 -1;29469 -1;29547 -1;29638 -1"⟩
+
+noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05256 R002.0936;21829 R003.0999;24181 R002.0953;22234 R003.0977;24242 R002.0954;24659 R003.0989;24817 R002.0955;25791 R003.0978;26465 R002.0956;25989 R003.0995;26551 R002.0957;26114 R003.0979;26662 R002.0958;28144 R003.0990;28210 R002.0959;28929 R003.0980;28975 R003.0960;27525 R003.0998;27580 R003.0961;28329 R003.0981;28395 R003.0962;27830 R003.0991;27896 R003.0963;29021 R003.0982;29064 R003.0964;29115 R003.0996;29181 R003.0965;29247 R003.0983;29325 R003.0966;29391 R003.0992;29469 R003.0967;29547 R003.0984;29638 R003.0968"
+
+theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
+
+theorem witnessOK10 :
+    degreeRowCachedMasksOK pattern10 sizeOK10 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex5 witnesses10 row10 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern10 sizeOK10 5 row10
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK10)
+
+noncomputable def pattern11 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 1), (0, 1), #[0, 1, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00531 (by decide +kernel))
+
+noncomputable def row11 : WeightedRow := ⟨mkRat (-125693) 16777216, degreeTerms% "00531 1;00535 -1;01459 -1;02803 -1;01756 -1;03283 -1;02801 -1;03532 -1;03282 -1;03649 -1"⟩
+
+noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00535 P001.0478;01459 P002.0768;01756 P002.0909;02801 P002.0770;03282 P002.0771;02803 P002.0772;03283 P003.1007;03532 P002.0774;03649 P002.0775"
+
+theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
+
+theorem witnessOK11 :
+    degreeRowCachedMasksOK pattern11 sizeOK11 1 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex1 witnesses11 row11 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern11 sizeOK11 1 row11
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK11)
+
+noncomputable def pattern12 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 1), (0, 1), #[0, 1, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00531 (by decide +kernel))
+
+noncomputable def row12 : WeightedRow := ⟨mkRat (-227617) 33554432, degreeTerms% "00531 1;00532 -1;02216 -1;02803 -1;02798 -1;03283 -1;03271 -1;03532 -1;03528 -1;03649 -1"⟩
+
+noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00532 P001.0478;02216 P002.0814;02798 P002.0778;02803 P002.0772;03283 P003.1007;03271 P002.0781;03528 P002.0779;03532 P002.0774;03649 P002.0775"
+
+theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
+
+theorem witnessOK12 :
+    degreeRowCachedMasksOK pattern12 sizeOK12 3 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex3 witnesses12 row12 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern12 sizeOK12 3 row12
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK12)
+
+noncomputable def pattern13 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 1), (0, 1), #[0, 1, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00531 (by decide +kernel))
+
+noncomputable def row13 : WeightedRow := ⟨mkRat (-869617) 67108864, degreeTerms% "00531 1;00538 -1;01455 -1;01756 -1;02798 -1;03283 -1;02796 -1;03282 -1;03528 -1;03649 -1"⟩
+
+noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00538 P001.0478;01455 P002.0776;01756 P002.0909;02796 P002.0777;03282 P002.0771;02798 P002.0778;03283 P003.1007;03528 P002.0779;03649 P002.0775"
+
+theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
+
+theorem witnessOK13 :
+    degreeRowCachedMasksOK pattern13 sizeOK13 0 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex0 witnesses13 row13 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern13 sizeOK13 0 row13
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK13)
+
+noncomputable def pattern14 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 1), (0, 1), #[0, 1, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00531 (by decide +kernel))
+
+noncomputable def row14 : WeightedRow := ⟨mkRat (-317097) 33554432, degreeTerms% "00531 1;00533 -1;02210 -1;02801 -1;03271 -1;03532 -1;02796 -1;03282 -1;03528 -1;03649 -1"⟩
+
+noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00533 P001.0478;02210 P002.0780;02796 P002.0777;02801 P002.0770;03282 P002.0771;03271 P002.0781;03528 P002.0779;03532 P002.0774;03649 P002.0775"
+
+theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
+
+theorem witnessOK14 :
+    degreeRowCachedMasksOK pattern14 sizeOK14 2 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex2 witnesses14 row14 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern14 sizeOK14 2 row14
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK14)
+
+noncomputable def pattern15 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (1, 2), (1, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02208 (by decide +kernel))
+
+noncomputable def row15 : WeightedRow := ⟨mkRat (-8361) 4194304, degreeTerms% "02208 1;02211 -1;05268 -1;06590 -1;07478 -1;09032 -1;08843 -1;09323 -1;12087 -1;12202 -1;09805 -1;12592 -1;10975 -1;13393 -1;13603 -1;13806 -1;14028 -1;14304 -1"⟩
+
+noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02211 P003.0966;05268 P003.0991;06590 P003.0969;07478 P003.0984;09032 P003.0970;08843 P003.0992;09323 P003.0973;12087 P003.0986;12202 P003.0974;09805 P003.0993;12592 P003.1002;10975 P003.0988;13393 P003.0978;13603 P003.1011;13806 P003.1009;14028 P003.0990;14304 P003.0982"
+
+theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
+
+theorem witnessOK15 :
+    degreeRowCachedMasksOK pattern15 sizeOK15 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex2 witnesses15 row15 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern15 sizeOK15 2 row15
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK15)
+
+noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7, row8, row9, row10, row11, row12, row13, row14, row15]
+
+theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
+  intro row hr
+  simp only [rows, List.mem_cons, List.mem_nil_iff, or_false] at hr
+  rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact rowOK0 H w D hD
+  · exact rowOK1 H w D hD
+  · exact rowOK2 H w D hD
+  · exact rowOK3 H w D hD
+  · exact rowOK4 H w D hD
+  · exact rowOK5 H w D hD
+  · exact rowOK6 H w D hD
+  · exact rowOK7 H w D hD
+  · exact rowOK8 H w D hD
+  · exact rowOK9 H w D hD
+  · exact rowOK10 H w D hD
+  · exact rowOK11 H w D hD
+  · exact rowOK12 H w D hD
+  · exact rowOK13 H w D hD
+  · exact rowOK14 H w D hD
+  · exact rowOK15 H w D hD
+
+theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ((rows.map degreeReplayTerms).map fun (q, l) =>
+      (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
+  degreeReplayTerms_zero H w D rows (verifiedRows H w D hD)
+
+end EN.Certificate.ReplayDegreeRows.Rows05344
+end
+
+section
+namespace EN.Certificate.ReplayDegreeRows.Rows05360
+
+set_option maxRecDepth 30000
+set_option maxHeartbeats 20000000
+
+noncomputable def pattern0 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (1, 2), (1, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02208 (by decide +kernel))
+
+noncomputable def row0 : WeightedRow := ⟨mkRat (-106627) 33554432, degreeTerms% "02208 1;02216 -1;04623 -1;06590 -1;06589 -1;09032 -1;06808 -1;09323 -1;09321 -1;12202 -1;12426 -1;12592 -1;12591 -1;13393 -1;13026 -1;13806 -1;13805 -1;14304 -1"⟩
+
+noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02216 P003.0966;04623 P003.0967;06589 P003.0968;06590 P003.0969;09032 P003.0970;06808 P003.0971;09321 P003.0972;09323 P003.0973;12202 P003.0974;12426 P003.0975;12591 P003.0976;12592 P003.1002;13393 P003.0978;13026 P003.0979;13805 P003.1008;13806 P003.1009;14304 P003.0982"
+
+theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
+
+theorem witnessOK0 :
+    degreeRowCachedMasksOK pattern0 sizeOK0 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex0 witnesses0 row0 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row0.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern0 sizeOK0 0 row0
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK0)
+
+noncomputable def pattern1 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (1, 2), (1, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02208 (by decide +kernel))
+
+noncomputable def row1 : WeightedRow := ⟨mkRat (-143097) 67108864, degreeTerms% "02208 1;02212 -1;05266 -1;07478 -1;06589 -1;09032 -1;08841 -1;12087 -1;09321 -1;12202 -1;09804 -1;10975 -1;12591 -1;13393 -1;13602 -1;14028 -1;13805 -1;14304 -1"⟩
+
+noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02212 P003.0966;05266 P003.0983;06589 P003.0968;07478 P003.0984;09032 P003.0970;08841 P003.0985;09321 P003.0972;12087 P003.0986;12202 P003.0974;09804 P003.0987;12591 P003.0976;10975 P003.0988;13393 P003.0978;13602 P003.1010;13805 P003.1008;14028 P003.0990;14304 P003.0982"
+
+theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
+
+theorem witnessOK1 :
+    degreeRowCachedMasksOK pattern1 sizeOK1 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex1 witnesses1 row1 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row1.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern1 sizeOK1 1 row1
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK1)
+
+noncomputable def pattern2 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (1, 2), (1, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02208 (by decide +kernel))
+
+noncomputable def row2 : WeightedRow := ⟨mkRat (-763469) 67108864, degreeTerms% "02208 1;02210 -1;05882 -1;08843 -1;06808 -1;09323 -1;08841 -1;12087 -1;09321 -1;12202 -1;12828 -1;13603 -1;13026 -1;13806 -1;13602 -1;14028 -1;13805 -1;14304 -1"⟩
+
+noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02210 P003.0966;05882 P003.0995;06808 P003.0971;08841 P003.0985;09321 P003.0972;08843 P003.0992;09323 P003.0973;12087 P003.0986;12202 P003.0974;12828 P003.1003;13026 P003.0979;13602 P003.1010;13805 P003.1008;13603 P003.1011;13806 P003.1009;14028 P003.0990;14304 P003.0982"
+
+theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
+
+theorem witnessOK2 :
+    degreeRowCachedMasksOK pattern2 sizeOK2 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex3 witnesses2 row2 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row2.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern2 sizeOK2 3 row2
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK2)
+
+noncomputable def pattern3 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨187, (1, 2), (1, 2), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02208 (by decide +kernel))
+
+noncomputable def row3 : WeightedRow := ⟨mkRat (-1386209) 67108864, degreeTerms% "02208 1;02209 -1;08600 -1;09805 -1;12426 -1;12592 -1;09804 -1;10975 -1;12591 -1;13393 -1;12828 -1;13603 -1;13026 -1;13806 -1;13602 -1;14028 -1;13805 -1;14304 -1"⟩
+
+noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02209 P003.0966;08600 P003.0997;12426 P003.0975;09804 P003.0987;12591 P003.0976;09805 P003.0993;12592 P003.1002;10975 P003.0988;13393 P003.0978;12828 P003.1003;13026 P003.0979;13602 P003.1010;13805 P003.1008;13603 P003.1011;13806 P003.1009;14028 P003.0990;14304 P003.0982"
+
+theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
+
+theorem witnessOK3 :
+    degreeRowCachedMasksOK pattern3 sizeOK3 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00187.vertex4 witnesses3 row3 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row3.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern3 sizeOK3 4 row3
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK3)
+
+noncomputable def pattern4 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 1), (0, 1), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01449 (by decide +kernel))
+
+noncomputable def row4 : WeightedRow := ⟨mkRat (-575637) 67108864, degreeTerms% "01449 1;01459 -1;04129 -1;05690 -1;04374 -1;06814 -1;05688 -1;08480 -1;06813 -1;09360 -1;07298 -1;10054 -1;07868 -1;10729 -1;10052 -1;11303 -1;10727 -1;11638 -1"⟩
+
+noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01459 P002.0776;04129 P002.0782;04374 R003.1004;05688 P002.0784;06813 P002.0785;05690 P002.0786;06814 R003.1005;08480 P002.0788;09360 P002.0789;07298 P002.0790;07868 P002.0791;10052 P002.0792;10727 P002.0793;10054 P002.0794;10729 P002.0795;11303 P002.0796;11638 P002.0797"
+
+theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
+
+theorem witnessOK4 :
+    degreeRowCachedMasksOK pattern4 sizeOK4 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex0 witnesses4 row4 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row4.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern4 sizeOK4 0 row4
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK4)
+
+noncomputable def pattern5 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 1), (0, 1), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01449 (by decide +kernel))
+
+noncomputable def row5 : WeightedRow := ⟨mkRat (25739) 8388608, degreeTerms% "01449 1;01451 -1;05267 -1;05690 -1;06407 -1;06814 -1;08396 -1;08480 -1;09180 -1;09360 -1;09802 -1;10054 -1;10414 -1;10729 -1;11078 -1;11303 -1;11483 -1;11638 -1"⟩
+
+noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01451 P002.0776;05267 P002.0816;05690 P002.0786;06407 P002.0800;06814 R003.1005;08396 P002.0808;08480 P002.0788;09180 P002.0801;09360 P002.0789;09802 P002.0812;10054 P002.0794;10414 P002.0804;10729 P002.0795;11078 P002.0810;11303 P002.0796;11483 P002.0805;11638 P002.0797"
+
+theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
+
+theorem witnessOK5 :
+    degreeRowCachedMasksOK pattern5 sizeOK5 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex3 witnesses5 row5 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row5.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern5 sizeOK5 3 row5
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK5)
+
+noncomputable def pattern6 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 1), (0, 1), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01449 (by decide +kernel))
+
+noncomputable def row6 : WeightedRow := ⟨mkRat (-33489) 16777216, degreeTerms% "01449 1;01455 -1;04257 -1;04374 -1;06407 -1;06814 -1;06405 -1;06813 -1;09180 -1;09360 -1;07628 -1;07868 -1;10414 -1;10729 -1;10412 -1;10727 -1;11483 -1;11638 -1"⟩
+
+noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01455 P002.0776;04257 P002.0798;04374 R003.1004;06405 P002.0799;06813 P002.0785;06407 P002.0800;06814 R003.1005;09180 P002.0801;09360 P002.0789;07628 P002.0802;07868 P002.0791;10412 P002.0803;10727 P002.0793;10414 P002.0804;10729 P002.0795;11483 P002.0805;11638 P002.0797"
+
+theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
+
+theorem witnessOK6 :
+    degreeRowCachedMasksOK pattern6 sizeOK6 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex1 witnesses6 row6 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row6.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern6 sizeOK6 1 row6
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK6)
+
+noncomputable def pattern7 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 1), (0, 1), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01449 (by decide +kernel))
+
+noncomputable def row7 : WeightedRow := ⟨mkRat (-614983) 67108864, degreeTerms% "01449 1;01452 -1;05265 -1;05688 -1;08396 -1;08480 -1;06405 -1;06813 -1;09180 -1;09360 -1;09800 -1;10052 -1;11078 -1;11303 -1;10412 -1;10727 -1;11483 -1;11638 -1"⟩
+
+noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01452 P002.0776;05265 P002.0807;05688 P002.0784;06405 P002.0799;06813 P002.0785;08396 P002.0808;08480 P002.0788;09180 P002.0801;09360 P002.0789;09800 P002.0809;10052 P002.0792;10412 P002.0803;10727 P002.0793;11078 P002.0810;11303 P002.0796;11483 P002.0805;11638 P002.0797"
+
+theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
+
+theorem witnessOK7 :
+    degreeRowCachedMasksOK pattern7 sizeOK7 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex2 witnesses7 row7 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row7.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern7 sizeOK7 2 row7
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK7)
+
+noncomputable def pattern8 : Pattern :=
+  DegreeReuse.fromVerified 3 ⟨63, (0, 1), (0, 1), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v01449 (by decide +kernel))
+
+noncomputable def row8 : WeightedRow := ⟨mkRat (47539) 8388608, degreeTerms% "01449 1;01450 -1;07098 -1;07298 -1;09802 -1;10054 -1;07628 -1;07868 -1;10414 -1;10729 -1;09800 -1;10052 -1;11078 -1;11303 -1;10412 -1;10727 -1;11483 -1;11638 -1"⟩
+
+noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "01450 P002.0776;07098 P002.0811;07298 P002.0790;07628 P002.0802;07868 P002.0791;09800 P002.0809;10052 P002.0792;10412 P002.0803;10727 P002.0793;09802 P002.0812;10054 P002.0794;10414 P002.0804;10729 P002.0795;11078 P002.0810;11303 P002.0796;11483 P002.0805;11638 P002.0797"
+
+theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
+
+theorem witnessOK8 :
+    degreeRowCachedMasksOK pattern8 sizeOK8 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063.vertex4 witnesses8 row8 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row8.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern8 sizeOK8 4 row8
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK8)
+
+noncomputable def pattern9 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 2), (0, 2), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05262 (by decide +kernel))
+
+noncomputable def row9 : WeightedRow := ⟨mkRat (-259327) 33554432, degreeTerms% "05262 1;05268 -1;16311 -1;16978 -1;17080 -1;18567 -1;18172 -1;18899 -1;21997 -1;22620 -1;18298 -1;22271 -1;19225 -1;22843 -1;25705 -1;25931 -1;26227 -1;26928 -1;24196 -1;24256 -1;24801 -1;26481 -1;26582 -1;26703 -1;28211 -1;28976 -1;27565 -1;28378 -1;27879 -1;29046 -1;29182 -1;29326 -1;29470 -1;29639 -1"⟩
+
+noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05268 R002.0936;16311 R002.0937;16978 R002.0938;17080 R002.0939;18567 R002.0940;18172 R002.0941;18899 R002.0942;21997 R002.0943;22620 R002.0944;18298 R002.0945;22271 R002.0946;19225 R002.0947;22843 R002.0948;25705 R003.1006;25931 R003.1007;26227 R002.0951;26928 R002.0952;24196 R002.0953;24256 R002.0954;24801 R002.0955;26481 R002.0956;26582 R002.0957;26703 R002.0958;28211 R002.0959;28976 R003.0960;27565 R003.0961;28378 R003.0962;27879 R003.0963;29046 R003.0964;29182 R003.0965;29326 R003.0966;29470 R003.0967;29639 R003.0968"
+
+theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
+
+theorem witnessOK9 :
+    degreeRowCachedMasksOK pattern9 sizeOK9 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex0 witnesses9 row9 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row9.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern9 sizeOK9 0 row9
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK9)
+
+noncomputable def pattern10 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 2), (0, 2), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05262 (by decide +kernel))
+
+noncomputable def row10 : WeightedRow := ⟨mkRat (-92125) 33554432, degreeTerms% "05262 1;05267 -1;16456 -1;16978 -1;18411 -1;18567 -1;18502 -1;18899 -1;22553 -1;22620 -1;22108 -1;22271 -1;22754 -1;22843 -1;25884 -1;25931 -1;26850 -1;26928 -1;22265 -1;24256 -1;25817 -1;26481 -1;26151 -1;26703 -1;28930 -1;28976 -1;28312 -1;28378 -1;29003 -1;29046 -1;29248 -1;29326 -1;29548 -1;29639 -1"⟩
+
+noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05267 R002.0936;16456 R003.0969;16978 R002.0938;18411 R003.0970;18567 R002.0940;18502 R003.0971;18899 R002.0942;22553 R003.0972;22620 R002.0944;22108 R003.0973;22271 R002.0946;22754 R003.0974;22843 R002.0948;25884 R003.0975;25931 R003.1007;26850 R003.0976;26928 R002.0952;22265 R003.0977;24256 R002.0954;25817 R003.0978;26481 R002.0956;26151 R003.0979;26703 R002.0958;28930 R003.0980;28976 R003.0960;28312 R003.0981;28378 R003.0962;29003 R003.0982;29046 R003.0964;29248 R003.0983;29326 R003.0966;29548 R003.0984;29639 R003.0968"
+
+theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
+
+theorem witnessOK10 :
+    degreeRowCachedMasksOK pattern10 sizeOK10 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex1 witnesses10 row10 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row10.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern10 sizeOK10 1 row10
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK10)
+
+noncomputable def pattern11 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 2), (0, 2), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05262 (by decide +kernel))
+
+noncomputable def row11 : WeightedRow := ⟨mkRat (194431) 16777216, degreeTerms% "05262 1;05266 -1;16875 -1;17080 -1;18411 -1;18567 -1;21867 -1;21997 -1;22553 -1;22620 -1;19053 -1;19225 -1;22754 -1;22843 -1;26161 -1;26227 -1;26850 -1;26928 -1;24648 -1;24801 -1;25817 -1;26481 -1;28145 -1;28211 -1;28930 -1;28976 -1;27813 -1;27879 -1;29003 -1;29046 -1;29392 -1;29470 -1;29548 -1;29639 -1"⟩
+
+noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05266 R002.0936;16875 R003.0985;17080 R002.0939;18411 R003.0970;18567 R002.0940;21867 R003.0986;21997 R002.0943;22553 R003.0972;22620 R002.0944;19053 R003.0987;19225 R002.0947;22754 R003.0974;22843 R002.0948;26161 R003.0988;26227 R002.0951;26850 R003.0976;26928 R002.0952;24648 R003.0989;24801 R002.0955;25817 R003.0978;26481 R002.0956;28145 R003.0990;28211 R002.0959;28930 R003.0980;28976 R003.0960;27813 R003.0991;27879 R003.0963;29003 R003.0982;29046 R003.0964;29392 R003.0992;29470 R003.0967;29548 R003.0984;29639 R003.0968"
+
+theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
+
+theorem witnessOK11 :
+    degreeRowCachedMasksOK pattern11 sizeOK11 2 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex2 witnesses11 row11 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row11.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern11 sizeOK11 2 row11
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK11)
+
+noncomputable def pattern12 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 2), (0, 2), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05262 (by decide +kernel))
+
+noncomputable def row12 : WeightedRow := ⟨mkRat (-594319) 67108864, degreeTerms% "05262 1;05265 -1;17950 -1;18172 -1;18502 -1;18899 -1;21867 -1;21997 -1;22553 -1;22620 -1;25677 -1;25705 -1;25884 -1;25931 -1;26161 -1;26227 -1;26850 -1;26928 -1;26017 -1;26582 -1;26151 -1;26703 -1;28145 -1;28211 -1;28930 -1;28976 -1;29116 -1;29182 -1;29248 -1;29326 -1;29392 -1;29470 -1;29548 -1;29639 -1"⟩
+
+noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05265 R002.0936;17950 R003.0993;18172 R002.0941;18502 R003.0971;18899 R002.0942;21867 R003.0986;21997 R002.0943;22553 R003.0972;22620 R002.0944;25677 R003.0994;25705 R003.1006;25884 R003.0975;25931 R003.1007;26161 R003.0988;26227 R002.0951;26850 R003.0976;26928 R002.0952;26017 R003.0995;26582 R002.0957;26151 R003.0979;26703 R002.0958;28145 R003.0990;28211 R002.0959;28930 R003.0980;28976 R003.0960;29116 R003.0996;29182 R003.0965;29248 R003.0983;29326 R003.0966;29392 R003.0992;29470 R003.0967;29548 R003.0984;29639 R003.0968"
+
+theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
+
+theorem witnessOK12 :
+    degreeRowCachedMasksOK pattern12 sizeOK12 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex3 witnesses12 row12 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row12.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern12 sizeOK12 3 row12
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK12)
+
+noncomputable def pattern13 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 2), (0, 2), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05262 (by decide +kernel))
+
+noncomputable def row13 : WeightedRow := ⟨mkRat (-167551) 67108864, degreeTerms% "05262 1;05264 -1;18119 -1;18298 -1;22108 -1;22271 -1;19053 -1;19225 -1;22754 -1;22843 -1;25677 -1;25705 -1;25884 -1;25931 -1;26161 -1;26227 -1;26850 -1;26928 -1;27510 -1;27565 -1;28312 -1;28378 -1;27813 -1;27879 -1;29003 -1;29046 -1;29116 -1;29182 -1;29248 -1;29326 -1;29392 -1;29470 -1;29548 -1;29639 -1"⟩
+
+noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05264 R002.0936;18119 R003.0997;18298 R002.0945;22108 R003.0973;22271 R002.0946;19053 R003.0987;19225 R002.0947;22754 R003.0974;22843 R002.0948;25677 R003.0994;25705 R003.1006;25884 R003.0975;25931 R003.1007;26161 R003.0988;26227 R002.0951;26850 R003.0976;26928 R002.0952;27510 R003.0998;27565 R003.0961;28312 R003.0981;28378 R003.0962;27813 R003.0991;27879 R003.0963;29003 R003.0982;29046 R003.0964;29116 R003.0996;29182 R003.0965;29248 R003.0983;29326 R003.0966;29392 R003.0992;29470 R003.0967;29548 R003.0984;29639 R003.0968"
+
+theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
+
+theorem witnessOK13 :
+    degreeRowCachedMasksOK pattern13 sizeOK13 4 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex4 witnesses13 row13 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row13.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern13 sizeOK13 4 row13
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK13)
+
+noncomputable def pattern14 : Pattern :=
+  DegreeReuse.fromVerified 4 ⟨695, (0, 2), (0, 2), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05262 (by decide +kernel))
+
+noncomputable def row14 : WeightedRow := ⟨mkRat (-439931) 67108864, degreeTerms% "05262 1;05263 -1;21852 -1;24196 -1;22265 -1;24256 -1;24648 -1;24801 -1;25817 -1;26481 -1;26017 -1;26582 -1;26151 -1;26703 -1;28145 -1;28211 -1;28930 -1;28976 -1;27510 -1;27565 -1;28312 -1;28378 -1;27813 -1;27879 -1;29003 -1;29046 -1;29116 -1;29182 -1;29248 -1;29326 -1;29392 -1;29470 -1;29548 -1;29639 -1"⟩
+
+noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "05263 R002.0936;21852 R003.0999;24196 R002.0953;22265 R003.0977;24256 R002.0954;24648 R003.0989;24801 R002.0955;25817 R003.0978;26481 R002.0956;26017 R003.0995;26582 R002.0957;26151 R003.0979;26703 R002.0958;28145 R003.0990;28211 R002.0959;28930 R003.0980;28976 R003.0960;27510 R003.0998;27565 R003.0961;28312 R003.0981;28378 R003.0962;27813 R003.0991;27879 R003.0963;29003 R003.0982;29046 R003.0964;29116 R003.0996;29182 R003.0965;29248 R003.0983;29326 R003.0966;29392 R003.0992;29470 R003.0967;29548 R003.0984;29639 R003.0968"
+
+theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
+
+theorem witnessOK14 :
+    degreeRowCachedMasksOK pattern14 sizeOK14 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00695.vertex5 witnesses14 row14 = true := by
+  apply DegreeReuse.ordered_sound
+  decide +kernel
+
+theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row14.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern14 sizeOK14 5 row14
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK14)
+
+noncomputable def pattern15 : Pattern :=
+  DegreeReuse.fromVerified 2 ⟨31, (0, 1), (0, 2), #[1, 0, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v00561 (by decide +kernel))
+
+noncomputable def row15 : WeightedRow := ⟨mkRat (97487) 67108864, degreeTerms% "00561 1;00571 -1;01479 -1;02858 -1;01771 -1;03320 -1;02816 -1;03558 -1;03302 -1;03681 -1"⟩
+
+noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "00571 P001.0478;01479 P002.0776;01771 P002.0909;02816 P002.0777;03302 P002.0771;02858 P002.0778;03320 P003.1007;03558 P002.0779;03681 P002.0775"
+
+theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
+
+theorem witnessOK15 :
+    degreeRowCachedMasksOK pattern15 sizeOK15 0 EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031.vertex0 witnesses15 row15 = true := by
+  apply DegreeReuse.checkMasks_sound
+  decide +kernel
+
+theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    evaluate (rowTable row15.terms) (fun K => tK K H w D) = 0 :=
+  replayDegreeOK_zero H w D hD pattern15 sizeOK15 0 row15
+    (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK15)
+
+noncomputable def rows : List WeightedRow := [row0, row1, row2, row3, row4, row5, row6, row7, row8, row9, row10, row11, row12, row13, row14, row15]
+
+theorem verifiedRows {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ∀ row ∈ rows, evaluate (rowTable row.terms) (fun K => tK K H w D) = 0 := by
+  intro row hr
+  simp only [rows, List.mem_cons, List.mem_nil_iff, or_false] at hr
+  rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact rowOK0 H w D hD
+  · exact rowOK1 H w D hD
+  · exact rowOK2 H w D hD
+  · exact rowOK3 H w D hD
+  · exact rowOK4 H w D hD
+  · exact rowOK5 H w D hD
+  · exact rowOK6 H w D hD
+  · exact rowOK7 H w D hD
+  · exact rowOK8 H w D hD
+  · exact rowOK9 H w D hD
+  · exact rowOK10 H w D hD
+  · exact rowOK11 H w D hD
+  · exact rowOK12 H w D hD
+  · exact rowOK13 H w D hD
+  · exact rowOK14 H w D hD
+  · exact rowOK15 H w D hD
+
+theorem terms_zero {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) :
+    ((rows.map degreeReplayTerms).map fun (q, l) =>
+      (q : ℝ) * evaluate (replayTermsTable l) (fun K => tK K H w D)).sum = 0 :=
+  degreeReplayTerms_zero H w D rows (verifiedRows H w D hD)
+
+end EN.Certificate.ReplayDegreeRows.Rows05360
+end
 end
