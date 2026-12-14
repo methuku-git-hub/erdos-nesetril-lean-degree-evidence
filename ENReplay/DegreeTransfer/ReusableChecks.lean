@@ -103,4 +103,46 @@ theorem ordered_sound (K : Pattern) (h : size K ≤ 6) (i : K.Active)
       simp only [Option.any_some, decide_eq_true_eq]
       exact congrArg (replayCollect replayPatternDescending) hc
   · contradiction
+
+/-- The closed equality directly compares the two lists, skipping the
+    construction of a DecidableEq term for every individual key. -/
+def certifiedTerms (K : Pattern) (h : size K ≤ 6) (i : K.Active)
+    (data : CheckedDegreeMasks) (ws : List (VerifiedReplayKey × CheckedMaskMove)) :
+    Option (List (PatternKey × ℤ)) :=
+  if K.val.1.val = data.level.val ∧ K.data.mask.val = data.mask.val ∧ i.val = data.vertex.val then
+    (select (degreeInputsFromMasks K h i data.masks) ws).map fun keys =>
+      (serialize K, (1 : ℤ)) :: keys.map fun k => (k, -1)
+  else none
+
+theorem exactTerms (K : Pattern) (h : size K ≤ 6) (i : K.Active)
+    (data : CheckedDegreeMasks) (ws : List (VerifiedReplayKey × CheckedMaskMove))
+    (row : WeightedRow) (hc : certifiedTerms K h i data ws = some row.terms.toList) :
+    degreeRowCachedMasksOK K h i data ws row = true := by
+  apply ordered_sound
+  unfold certifiedTerms at hc
+  unfold checkOrdered
+  split at hc
+  · rename_i hv
+    rw [if_pos hv]
+    cases he : select (degreeInputsFromMasks K h i data.masks) ws with
+    | none => simp [he] at hc
+    | some keys => simpa only [he, Option.map_some, Option.some.injEq, Option.any_some, decide_eq_true_eq] using hc
+  · contradiction
+
+theorem collectedTerms (K : Pattern) (h : size K ≤ 6) (i : K.Active)
+    (data : CheckedDegreeMasks) (ws : List (VerifiedReplayKey × CheckedMaskMove))
+    (row : WeightedRow)
+    (hc : (certifiedTerms K h i data ws).map (replayCollect replayPatternDescending) =
+      some (replayCollect replayPatternDescending row.terms.toList)) :
+    degreeRowCachedMasksOK K h i data ws row = true := by
+  apply checkMasks_sound
+  unfold certifiedTerms at hc
+  unfold checkMasks
+  split at hc
+  · rename_i hv
+    rw [if_pos hv]
+    cases he : select (degreeInputsFromMasks K h i data.masks) ws with
+    | none => simp [he] at hc
+    | some keys => simpa only [he, Option.map_some, Option.some.injEq, Option.any_some, decide_eq_true_eq] using hc
+  · contradiction
 end EN.Certificate.DegreeReuse
