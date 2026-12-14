@@ -115,10 +115,10 @@
       "type": "git",
       "subDir": null,
       "scope": "",
-      "rev": "ff3bcc142ac0b4b9837be9dc0a98c3b1c71e3b31",
+      "rev": "86710f056cc371f3c1750d8f12d9979a64937ede",
       "name": "enReleaseFoundation",
       "manifestFile": "lake-manifest.json",
-      "inputRev": "ff3bcc142ac0b4b9837be9dc0a98c3b1c71e3b31",
+      "inputRev": "86710f056cc371f3c1750d8f12d9979a64937ede",
       "inherited": false,
       "configFile": "lakefile.lean"
     }
