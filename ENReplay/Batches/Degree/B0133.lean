@@ -26,9 +26,9 @@ public import EN.Certificate.ReplayCatalogueKeys.Size6Part012
 public import EN.Certificate.ReplayCatalogueKeys.Size6Part013
 public import EN.Certificate.ReplayCompact.Counts6Part014
 public import EN.Certificate.ReplayDegreeMaskMoves.Rows08448
-public import EN.Certificate.ReplayDegreeMaskRows.Size4Mask00031
-public import EN.Certificate.ReplayDegreeMaskRows.Size5Mask00063
-public import EN.Certificate.ReplayDegreeMaskRows.Size6Mask00923
+public import EN.Certificate.ReplayDegreeMaskRows.Size2Mask00001
+public import EN.Certificate.ReplayDegreeMaskRows.Size5Mask00062
+public import EN.Certificate.ReplayDegreeMaskRows.Size6Mask00758
 public import EN.Certificate.ReplayPreparedTargets
 public import ENReplay.Keys.P002
 public import ENReplay.Keys.P004
@@ -65,7 +65,6 @@ public import ENReplay.Keys.P053
 public import ENReplay.Keys.P054
 public import ENReplay.Keys.P057
 public import ENReplay.Keys.P058
-public import EN.Certificate.ReplayDegreeMaskRows.Size6Mask00926
 public import ENReplay.Keys.P033
 public import ENReplay.Keys.P043
 

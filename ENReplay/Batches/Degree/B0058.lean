@@ -51,9 +51,9 @@ public import ENReplay.Keys.P039
 public import ENReplay.Keys.P040
 public import ENReplay.Keys.P041
 public import EN.Certificate.ReplayDegreeMasks
-public import EN.Certificate.ReplayDegreeMaskRows.Size5Mask00191
-public import EN.Certificate.ReplayDegreeMaskRows.Size6Mask00639
-public import EN.Certificate.ReplayDegreeMaskRows.Size4Mask00063
+public import EN.Certificate.ReplayDegreeMaskRows.Size5Mask00062
+public import EN.Certificate.ReplayDegreeMaskRows.Size5Mask00511
+public import EN.Certificate.ReplayDegreeMaskRows.Size2Mask00001
 
 @[expose] public section
 

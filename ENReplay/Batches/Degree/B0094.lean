@@ -3,8 +3,8 @@ meta import ENReplay.DegreeTransfer.Literal
 public import ENReplay.DegreeTransfer.VerifiedPattern
 public import ENReplay.DegreeTransfer.ReusableChecks
 public import ENReplay.DegreeTransfer.R003
-public import EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223
-public import EN.Certificate.ReplayDegreeMaskRows.Size6Mask00703
+public import EN.Certificate.ReplayDegreeMaskRows.Size5Mask00062
+public import EN.Certificate.ReplayDegreeMaskRows.Size5Mask00511
 public import ENReplay.DegreeTransfer.P000
 public import ENReplay.DegreeTransfer.P001
 public import EN.Certificate.ReplayDegreeDirect
@@ -30,8 +30,6 @@ public import EN.Certificate.ReplayCatalogueKeys.Size6Part013
 public import EN.Certificate.ReplayCompact.Counts6Part016
 public import EN.Certificate.ReplayCompact.Counts6Part017
 public import EN.Certificate.ReplayCompact.Counts6Part018
-public import EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221
-public import EN.Certificate.ReplayDegreeMaskRows.Size6Mask00701
 public import EN.Certificate.ReplayPreparedTargets
 public import ENReplay.Keys.P006
 public import ENReplay.Keys.P011

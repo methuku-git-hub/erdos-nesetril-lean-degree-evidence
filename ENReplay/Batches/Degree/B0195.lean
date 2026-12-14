@@ -11,8 +11,7 @@ public import EN.Certificate.ReplayMin.Minimum6
 public import EN.Certificate.ReplayMin.Minimum7
 public import EN.Certificate.ReplayCatalogueKeys.Size6Part013
 public import EN.Certificate.ReplayDegreeMaskMoves.Rows12480
-public import EN.Certificate.ReplayDegreeMaskRows.Size6Mask01916
-public import EN.Certificate.ReplayDegreeMaskRows.Size6Mask01917
+public import EN.Certificate.ReplayDegreeMaskRows.Size6Mask01791
 public import ENReplay.Keys.P019
 public import ENReplay.Keys.P020
 public import ENReplay.Keys.P033

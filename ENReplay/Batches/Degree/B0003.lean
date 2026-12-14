@@ -33,10 +33,6 @@ public import EN.Certificate.ReplayCatalogueKeys.Size6Part008
 public import EN.Certificate.ReplayCatalogueKeys.Size6Part009
 public import EN.Certificate.ReplayCatalogueKeys.Size6Part010
 public import EN.Certificate.ReplayCompact.Counts3Part000
-public import EN.Certificate.ReplayDegreeMaskRows.Size3Mask00003
-public import EN.Certificate.ReplayDegreeMaskRows.Size4Mask00007
-public import EN.Certificate.ReplayDegreeMaskRows.Size4Mask00013
-public import EN.Certificate.ReplayDegreeMaskRows.Size5Mask00029
 public import EN.Certificate.ReplayPreparedTargets
 public import ENReplay.Keys.P001
 public import ENReplay.Keys.P002

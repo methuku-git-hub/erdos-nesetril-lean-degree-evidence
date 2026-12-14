@@ -2,7 +2,7 @@ module
 meta import ENReplay.DegreeTransfer.Literal
 public import ENReplay.DegreeTransfer.VerifiedPattern
 public import ENReplay.DegreeTransfer.ReusableChecks
-public import EN.Certificate.ReplayDegreeMaskRows.Size5Mask00127
+public import EN.Certificate.ReplayDegreeMaskRows.Size5Mask00062
 public import ENReplay.DegreeTransfer.Extensions
 public import ENReplay.DegreeTransfer.More
 public import ENReplay.DegreeTransfer.P002

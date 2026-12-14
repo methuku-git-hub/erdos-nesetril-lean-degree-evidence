@@ -31,7 +31,6 @@ public import ENReplay.Keys.P066
 public import ENReplay.Keys.P067
 public import ENReplay.Keys.P071
 public import ENReplay.Keys.P073
-public import EN.Certificate.ReplayDegreeMaskRows.Size6Mask05943
 public import ENReplay.Keys.P039
 public import ENReplay.Keys.P045
 public import ENReplay.Keys.P052

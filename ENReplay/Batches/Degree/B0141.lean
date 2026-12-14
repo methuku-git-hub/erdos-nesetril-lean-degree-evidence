@@ -31,7 +31,6 @@ public import ENReplay.Keys.P056
 public import ENReplay.Keys.P057
 public import ENReplay.Keys.P058
 public import ENReplay.Keys.P059
-public import EN.Certificate.ReplayDegreeMaskRows.Size6Mask00957
 
 @[expose] public section
 
