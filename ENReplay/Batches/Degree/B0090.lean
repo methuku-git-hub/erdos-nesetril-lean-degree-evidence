@@ -1,4 +1,10 @@
 module
+public import ENReplay.DegreeTransfer.VerifiedPattern
+public import ENReplay.DegreeTransfer.ReusableChecks
+public import ENReplay.DegreeTransfer.P000
+public import ENReplay.DegreeTransfer.P001
+public import ENReplay.DegreeTransfer.P003
+public import ENReplay.DegreeTransfer.R003
 public import EN.Certificate.ReplayDegreePattern
 public import EN.Certificate.ReplayObjectiveWitness
 public import EN.Certificate.ReplayVerifiedTerms
@@ -61,865 +67,223 @@ namespace EN.Certificate.ReplayDegreeRows.Rows05760
 set_option maxRecDepth 30000
 set_option maxHeartbeats 20000000
 
-noncomputable def maskMove0 : CheckedMaskMove where
-  level := 4
-  source := 700
-  destination := 700
-  witness := ⟨#[0, 1, 2, 3, 4, 5], #[0, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove1 : CheckedMaskMove where
-  level := 5
-  source := 1050972
-  destination := 42100
-  witness := ⟨#[0, 1, 2, 5, 6, 3, 4], #[0, 1, 2, 5, 6, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove2 : CheckedMaskMove where
-  level := 5
-  source := 1051004
-  destination := 42108
-  witness := ⟨#[0, 1, 2, 5, 6, 3, 4], #[0, 1, 2, 5, 6, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove3 : CheckedMaskMove where
-  level := 5
-  source := 1051996
-  destination := 42232
-  witness := ⟨#[1, 0, 4, 3, 6, 2, 5], #[1, 0, 5, 3, 2, 6, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove4 : CheckedMaskMove where
-  level := 5
-  source := 1052028
-  destination := 42234
-  witness := ⟨#[0, 1, 3, 4, 6, 5, 2], #[0, 1, 6, 2, 3, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove5 : CheckedMaskMove where
-  level := 5
-  source := 1067356
-  destination := 42232
-  witness := ⟨#[1, 4, 0, 6, 3, 2, 5], #[2, 0, 5, 4, 1, 6, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove6 : CheckedMaskMove where
-  level := 5
-  source := 1067388
-  destination := 42234
-  witness := ⟨#[0, 3, 1, 6, 4, 5, 2], #[0, 2, 6, 1, 4, 5, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove7 : CheckedMaskMove where
-  level := 5
-  source := 1068380
-  destination := 44280
-  witness := ⟨#[0, 1, 2, 5, 6, 4, 3], #[0, 1, 2, 6, 5, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove8 : CheckedMaskMove where
-  level := 5
-  source := 1068412
-  destination := 44281
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove9 : CheckedMaskMove where
-  level := 5
-  source := 1182044
-  destination := 44340
-  witness := ⟨#[0, 1, 4, 3, 6, 5, 2], #[0, 1, 6, 3, 2, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove10 : CheckedMaskMove where
-  level := 5
-  source := 1182076
-  destination := 44342
-  witness := ⟨#[0, 1, 4, 3, 6, 5, 2], #[0, 1, 6, 3, 2, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove11 : CheckedMaskMove where
-  level := 5
-  source := 1183068
-  destination := 44404
-  witness := ⟨#[1, 0, 5, 2, 6, 4, 3], #[1, 0, 3, 6, 5, 2, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove12 : CheckedMaskMove where
-  level := 5
-  source := 1183100
-  destination := 44406
-  witness := ⟨#[0, 1, 4, 3, 6, 5, 2], #[0, 1, 6, 3, 2, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove13 : CheckedMaskMove where
-  level := 5
-  source := 1198428
-  destination := 44472
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove14 : CheckedMaskMove where
-  level := 5
-  source := 1198460
-  destination := 44473
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove15 : CheckedMaskMove where
-  level := 5
-  source := 1199452
-  destination := 44536
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove16 : CheckedMaskMove where
-  level := 5
-  source := 1199484
-  destination := 44537
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove17 : CheckedMaskMove where
-  level := 5
-  source := 1575260
-  destination := 44340
-  witness := ⟨#[0, 4, 1, 6, 3, 5, 2], #[0, 2, 6, 4, 1, 5, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove18 : CheckedMaskMove where
-  level := 5
-  source := 1575292
-  destination := 44342
-  witness := ⟨#[0, 4, 1, 6, 3, 5, 2], #[0, 2, 6, 4, 1, 5, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove19 : CheckedMaskMove where
-  level := 5
-  source := 1576284
-  destination := 44472
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove20 : CheckedMaskMove where
-  level := 5
-  source := 1576316
-  destination := 44473
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove21 : CheckedMaskMove where
-  level := 5
-  source := 1591644
-  destination := 44404
-  witness := ⟨#[1, 5, 0, 6, 2, 4, 3], #[2, 0, 4, 6, 5, 1, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove22 : CheckedMaskMove where
-  level := 5
-  source := 1591676
-  destination := 44406
-  witness := ⟨#[0, 4, 1, 6, 3, 5, 2], #[0, 2, 6, 4, 1, 5, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove23 : CheckedMaskMove where
-  level := 5
-  source := 1592668
-  destination := 44536
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove24 : CheckedMaskMove where
-  level := 5
-  source := 1592700
-  destination := 44537
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove25 : CheckedMaskMove where
-  level := 5
-  source := 1706332
-  destination := 44856
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove26 : CheckedMaskMove where
-  level := 5
-  source := 1706364
-  destination := 44857
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove27 : CheckedMaskMove where
-  level := 5
-  source := 1707356
-  destination := 44858
-  witness := ⟨#[1, 2, 3, 4, 5, 6, 0], #[6, 0, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove28 : CheckedMaskMove where
-  level := 5
-  source := 1707388
-  destination := 44859
-  witness := ⟨#[1, 2, 3, 4, 5, 6, 0], #[6, 0, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove29 : CheckedMaskMove where
-  level := 5
-  source := 1722716
-  destination := 44858
-  witness := ⟨#[1, 3, 2, 5, 4, 6, 0], #[6, 0, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove30 : CheckedMaskMove where
-  level := 5
-  source := 1722748
-  destination := 44859
-  witness := ⟨#[1, 3, 2, 5, 4, 6, 0], #[6, 0, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove31 : CheckedMaskMove where
-  level := 5
-  source := 1723740
-  destination := 44862
-  witness := ⟨#[1, 2, 3, 4, 5, 6, 0], #[6, 0, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove32 : CheckedMaskMove where
-  level := 5
-  source := 1723772
-  destination := 44863
-  witness := ⟨#[1, 2, 3, 4, 5, 6, 0], #[6, 0, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove33 : CheckedMaskMove where
-  level := 3
-  source := 220
-  destination := 220
-  witness := ⟨#[0, 1, 2, 3, 4], #[0, 1, 2, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove34 : CheckedMaskMove where
-  level := 4
-  source := 2732
-  destination := 700
-  witness := ⟨#[1, 3, 0, 4, 2, 5], #[2, 0, 4, 1, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove35 : CheckedMaskMove where
-  level := 4
-  source := 2748
-  destination := 956
-  witness := ⟨#[0, 2, 1, 4, 3, 5], #[0, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove36 : CheckedMaskMove where
-  level := 4
-  source := 2988
-  destination := 1881
-  witness := ⟨#[2, 0, 1, 3, 4, 5], #[1, 2, 0, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove37 : CheckedMaskMove where
-  level := 4
-  source := 3004
-  destination := 1916
-  witness := ⟨#[0, 1, 2, 4, 5, 3], #[0, 1, 2, 5, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove38 : CheckedMaskMove where
-  level := 4
-  source := 10924
-  destination := 1881
-  witness := ⟨#[4, 3, 1, 0, 2, 5], #[3, 2, 4, 1, 0, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove39 : CheckedMaskMove where
-  level := 4
-  source := 10940
-  destination := 5948
-  witness := ⟨#[0, 1, 2, 3, 5, 4], #[0, 1, 2, 3, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove40 : CheckedMaskMove where
-  level := 4
-  source := 11180
-  destination := 5948
-  witness := ⟨#[5, 2, 4, 0, 1, 3], #[3, 4, 1, 5, 2, 0]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove41 : CheckedMaskMove where
-  level := 4
-  source := 11196
-  destination := 6010
-  witness := ⟨#[0, 1, 3, 4, 5, 2], #[0, 1, 5, 2, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove42 : CheckedMaskMove where
-  level := 4
-  source := 19116
-  destination := 956
-  witness := ⟨#[3, 4, 1, 2, 0, 5], #[4, 2, 3, 0, 1, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove43 : CheckedMaskMove where
-  level := 4
-  source := 19132
-  destination := 1916
-  witness := ⟨#[1, 4, 0, 5, 2, 3], #[2, 0, 4, 5, 1, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove44 : CheckedMaskMove where
-  level := 4
-  source := 19372
-  destination := 5948
-  witness := ⟨#[5, 3, 2, 1, 0, 4], #[4, 3, 2, 1, 5, 0]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove45 : CheckedMaskMove where
-  level := 4
-  source := 19388
-  destination := 6010
-  witness := ⟨#[0, 3, 1, 5, 4, 2], #[0, 2, 5, 1, 4, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove46 : CheckedMaskMove where
-  level := 4
-  source := 27308
-  destination := 1916
-  witness := ⟨#[4, 5, 1, 2, 0, 3], #[4, 2, 3, 5, 0, 1]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove47 : CheckedMaskMove where
-  level := 4
-  source := 27324
-  destination := 6010
-  witness := ⟨#[4, 5, 1, 3, 0, 2], #[4, 2, 5, 3, 0, 1]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove48 : CheckedMaskMove where
-  level := 4
-  source := 27564
-  destination := 6010
-  witness := ⟨#[5, 3, 4, 0, 1, 2], #[3, 4, 5, 1, 2, 0]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove49 : CheckedMaskMove where
-  level := 4
-  source := 27580
-  destination := 7071
-  witness := ⟨#[1, 2, 3, 4, 5, 0], #[5, 0, 1, 2, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove50 : CheckedMaskMove where
-  level := 4
-  source := 956
-  destination := 956
-  witness := ⟨#[0, 1, 2, 3, 4, 5], #[0, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove51 : CheckedMaskMove where
-  level := 4
-  source := 8892
-  destination := 1881
-  witness := ⟨#[0, 2, 3, 1, 4, 5], #[0, 3, 1, 2, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove52 : CheckedMaskMove where
-  level := 4
-  source := 9148
-  destination := 1916
-  witness := ⟨#[1, 0, 4, 2, 5, 3], #[1, 0, 3, 5, 2, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove53 : CheckedMaskMove where
-  level := 4
-  source := 17084
-  destination := 1881
-  witness := ⟨#[0, 3, 2, 4, 1, 5], #[0, 4, 2, 1, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove54 : CheckedMaskMove where
-  level := 4
-  source := 17340
-  destination := 5948
-  witness := ⟨#[0, 2, 1, 5, 3, 4], #[0, 2, 1, 4, 5, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove55 : CheckedMaskMove where
-  level := 4
-  source := 25276
-  destination := 5948
-  witness := ⟨#[3, 1, 5, 0, 2, 4], #[3, 1, 4, 0, 5, 2]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove56 : CheckedMaskMove where
-  level := 4
-  source := 25532
-  destination := 6010
-  witness := ⟨#[4, 1, 5, 0, 3, 2], #[3, 1, 5, 4, 0, 2]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove57 : CheckedMaskMove where
-  level := 4
-  source := 17068
-  destination := 700
-  witness := ⟨#[3, 4, 1, 2, 0, 5], #[4, 2, 3, 0, 1, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove58 : CheckedMaskMove where
-  level := 4
-  source := 17324
-  destination := 1881
-  witness := ⟨#[4, 1, 3, 2, 0, 5], #[4, 1, 3, 2, 0, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove59 : CheckedMaskMove where
-  level := 4
-  source := 25260
-  destination := 956
-  witness := ⟨#[4, 2, 3, 0, 1, 5], #[3, 4, 1, 2, 0, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove60 : CheckedMaskMove where
-  level := 4
-  source := 25516
-  destination := 1916
-  witness := ⟨#[4, 1, 5, 0, 2, 3], #[3, 1, 4, 5, 0, 2]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove61 : CheckedMaskMove where
-  level := 4
-  source := 940
-  destination := 700
-  witness := ⟨#[1, 0, 3, 2, 4, 5], #[1, 0, 3, 2, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove62 : CheckedMaskMove where
-  level := 4
-  source := 9132
-  destination := 956
-  witness := ⟨#[3, 1, 5, 0, 2, 4], #[3, 1, 4, 0, 5, 2]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove63 : CheckedMaskMove where
-  level := 4
-  source := 8876
-  destination := 700
-  witness := ⟨#[3, 1, 4, 0, 2, 5], #[3, 1, 4, 0, 2, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove64 : CheckedMaskMove where
-  level := 5
-  source := 2428
-  destination := 2428
-  witness := ⟨#[0, 1, 2, 3, 4, 5, 6], #[0, 1, 2, 3, 4, 5, 6]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove65 : CheckedMaskMove where
-  level := 5
-  source := 3452
-  destination := 2940
-  witness := ⟨#[0, 1, 2, 3, 4, 6, 5], #[0, 1, 2, 3, 4, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove66 : CheckedMaskMove where
-  level := 5
-  source := 18812
-  destination := 2940
-  witness := ⟨#[0, 2, 1, 4, 3, 6, 5], #[0, 2, 1, 4, 3, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove67 : CheckedMaskMove where
-  level := 5
-  source := 19836
-  destination := 6908
-  witness := ⟨#[0, 1, 2, 4, 5, 6, 3], #[0, 1, 2, 6, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove68 : CheckedMaskMove where
-  level := 5
-  source := 133500
-  destination := 6841
-  witness := ⟨#[0, 2, 3, 1, 4, 6, 5], #[0, 3, 1, 2, 4, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove69 : CheckedMaskMove where
-  level := 5
-  source := 134524
-  destination := 7094
-  witness := ⟨#[0, 1, 4, 2, 5, 6, 3], #[0, 1, 3, 6, 2, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove70 : CheckedMaskMove where
-  level := 5
-  source := 149884
-  destination := 39548
-  witness := ⟨#[0, 1, 2, 3, 5, 6, 4], #[0, 1, 2, 3, 6, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove71 : CheckedMaskMove where
-  level := 5
-  source := 150908
-  destination := 39674
-  witness := ⟨#[0, 1, 3, 4, 5, 6, 2], #[0, 1, 6, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove72 : CheckedMaskMove where
-  level := 5
-  source := 526716
-  destination := 6841
-  witness := ⟨#[0, 3, 2, 4, 1, 6, 5], #[0, 4, 2, 1, 3, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove73 : CheckedMaskMove where
-  level := 5
-  source := 527740
-  destination := 39548
-  witness := ⟨#[0, 2, 1, 5, 3, 6, 4], #[0, 2, 1, 4, 6, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove74 : CheckedMaskMove where
-  level := 5
-  source := 543100
-  destination := 7094
-  witness := ⟨#[0, 4, 1, 5, 2, 6, 3], #[0, 2, 4, 6, 1, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove75 : CheckedMaskMove where
-  level := 5
-  source := 544124
-  destination := 39674
-  witness := ⟨#[0, 3, 1, 5, 4, 6, 2], #[0, 2, 6, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove76 : CheckedMaskMove where
-  level := 5
-  source := 657788
-  destination := 43821
-  witness := ⟨#[0, 5, 2, 3, 1, 6, 4], #[0, 4, 2, 3, 6, 1, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove77 : CheckedMaskMove where
-  level := 5
-  source := 658812
-  destination := 43894
-  witness := ⟨#[0, 1, 4, 3, 5, 6, 2], #[0, 1, 6, 3, 2, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove78 : CheckedMaskMove where
-  level := 5
-  source := 674172
-  destination := 43894
-  witness := ⟨#[0, 4, 1, 5, 3, 6, 2], #[0, 2, 6, 4, 1, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove79 : CheckedMaskMove where
-  level := 5
-  source := 675196
-  destination := 44025
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove80 : CheckedMaskMove where
-  level := 5
-  source := 3420
-  destination := 2924
-  witness := ⟨#[1, 0, 3, 2, 4, 5, 6], #[1, 0, 3, 2, 4, 5, 6]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove81 : CheckedMaskMove where
-  level := 5
-  source := 19804
-  destination := 6904
-  witness := ⟨#[0, 1, 2, 4, 5, 6, 3], #[0, 1, 2, 6, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove82 : CheckedMaskMove where
-  level := 5
-  source := 134492
-  destination := 7090
-  witness := ⟨#[0, 1, 3, 2, 5, 6, 4], #[0, 1, 3, 2, 6, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove83 : CheckedMaskMove where
-  level := 5
-  source := 150876
-  destination := 39672
-  witness := ⟨#[0, 1, 2, 4, 5, 6, 3], #[0, 1, 2, 6, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove84 : CheckedMaskMove where
-  level := 5
-  source := 527708
-  destination := 39540
-  witness := ⟨#[0, 2, 1, 5, 3, 6, 4], #[0, 2, 1, 4, 6, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove85 : CheckedMaskMove where
-  level := 5
-  source := 544092
-  destination := 39672
-  witness := ⟨#[0, 2, 1, 5, 4, 6, 3], #[0, 2, 1, 6, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove86 : CheckedMaskMove where
-  level := 5
-  source := 658780
-  destination := 43892
-  witness := ⟨#[0, 1, 4, 3, 5, 6, 2], #[0, 1, 6, 3, 2, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove87 : CheckedMaskMove where
-  level := 5
-  source := 675164
-  destination := 44024
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove88 : CheckedMaskMove where
-  level := 5
-  source := 18780
-  destination := 2924
-  witness := ⟨#[1, 3, 0, 4, 2, 5, 6], #[2, 0, 4, 1, 3, 5, 6]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove89 : CheckedMaskMove where
-  level := 5
-  source := 149852
-  destination := 39540
-  witness := ⟨#[0, 1, 2, 3, 5, 6, 4], #[0, 1, 2, 3, 6, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove90 : CheckedMaskMove where
-  level := 5
-  source := 543068
-  destination := 7090
-  witness := ⟨#[0, 3, 1, 5, 2, 6, 4], #[0, 2, 4, 1, 6, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove91 : CheckedMaskMove where
-  level := 5
-  source := 674140
-  destination := 43892
-  witness := ⟨#[0, 4, 1, 5, 3, 6, 2], #[0, 2, 6, 4, 1, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove92 : CheckedMaskMove where
-  level := 5
-  source := 133468
-  destination := 6825
-  witness := ⟨#[0, 2, 3, 1, 4, 6, 5], #[0, 3, 1, 2, 4, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove93 : CheckedMaskMove where
-  level := 5
-  source := 657756
-  destination := 42218
-  witness := ⟨#[2, 4, 3, 1, 0, 5, 6], #[4, 3, 0, 2, 1, 5, 6]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove94 : CheckedMaskMove where
-  level := 5
-  source := 1182044
-  destination := 44340
-  witness := ⟨#[3, 1, 6, 0, 4, 2, 5], #[3, 1, 5, 0, 4, 6, 2]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove95 : CheckedMaskMove where
-  level := 5
-  source := 526684
-  destination := 6825
-  witness := ⟨#[1, 4, 2, 3, 0, 5, 6], #[4, 0, 2, 3, 1, 5, 6]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove96 : CheckedMaskMove where
-  level := 5
-  source := 1575260
-  destination := 44340
-  witness := ⟨#[3, 6, 1, 4, 0, 2, 5], #[4, 2, 5, 0, 3, 6, 1]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove97 : CheckedMaskMove where
-  level := 4
-  source := 17068
-  destination := 700
-  witness := ⟨#[4, 3, 2, 1, 0, 5], #[4, 3, 2, 1, 0, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove98 : CheckedMaskMove where
-  level := 4
-  source := 17324
-  destination := 1881
-  witness := ⟨#[3, 0, 4, 2, 1, 5], #[1, 4, 3, 0, 2, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove99 : CheckedMaskMove where
-  level := 4
-  source := 17340
-  destination := 5948
-  witness := ⟨#[0, 2, 1, 5, 4, 3], #[0, 2, 1, 5, 4, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove100 : CheckedMaskMove where
-  level := 4
-  source := 19116
-  destination := 956
-  witness := ⟨#[2, 4, 0, 3, 1, 5], #[2, 4, 0, 3, 1, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove101 : CheckedMaskMove where
-  level := 4
-  source := 19372
-  destination := 5948
-  witness := ⟨#[1, 3, 0, 5, 2, 4], #[2, 0, 4, 1, 5, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove102 : CheckedMaskMove where
-  level := 4
-  source := 27308
-  destination := 1916
-  witness := ⟨#[5, 4, 2, 1, 0, 3], #[4, 3, 2, 5, 1, 0]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove103 : CheckedMaskMove where
-  level := 4
-  source := 27324
-  destination := 6010
-  witness := ⟨#[3, 5, 0, 4, 1, 2], #[2, 4, 5, 0, 3, 1]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove104 : CheckedMaskMove where
-  level := 4
-  source := 9132
-  destination := 956
-  witness := ⟨#[3, 1, 4, 0, 2, 5], #[3, 1, 4, 0, 2, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove105 : CheckedMaskMove where
-  level := 4
-  source := 11180
-  destination := 5948
-  witness := ⟨#[5, 2, 3, 0, 1, 4], #[3, 4, 1, 2, 5, 0]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove106 : CheckedMaskMove where
-  level := 4
-  source := 956
-  destination := 956
-  witness := ⟨#[0, 1, 2, 3, 5, 4], #[0, 1, 2, 3, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
+noncomputable def maskMove0 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1112
+
+noncomputable def maskMove1 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1080
+
+noncomputable def maskMove2 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1034
+
+noncomputable def maskMove3 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1099
+
+noncomputable def maskMove4 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1035
+
+noncomputable def maskMove5 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1088
+
+noncomputable def maskMove6 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1036
+
+noncomputable def maskMove7 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1086
+
+noncomputable def maskMove8 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1037
+
+noncomputable def maskMove9 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1083
+
+noncomputable def maskMove10 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1038
+
+noncomputable def maskMove11 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1100
+
+noncomputable def maskMove12 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1039
+
+noncomputable def maskMove13 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1071
+
+noncomputable def maskMove14 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1040
+
+noncomputable def maskMove15 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1061
+
+noncomputable def maskMove16 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1041
+
+noncomputable def maskMove17 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1079
+
+noncomputable def maskMove18 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1042
+
+noncomputable def maskMove19 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1062
+
+noncomputable def maskMove20 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1043
+
+noncomputable def maskMove21 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1089
+
+noncomputable def maskMove22 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1044
+
+noncomputable def maskMove23 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1063
+
+noncomputable def maskMove24 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1045
+
+noncomputable def maskMove25 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1077
+
+noncomputable def maskMove26 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1046
+
+noncomputable def maskMove27 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1064
+
+noncomputable def maskMove28 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1047
+
+noncomputable def maskMove29 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1073
+
+noncomputable def maskMove30 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1048
+
+noncomputable def maskMove31 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1065
+
+noncomputable def maskMove32 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1049
+
+noncomputable def maskMove33 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1128
+
+noncomputable def maskMove34 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1137
+
+noncomputable def maskMove35 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1114
+
+noncomputable def maskMove36 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1130
+
+noncomputable def maskMove37 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1115
+
+noncomputable def maskMove38 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1138
+
+noncomputable def maskMove39 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1118
+
+noncomputable def maskMove40 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1101
+
+noncomputable def maskMove41 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1119
+
+noncomputable def maskMove42 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1092
+
+noncomputable def maskMove43 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1122
+
+noncomputable def maskMove44 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1144
+
+noncomputable def maskMove45 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1123
+
+noncomputable def maskMove46 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1147
+
+noncomputable def maskMove47 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1141
+
+noncomputable def maskMove48 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1136
+
+noncomputable def maskMove49 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1127
+
+noncomputable def maskMove50 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1113
+
+noncomputable def maskMove51 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1116
+
+noncomputable def maskMove52 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1117
+
+noncomputable def maskMove53 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1120
+
+noncomputable def maskMove54 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1121
+
+noncomputable def maskMove55 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1124
+
+noncomputable def maskMove56 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1125
+
+noncomputable def maskMove57 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1153
+
+noncomputable def maskMove58 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1143
+
+noncomputable def maskMove59 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1146
+
+noncomputable def maskMove60 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1135
+
+noncomputable def maskMove61 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1129
+
+noncomputable def maskMove62 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1102
+
+noncomputable def maskMove63 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1145
+
+noncomputable def maskMove64 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1018
+
+noncomputable def maskMove65 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1019
+
+noncomputable def maskMove66 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1020
+
+noncomputable def maskMove67 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1021
+
+noncomputable def maskMove68 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1022
+
+noncomputable def maskMove69 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1023
+
+noncomputable def maskMove70 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1024
+
+noncomputable def maskMove71 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1025
+
+noncomputable def maskMove72 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1026
+
+noncomputable def maskMove73 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1027
+
+noncomputable def maskMove74 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1028
+
+noncomputable def maskMove75 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1029
+
+noncomputable def maskMove76 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1094
+
+noncomputable def maskMove77 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1031
+
+noncomputable def maskMove78 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1032
+
+noncomputable def maskMove79 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1033
+
+noncomputable def maskMove80 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1093
+
+noncomputable def maskMove81 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1051
+
+noncomputable def maskMove82 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1052
+
+noncomputable def maskMove83 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1053
+
+noncomputable def maskMove84 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1054
+
+noncomputable def maskMove85 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1055
+
+noncomputable def maskMove86 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1056
+
+noncomputable def maskMove87 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1057
+
+noncomputable def maskMove88 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1087
+
+noncomputable def maskMove89 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1067
+
+noncomputable def maskMove90 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1068
+
+noncomputable def maskMove91 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1069
+
+noncomputable def maskMove92 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1074
+
+noncomputable def maskMove93 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1095
+
+noncomputable def maskMove94 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1076
+
+noncomputable def maskMove95 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1096
+
+noncomputable def maskMove96 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1091
+
+noncomputable def maskMove97 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1017
+
+noncomputable def maskMove98 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1133
+
+noncomputable def maskMove99 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1103
+
+noncomputable def maskMove100 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1139
+
+noncomputable def maskMove101 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1134
+
+noncomputable def maskMove102 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1140
+
+noncomputable def maskMove103 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1126
+
+noncomputable def maskMove104 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1131
+
+noncomputable def maskMove105 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1132
+
+noncomputable def maskMove106 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1104
 
 noncomputable def pattern0 : Pattern :=
-  replayPatternAt 4 ⟨700, (1, 2), (1, 2), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨700, (1, 2), (1, 2), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05466 (by decide +kernel))
 
 noncomputable def row0 : WeightedRow := ⟨mkRat (-411843) 4194304, #[(⟨6, 700, 5, 5, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 700, 5, 5, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨7, 42100, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42108, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42232, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 42234, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44280, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44281, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44340, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44342, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44404, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44406, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44472, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44473, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44536, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44537, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44856, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44857, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44859, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44862, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44863, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -929,6 +293,7 @@ theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
 
 theorem witnessOK0 :
     degreeRowCachedMasksOK pattern0 sizeOK0 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00700.vertex5 witnesses0 row0 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
@@ -938,8 +303,8 @@ theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK0)
 
 noncomputable def pattern1 : Pattern :=
-  replayPatternAt 3 ⟨220, (0, 3), (0, 4), #[0, 0, 1, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨220, (0, 3), (0, 4), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02530 (by decide +kernel))
 
 noncomputable def row1 : WeightedRow := ⟨mkRat (-460109) 16777216, #[(⟨5, 220, 2, 3, #[0, 0, 1, 0, 0]⟩, 1), (⟨5, 220, 2, 3, #[0, 0, 2, 0, 0]⟩, -1), (⟨6, 700, 5, 7, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 956, 2, 3, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 956, 2, 9, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 5, 8, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 9, 10, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 3, 4, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 5948, 4, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6010, 3, 4, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 3, 10, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 5948, 2, 4, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1916, 3, 10, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6010, 3, 12, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 5948, 4, 8, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 6010, 3, 4, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6010, 4, 8, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7071, 7, 8, #[0, 0, 0, 1, 0, 0]⟩, -1)]⟩
 
@@ -949,6 +314,7 @@ theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
 
 theorem witnessOK1 :
     degreeRowCachedMasksOK pattern1 sizeOK1 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00220.vertex2 witnesses1 row1 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
@@ -958,8 +324,8 @@ theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK1)
 
 noncomputable def pattern2 : Pattern :=
-  replayPatternAt 3 ⟨220, (0, 3), (0, 4), #[0, 0, 1, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨220, (0, 3), (0, 4), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02530 (by decide +kernel))
 
 noncomputable def row2 : WeightedRow := ⟨mkRat (706597) 16777216, #[(⟨5, 220, 2, 3, #[0, 0, 1, 0, 0]⟩, 1), (⟨5, 220, 2, 3, #[1, 0, 1, 0, 0]⟩, -1), (⟨6, 700, 2, 3, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 956, 2, 3, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 0, 3, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1916, 5, 8, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 956, 2, 3, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1916, 3, 4, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 5948, 2, 4, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6010, 3, 4, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 0, 3, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 5948, 2, 4, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 5948, 2, 9, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 6010, 3, 12, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 5, 8, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 6010, 3, 4, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6010, 3, 12, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 7071, 7, 8, #[0, 0, 0, 1, 0, 0]⟩, -1)]⟩
 
@@ -969,6 +335,7 @@ theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
 
 theorem witnessOK2 :
     degreeRowCachedMasksOK pattern2 sizeOK2 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00220.vertex0 witnesses2 row2 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
@@ -978,8 +345,8 @@ theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK2)
 
 noncomputable def pattern3 : Pattern :=
-  replayPatternAt 3 ⟨220, (0, 3), (0, 4), #[0, 0, 1, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨220, (0, 3), (0, 4), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02530 (by decide +kernel))
 
 noncomputable def row3 : WeightedRow := ⟨mkRat (44575) 2097152, #[(⟨5, 220, 2, 3, #[0, 0, 1, 0, 0]⟩, 1), (⟨5, 220, 2, 3, #[0, 0, 1, 0, 1]⟩, -1), (⟨6, 700, 2, 9, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 956, 2, 9, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 0, 3, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1916, 5, 8, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 3, 10, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 5948, 4, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 5948, 2, 4, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6010, 3, 4, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 956, 3, 7, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 1916, 3, 10, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 5948, 2, 9, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 6010, 3, 12, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 3, 10, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 6010, 4, 8, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 6010, 3, 12, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 7071, 7, 8, #[0, 0, 0, 1, 0, 0]⟩, -1)]⟩
 
@@ -989,6 +356,7 @@ theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
 
 theorem witnessOK3 :
     degreeRowCachedMasksOK pattern3 sizeOK3 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00220.vertex4 witnesses3 row3 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
@@ -998,8 +366,8 @@ theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK3)
 
 noncomputable def pattern4 : Pattern :=
-  replayPatternAt 3 ⟨220, (0, 3), (0, 4), #[0, 0, 1, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨220, (0, 3), (0, 4), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02530 (by decide +kernel))
 
 noncomputable def row4 : WeightedRow := ⟨mkRat (-11080267) 67108864, #[(⟨5, 220, 2, 3, #[0, 0, 1, 0, 0]⟩, 1), (⟨5, 220, 2, 3, #[0, 1, 1, 0, 0]⟩, -1), (⟨6, 700, 5, 7, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 1881, 9, 10, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 956, 2, 3, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1916, 3, 4, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1881, 3, 10, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 5948, 4, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 5948, 2, 4, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6010, 3, 4, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 956, 2, 9, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 5948, 4, 8, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 1916, 5, 8, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 6010, 3, 4, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 1916, 3, 10, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 6010, 4, 8, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 6010, 3, 12, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 7071, 7, 8, #[0, 0, 0, 1, 0, 0]⟩, -1)]⟩
 
@@ -1009,6 +377,7 @@ theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
 
 theorem witnessOK4 :
     degreeRowCachedMasksOK pattern4 sizeOK4 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00220.vertex1 witnesses4 row4 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1018,8 +387,8 @@ theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK4)
 
 noncomputable def pattern5 : Pattern :=
-  replayPatternAt 3 ⟨220, (0, 3), (0, 4), #[0, 0, 1, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨220, (0, 3), (0, 4), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02530 (by decide +kernel))
 
 noncomputable def row5 : WeightedRow := ⟨mkRat (-6549821) 67108864, #[(⟨5, 220, 2, 3, #[0, 0, 1, 0, 0]⟩, 1), (⟨5, 220, 2, 3, #[0, 0, 1, 1, 0]⟩, -1), (⟨6, 700, 2, 9, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 1881, 3, 10, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 0, 3, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 5948, 2, 4, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 956, 3, 7, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 1916, 3, 10, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 5948, 2, 9, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 6010, 3, 12, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 956, 2, 9, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 5948, 4, 8, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 1916, 5, 8, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 6010, 3, 4, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 1916, 3, 10, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 6010, 4, 8, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 6010, 3, 12, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 7071, 7, 8, #[0, 0, 0, 1, 0, 0]⟩, -1)]⟩
 
@@ -1029,6 +398,7 @@ theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
 
 theorem witnessOK5 :
     degreeRowCachedMasksOK pattern5 sizeOK5 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00220.vertex3 witnesses5 row5 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1038,8 +408,8 @@ theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK5)
 
 noncomputable def pattern6 : Pattern :=
-  replayPatternAt 4 ⟨700, (1, 2), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨700, (1, 2), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05471 (by decide +kernel))
 
 noncomputable def row6 : WeightedRow := ⟨mkRat (479) 8192, #[(⟨6, 700, 5, 7, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 700, 5, 7, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2428, 6, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2940, 6, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2940, 6, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6908, 6, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6841, 11, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7094, 8, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39548, 6, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 7, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6841, 7, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39548, 6, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7094, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 7, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43821, 9, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43894, 8, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43894, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44025, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42108, 6, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42234, 7, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42234, 7, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44281, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44342, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44406, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44473, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44537, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44342, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44473, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44406, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44537, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44857, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44863, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -1049,6 +419,7 @@ theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
 
 theorem witnessOK6 :
     degreeRowCachedMasksOK pattern6 sizeOK6 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00700.vertex0 witnesses6 row6 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1058,8 +429,8 @@ theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK6)
 
 noncomputable def pattern7 : Pattern :=
-  replayPatternAt 4 ⟨700, (1, 2), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨700, (1, 2), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05471 (by decide +kernel))
 
 noncomputable def row7 : WeightedRow := ⟨mkRat (463091) 16777216, #[(⟨6, 700, 5, 7, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 700, 5, 7, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨7, 2924, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2940, 6, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6904, 6, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6908, 6, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7090, 7, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7094, 8, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39672, 6, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 7, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39540, 6, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39548, 6, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39672, 6, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 7, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43892, 8, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43894, 8, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44024, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44025, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42232, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42234, 7, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44280, 6, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44281, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44404, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44406, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44536, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44537, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44472, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44473, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44536, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44537, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44862, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44863, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -1069,6 +440,7 @@ theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
 
 theorem witnessOK7 :
     degreeRowCachedMasksOK pattern7 sizeOK7 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00700.vertex1 witnesses7 row7 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1078,8 +450,8 @@ theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK7)
 
 noncomputable def pattern8 : Pattern :=
-  replayPatternAt 4 ⟨700, (1, 2), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨700, (1, 2), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05471 (by decide +kernel))
 
 noncomputable def row8 : WeightedRow := ⟨mkRat (-2206203) 67108864, #[(⟨6, 700, 5, 7, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 700, 5, 7, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨7, 2924, 2, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2940, 6, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6904, 6, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6908, 6, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39540, 6, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39548, 6, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39672, 6, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 7, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7090, 7, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7094, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39672, 6, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 7, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43892, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43894, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44024, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44025, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42232, 3, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42234, 7, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44280, 6, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44281, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44472, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44473, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44536, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44537, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44404, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44406, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44536, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44537, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44862, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44863, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -1089,6 +461,7 @@ theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
 
 theorem witnessOK8 :
     degreeRowCachedMasksOK pattern8 sizeOK8 2 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00700.vertex2 witnesses8 row8 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1098,8 +471,8 @@ theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK8)
 
 noncomputable def pattern9 : Pattern :=
-  replayPatternAt 4 ⟨700, (1, 2), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨700, (1, 2), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05471 (by decide +kernel))
 
 noncomputable def row9 : WeightedRow := ⟨mkRat (-3845165) 67108864, #[(⟨6, 700, 5, 7, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 700, 5, 7, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨7, 6825, 11, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6841, 11, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7090, 7, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7094, 8, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39540, 6, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39548, 6, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39672, 6, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 7, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42218, 3, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43821, 9, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43892, 8, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43894, 8, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43892, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43894, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44024, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44025, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44340, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44342, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44404, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44406, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44472, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44473, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44536, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44537, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44856, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44857, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44862, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44863, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -1109,6 +482,7 @@ theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
 
 theorem witnessOK9 :
     degreeRowCachedMasksOK pattern9 sizeOK9 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00700.vertex3 witnesses9 row9 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1118,8 +492,8 @@ theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK9)
 
 noncomputable def pattern10 : Pattern :=
-  replayPatternAt 4 ⟨700, (1, 2), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨700, (1, 2), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05471 (by decide +kernel))
 
 noncomputable def row10 : WeightedRow := ⟨mkRat (-995619) 8388608, #[(⟨6, 700, 5, 7, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 700, 5, 7, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨7, 6825, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6841, 7, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39540, 6, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39548, 6, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7090, 7, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7094, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39672, 6, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 7, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42218, 3, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43821, 9, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43892, 8, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43894, 8, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43892, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43894, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44024, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44025, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44340, 5, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44342, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44472, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44473, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44404, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44406, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44536, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44537, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44856, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44857, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44862, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44863, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -1129,6 +503,7 @@ theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
 
 theorem witnessOK10 :
     degreeRowCachedMasksOK pattern10 sizeOK10 4 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00700.vertex4 witnesses10 row10 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1138,8 +513,8 @@ theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK10)
 
 noncomputable def pattern11 : Pattern :=
-  replayPatternAt 4 ⟨700, (1, 2), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨700, (1, 2), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05471 (by decide +kernel))
 
 noncomputable def row11 : WeightedRow := ⟨mkRat (5216095) 67108864, #[(⟨6, 700, 5, 7, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 700, 5, 7, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨7, 42100, 6, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42108, 6, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42232, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42234, 7, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42232, 3, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42234, 7, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44280, 6, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44281, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44340, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44342, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44404, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44406, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44472, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44473, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44536, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44537, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44340, 5, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44342, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44472, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44473, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44404, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44406, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44536, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44537, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44856, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44857, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44862, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44863, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -1149,6 +524,7 @@ theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
 
 theorem witnessOK11 :
     degreeRowCachedMasksOK pattern11 sizeOK11 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00700.vertex5 witnesses11 row11 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1158,8 +534,8 @@ theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK11)
 
 noncomputable def pattern12 : Pattern :=
-  replayPatternAt 3 ⟨220, (0, 3), (0, 3), #[0, 0, 0, 0, 1]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨220, (0, 3), (0, 3), #[0, 0, 0, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02514 (by decide +kernel))
 
 noncomputable def row12 : WeightedRow := ⟨mkRat (-2416539) 67108864, #[(⟨5, 220, 2, 2, #[0, 0, 0, 0, 1]⟩, 1), (⟨5, 220, 2, 2, #[0, 0, 0, 0, 2]⟩, -1), (⟨6, 700, 7, 7, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 956, 3, 3, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 956, 9, 9, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 8, 8, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 9, 9, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 3, 3, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 5948, 8, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6010, 4, 4, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 3, 3, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 5948, 2, 2, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1916, 8, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6010, 12, 12, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 5948, 4, 4, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 6010, 3, 3, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6010, 4, 4, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7071, 7, 7, #[0, 0, 0, 0, 0, 1]⟩, -1)]⟩
 
@@ -1169,6 +545,7 @@ theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
 
 theorem witnessOK12 :
     degreeRowCachedMasksOK pattern12 sizeOK12 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00220.vertex4 witnesses12 row12 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1178,8 +555,8 @@ theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK12)
 
 noncomputable def pattern13 : Pattern :=
-  replayPatternAt 3 ⟨220, (0, 3), (0, 3), #[0, 0, 0, 0, 1]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨220, (0, 3), (0, 3), #[0, 0, 0, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02514 (by decide +kernel))
 
 noncomputable def row13 : WeightedRow := ⟨mkRat (910875) 16777216, #[(⟨5, 220, 2, 2, #[0, 0, 0, 0, 1]⟩, 1), (⟨5, 220, 2, 2, #[0, 0, 0, 1, 1]⟩, -1), (⟨6, 700, 2, 2, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 956, 3, 3, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 3, 3, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1916, 8, 8, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 956, 2, 2, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1916, 3, 3, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 5948, 4, 4, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6010, 4, 4, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 0, 0, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 5948, 2, 2, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 5948, 2, 2, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 6010, 12, 12, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 5, 5, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 6010, 3, 3, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6010, 3, 3, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 7071, 7, 7, #[0, 0, 0, 0, 0, 1]⟩, -1)]⟩
 
@@ -1189,6 +566,7 @@ theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
 
 theorem witnessOK13 :
     degreeRowCachedMasksOK pattern13 sizeOK13 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00220.vertex3 witnesses13 row13 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1198,8 +576,8 @@ theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK13)
 
 noncomputable def pattern14 : Pattern :=
-  replayPatternAt 3 ⟨220, (0, 3), (0, 3), #[0, 0, 0, 0, 1]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨220, (0, 3), (0, 3), #[0, 0, 0, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02514 (by decide +kernel))
 
 noncomputable def row14 : WeightedRow := ⟨mkRat (486779) 33554432, #[(⟨5, 220, 2, 2, #[0, 0, 0, 0, 1]⟩, 1), (⟨5, 220, 2, 2, #[0, 0, 1, 0, 1]⟩, -1), (⟨6, 700, 7, 7, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 956, 9, 9, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 3, 3, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1916, 8, 8, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 9, 9, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 5948, 8, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 5948, 4, 4, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6010, 4, 4, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 956, 3, 3, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 1916, 8, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 5948, 2, 2, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 6010, 12, 12, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 3, 3, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 6010, 4, 4, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 6010, 3, 3, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 7071, 7, 7, #[0, 0, 0, 0, 0, 1]⟩, -1)]⟩
 
@@ -1209,6 +587,7 @@ theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
 
 theorem witnessOK14 :
     degreeRowCachedMasksOK pattern14 sizeOK14 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00220.vertex2 witnesses14 row14 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1218,8 +597,8 @@ theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK14)
 
 noncomputable def pattern15 : Pattern :=
-  replayPatternAt 3 ⟨220, (0, 3), (0, 3), #[0, 0, 0, 0, 1]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨220, (0, 3), (0, 3), #[0, 0, 0, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02514 (by decide +kernel))
 
 noncomputable def row15 : WeightedRow := ⟨mkRat (-3109649) 33554432, #[(⟨5, 220, 2, 2, #[0, 0, 0, 0, 1]⟩, 1), (⟨5, 220, 2, 2, #[0, 1, 0, 0, 1]⟩, -1), (⟨6, 700, 5, 5, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 1881, 9, 9, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 956, 2, 2, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1916, 3, 3, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1881, 9, 9, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 5948, 8, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 5948, 4, 4, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6010, 4, 4, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 956, 2, 2, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 5948, 4, 4, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 1916, 5, 5, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 6010, 3, 3, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 1916, 3, 3, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 6010, 4, 4, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 6010, 3, 3, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 7071, 7, 7, #[0, 0, 0, 0, 0, 1]⟩, -1)]⟩
 
@@ -1229,6 +608,7 @@ theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
 
 theorem witnessOK15 :
     degreeRowCachedMasksOK pattern15 sizeOK15 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00220.vertex1 witnesses15 row15 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1277,809 +657,209 @@ namespace EN.Certificate.ReplayDegreeRows.Rows05776
 set_option maxRecDepth 30000
 set_option maxHeartbeats 20000000
 
-noncomputable def maskMove0 : CheckedMaskMove where
-  level := 3
-  source := 220
-  destination := 220
-  witness := ⟨#[3, 1, 4, 0, 2], #[3, 1, 4, 0, 2]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove1 : CheckedMaskMove where
-  level := 4
-  source := 700
-  destination := 700
-  witness := ⟨#[0, 1, 2, 3, 4, 5], #[0, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove2 : CheckedMaskMove where
-  level := 4
-  source := 956
-  destination := 956
-  witness := ⟨#[0, 1, 2, 3, 5, 4], #[0, 1, 2, 3, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove3 : CheckedMaskMove where
-  level := 4
-  source := 2748
-  destination := 956
-  witness := ⟨#[0, 2, 1, 4, 3, 5], #[0, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove4 : CheckedMaskMove where
-  level := 4
-  source := 3004
-  destination := 1916
-  witness := ⟨#[0, 1, 2, 4, 5, 3], #[0, 1, 2, 5, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove5 : CheckedMaskMove where
-  level := 4
-  source := 8892
-  destination := 1881
-  witness := ⟨#[0, 2, 3, 1, 4, 5], #[0, 3, 1, 2, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove6 : CheckedMaskMove where
-  level := 4
-  source := 9148
-  destination := 1916
-  witness := ⟨#[1, 0, 4, 2, 5, 3], #[1, 0, 3, 5, 2, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove7 : CheckedMaskMove where
-  level := 4
-  source := 10940
-  destination := 5948
-  witness := ⟨#[0, 1, 2, 3, 5, 4], #[0, 1, 2, 3, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove8 : CheckedMaskMove where
-  level := 4
-  source := 11196
-  destination := 6010
-  witness := ⟨#[0, 1, 3, 4, 5, 2], #[0, 1, 5, 2, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove9 : CheckedMaskMove where
-  level := 4
-  source := 17084
-  destination := 1881
-  witness := ⟨#[0, 3, 2, 4, 1, 5], #[0, 4, 2, 1, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove10 : CheckedMaskMove where
-  level := 4
-  source := 17340
-  destination := 5948
-  witness := ⟨#[0, 2, 1, 5, 4, 3], #[0, 2, 1, 5, 4, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove11 : CheckedMaskMove where
-  level := 4
-  source := 19132
-  destination := 1916
-  witness := ⟨#[1, 4, 0, 5, 2, 3], #[2, 0, 4, 5, 1, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove12 : CheckedMaskMove where
-  level := 4
-  source := 19388
-  destination := 6010
-  witness := ⟨#[0, 3, 1, 5, 4, 2], #[0, 2, 5, 1, 4, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove13 : CheckedMaskMove where
-  level := 4
-  source := 25276
-  destination := 5948
-  witness := ⟨#[3, 1, 5, 0, 2, 4], #[3, 1, 4, 0, 5, 2]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove14 : CheckedMaskMove where
-  level := 4
-  source := 25532
-  destination := 6010
-  witness := ⟨#[4, 1, 5, 0, 3, 2], #[3, 1, 5, 4, 0, 2]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove15 : CheckedMaskMove where
-  level := 4
-  source := 27324
-  destination := 6010
-  witness := ⟨#[3, 5, 0, 4, 1, 2], #[2, 4, 5, 0, 3, 1]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove16 : CheckedMaskMove where
-  level := 4
-  source := 27580
-  destination := 7071
-  witness := ⟨#[1, 2, 3, 4, 5, 0], #[5, 0, 1, 2, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove17 : CheckedMaskMove where
-  level := 5
-  source := 2428
-  destination := 2428
-  witness := ⟨#[0, 1, 2, 3, 4, 5, 6], #[0, 1, 2, 3, 4, 5, 6]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove18 : CheckedMaskMove where
-  level := 5
-  source := 3452
-  destination := 2940
-  witness := ⟨#[0, 1, 2, 3, 4, 6, 5], #[0, 1, 2, 3, 4, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove19 : CheckedMaskMove where
-  level := 5
-  source := 18812
-  destination := 2940
-  witness := ⟨#[0, 2, 1, 4, 3, 6, 5], #[0, 2, 1, 4, 3, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove20 : CheckedMaskMove where
-  level := 5
-  source := 19836
-  destination := 6908
-  witness := ⟨#[0, 1, 2, 4, 5, 6, 3], #[0, 1, 2, 6, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove21 : CheckedMaskMove where
-  level := 5
-  source := 133500
-  destination := 6841
-  witness := ⟨#[0, 2, 3, 1, 4, 6, 5], #[0, 3, 1, 2, 4, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove22 : CheckedMaskMove where
-  level := 5
-  source := 134524
-  destination := 7094
-  witness := ⟨#[0, 1, 4, 2, 5, 6, 3], #[0, 1, 3, 6, 2, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove23 : CheckedMaskMove where
-  level := 5
-  source := 149884
-  destination := 39548
-  witness := ⟨#[0, 1, 2, 3, 5, 6, 4], #[0, 1, 2, 3, 6, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove24 : CheckedMaskMove where
-  level := 5
-  source := 150908
-  destination := 39674
-  witness := ⟨#[0, 1, 3, 4, 5, 6, 2], #[0, 1, 6, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove25 : CheckedMaskMove where
-  level := 5
-  source := 526716
-  destination := 6841
-  witness := ⟨#[0, 3, 2, 4, 1, 6, 5], #[0, 4, 2, 1, 3, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove26 : CheckedMaskMove where
-  level := 5
-  source := 527740
-  destination := 39548
-  witness := ⟨#[0, 2, 1, 5, 3, 6, 4], #[0, 2, 1, 4, 6, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove27 : CheckedMaskMove where
-  level := 5
-  source := 543100
-  destination := 7094
-  witness := ⟨#[0, 4, 1, 5, 2, 6, 3], #[0, 2, 4, 6, 1, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove28 : CheckedMaskMove where
-  level := 5
-  source := 544124
-  destination := 39674
-  witness := ⟨#[0, 3, 1, 5, 4, 6, 2], #[0, 2, 6, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove29 : CheckedMaskMove where
-  level := 5
-  source := 657788
-  destination := 43821
-  witness := ⟨#[0, 5, 2, 3, 1, 6, 4], #[0, 4, 2, 3, 6, 1, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove30 : CheckedMaskMove where
-  level := 5
-  source := 658812
-  destination := 43894
-  witness := ⟨#[0, 1, 4, 3, 5, 6, 2], #[0, 1, 6, 3, 2, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove31 : CheckedMaskMove where
-  level := 5
-  source := 674172
-  destination := 43894
-  witness := ⟨#[0, 4, 1, 5, 3, 6, 2], #[0, 2, 6, 4, 1, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove32 : CheckedMaskMove where
-  level := 5
-  source := 675196
-  destination := 44025
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove33 : CheckedMaskMove where
-  level := 5
-  source := 1051004
-  destination := 42108
-  witness := ⟨#[0, 1, 2, 5, 6, 3, 4], #[0, 1, 2, 5, 6, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove34 : CheckedMaskMove where
-  level := 5
-  source := 1052028
-  destination := 42234
-  witness := ⟨#[0, 1, 3, 4, 6, 5, 2], #[0, 1, 6, 2, 3, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove35 : CheckedMaskMove where
-  level := 5
-  source := 1067388
-  destination := 42234
-  witness := ⟨#[0, 3, 1, 6, 4, 5, 2], #[0, 2, 6, 1, 4, 5, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove36 : CheckedMaskMove where
-  level := 5
-  source := 1068412
-  destination := 44281
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove37 : CheckedMaskMove where
-  level := 5
-  source := 1182076
-  destination := 44342
-  witness := ⟨#[0, 1, 4, 3, 6, 5, 2], #[0, 1, 6, 3, 2, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove38 : CheckedMaskMove where
-  level := 5
-  source := 1183100
-  destination := 44406
-  witness := ⟨#[0, 1, 4, 3, 6, 5, 2], #[0, 1, 6, 3, 2, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove39 : CheckedMaskMove where
-  level := 5
-  source := 1198460
-  destination := 44473
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove40 : CheckedMaskMove where
-  level := 5
-  source := 1199484
-  destination := 44537
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove41 : CheckedMaskMove where
-  level := 5
-  source := 1575292
-  destination := 44342
-  witness := ⟨#[0, 4, 1, 6, 3, 5, 2], #[0, 2, 6, 4, 1, 5, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove42 : CheckedMaskMove where
-  level := 5
-  source := 1576316
-  destination := 44473
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove43 : CheckedMaskMove where
-  level := 5
-  source := 1591676
-  destination := 44406
-  witness := ⟨#[0, 4, 1, 6, 3, 5, 2], #[0, 2, 6, 4, 1, 5, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove44 : CheckedMaskMove where
-  level := 5
-  source := 1592700
-  destination := 44537
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove45 : CheckedMaskMove where
-  level := 5
-  source := 1706364
-  destination := 44857
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove46 : CheckedMaskMove where
-  level := 5
-  source := 1707388
-  destination := 44859
-  witness := ⟨#[1, 2, 3, 4, 5, 6, 0], #[6, 0, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove47 : CheckedMaskMove where
-  level := 5
-  source := 1722748
-  destination := 44859
-  witness := ⟨#[1, 3, 2, 5, 4, 6, 0], #[6, 0, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove48 : CheckedMaskMove where
-  level := 5
-  source := 1723772
-  destination := 44863
-  witness := ⟨#[1, 2, 3, 4, 5, 6, 0], #[6, 0, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove49 : CheckedMaskMove where
-  level := 5
-  source := 3420
-  destination := 2924
-  witness := ⟨#[1, 0, 3, 2, 4, 5, 6], #[1, 0, 3, 2, 4, 5, 6]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove50 : CheckedMaskMove where
-  level := 5
-  source := 19804
-  destination := 6904
-  witness := ⟨#[0, 1, 2, 4, 5, 6, 3], #[0, 1, 2, 6, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove51 : CheckedMaskMove where
-  level := 5
-  source := 134492
-  destination := 7090
-  witness := ⟨#[0, 1, 3, 2, 5, 6, 4], #[0, 1, 3, 2, 6, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove52 : CheckedMaskMove where
-  level := 5
-  source := 150876
-  destination := 39672
-  witness := ⟨#[0, 1, 2, 4, 5, 6, 3], #[0, 1, 2, 6, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove53 : CheckedMaskMove where
-  level := 5
-  source := 527708
-  destination := 39540
-  witness := ⟨#[0, 2, 1, 5, 3, 6, 4], #[0, 2, 1, 4, 6, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove54 : CheckedMaskMove where
-  level := 5
-  source := 544092
-  destination := 39672
-  witness := ⟨#[0, 2, 1, 5, 4, 6, 3], #[0, 2, 1, 6, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove55 : CheckedMaskMove where
-  level := 5
-  source := 658780
-  destination := 43892
-  witness := ⟨#[0, 1, 4, 3, 5, 6, 2], #[0, 1, 6, 3, 2, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove56 : CheckedMaskMove where
-  level := 5
-  source := 675164
-  destination := 44024
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove57 : CheckedMaskMove where
-  level := 5
-  source := 1051996
-  destination := 42232
-  witness := ⟨#[1, 0, 4, 3, 6, 2, 5], #[1, 0, 5, 3, 2, 6, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove58 : CheckedMaskMove where
-  level := 5
-  source := 1068380
-  destination := 44280
-  witness := ⟨#[0, 1, 2, 5, 6, 4, 3], #[0, 1, 2, 6, 5, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove59 : CheckedMaskMove where
-  level := 5
-  source := 1183068
-  destination := 44404
-  witness := ⟨#[1, 0, 5, 2, 6, 4, 3], #[1, 0, 3, 6, 5, 2, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove60 : CheckedMaskMove where
-  level := 5
-  source := 1199452
-  destination := 44536
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove61 : CheckedMaskMove where
-  level := 5
-  source := 1576284
-  destination := 44472
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove62 : CheckedMaskMove where
-  level := 5
-  source := 1592668
-  destination := 44536
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove63 : CheckedMaskMove where
-  level := 5
-  source := 1707356
-  destination := 44858
-  witness := ⟨#[1, 2, 3, 4, 5, 6, 0], #[6, 0, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove64 : CheckedMaskMove where
-  level := 5
-  source := 1723740
-  destination := 44862
-  witness := ⟨#[1, 2, 3, 4, 5, 6, 0], #[6, 0, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove65 : CheckedMaskMove where
-  level := 5
-  source := 18780
-  destination := 2924
-  witness := ⟨#[0, 2, 1, 4, 3, 6, 5], #[0, 2, 1, 4, 3, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove66 : CheckedMaskMove where
-  level := 5
-  source := 149852
-  destination := 39540
-  witness := ⟨#[0, 1, 2, 3, 5, 6, 4], #[0, 1, 2, 3, 6, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove67 : CheckedMaskMove where
-  level := 5
-  source := 543068
-  destination := 7090
-  witness := ⟨#[0, 3, 1, 5, 2, 6, 4], #[0, 2, 4, 1, 6, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove68 : CheckedMaskMove where
-  level := 5
-  source := 674140
-  destination := 43892
-  witness := ⟨#[0, 4, 1, 5, 3, 6, 2], #[0, 2, 6, 4, 1, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove69 : CheckedMaskMove where
-  level := 5
-  source := 1067356
-  destination := 42232
-  witness := ⟨#[0, 2, 1, 6, 5, 4, 3], #[0, 2, 1, 6, 5, 4, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove70 : CheckedMaskMove where
-  level := 5
-  source := 1198428
-  destination := 44472
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove71 : CheckedMaskMove where
-  level := 5
-  source := 1591644
-  destination := 44404
-  witness := ⟨#[1, 5, 0, 6, 2, 4, 3], #[2, 0, 4, 6, 5, 1, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove72 : CheckedMaskMove where
-  level := 5
-  source := 1722716
-  destination := 44858
-  witness := ⟨#[1, 3, 2, 5, 4, 6, 0], #[6, 0, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove73 : CheckedMaskMove where
-  level := 5
-  source := 133468
-  destination := 6825
-  witness := ⟨#[1, 2, 4, 0, 3, 5, 6], #[3, 0, 1, 4, 2, 5, 6]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove74 : CheckedMaskMove where
-  level := 5
-  source := 657756
-  destination := 42218
-  witness := ⟨#[2, 4, 3, 1, 0, 5, 6], #[4, 3, 0, 2, 1, 5, 6]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove75 : CheckedMaskMove where
-  level := 5
-  source := 1182044
-  destination := 44340
-  witness := ⟨#[3, 1, 6, 0, 4, 2, 5], #[3, 1, 5, 0, 4, 6, 2]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove76 : CheckedMaskMove where
-  level := 5
-  source := 1706332
-  destination := 44856
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove77 : CheckedMaskMove where
-  level := 5
-  source := 526684
-  destination := 6825
-  witness := ⟨#[1, 4, 2, 3, 0, 5, 6], #[4, 0, 2, 3, 1, 5, 6]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove78 : CheckedMaskMove where
-  level := 5
-  source := 1575260
-  destination := 44340
-  witness := ⟨#[3, 6, 1, 4, 0, 2, 5], #[4, 2, 5, 0, 3, 6, 1]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove79 : CheckedMaskMove where
-  level := 5
-  source := 1050972
-  destination := 42100
-  witness := ⟨#[0, 1, 2, 5, 6, 3, 4], #[0, 1, 2, 5, 6, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove80 : CheckedMaskMove where
-  level := 3
-  source := 220
-  destination := 220
-  witness := ⟨#[0, 1, 2, 3, 4], #[0, 1, 2, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove81 : CheckedMaskMove where
-  level := 4
-  source := 17068
-  destination := 700
-  witness := ⟨#[3, 4, 1, 2, 0, 5], #[4, 2, 3, 0, 1, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove82 : CheckedMaskMove where
-  level := 4
-  source := 17324
-  destination := 1881
-  witness := ⟨#[3, 0, 4, 2, 1, 5], #[1, 4, 3, 0, 2, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove83 : CheckedMaskMove where
-  level := 4
-  source := 19116
-  destination := 956
-  witness := ⟨#[2, 4, 0, 3, 1, 5], #[2, 4, 0, 3, 1, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove84 : CheckedMaskMove where
-  level := 4
-  source := 19372
-  destination := 5948
-  witness := ⟨#[1, 3, 0, 5, 2, 4], #[2, 0, 4, 1, 5, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove85 : CheckedMaskMove where
-  level := 4
-  source := 19388
-  destination := 6010
-  witness := ⟨#[1, 4, 0, 5, 3, 2], #[2, 0, 5, 4, 1, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove86 : CheckedMaskMove where
-  level := 4
-  source := 25260
-  destination := 956
-  witness := ⟨#[4, 2, 3, 0, 1, 5], #[3, 4, 1, 2, 0, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove87 : CheckedMaskMove where
-  level := 4
-  source := 25516
-  destination := 1916
-  witness := ⟨#[4, 1, 5, 0, 2, 3], #[3, 1, 4, 5, 0, 2]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove88 : CheckedMaskMove where
-  level := 4
-  source := 27308
-  destination := 1916
-  witness := ⟨#[4, 5, 1, 2, 0, 3], #[4, 2, 3, 5, 0, 1]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove89 : CheckedMaskMove where
-  level := 4
-  source := 27564
-  destination := 6010
-  witness := ⟨#[5, 3, 4, 0, 1, 2], #[3, 4, 5, 1, 2, 0]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove90 : CheckedMaskMove where
-  level := 3
-  source := 220
-  destination := 220
-  witness := ⟨#[1, 0, 3, 2, 4], #[1, 0, 3, 2, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove91 : CheckedMaskMove where
-  level := 4
-  source := 2732
-  destination := 700
-  witness := ⟨#[1, 3, 0, 4, 2, 5], #[2, 0, 4, 1, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove92 : CheckedMaskMove where
-  level := 4
-  source := 2748
-  destination := 956
-  witness := ⟨#[1, 3, 0, 4, 2, 5], #[2, 0, 4, 1, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove93 : CheckedMaskMove where
-  level := 4
-  source := 2988
-  destination := 1881
-  witness := ⟨#[2, 0, 1, 3, 4, 5], #[1, 2, 0, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove94 : CheckedMaskMove where
-  level := 4
-  source := 10924
-  destination := 1881
-  witness := ⟨#[3, 4, 0, 1, 2, 5], #[2, 3, 4, 0, 1, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove95 : CheckedMaskMove where
-  level := 4
-  source := 11180
-  destination := 5948
-  witness := ⟨#[1, 0, 3, 2, 5, 4], #[1, 0, 3, 2, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove96 : CheckedMaskMove where
-  level := 5
-  source := 657788
-  destination := 43821
-  witness := ⟨#[0, 2, 5, 1, 3, 6, 4], #[0, 3, 1, 4, 6, 2, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove97 : CheckedMaskMove where
-  level := 4
-  source := 700
-  destination := 700
-  witness := ⟨#[0, 2, 1, 4, 3, 5], #[0, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove98 : CheckedMaskMove where
-  level := 5
-  source := 1051996
-  destination := 42232
-  witness := ⟨#[1, 0, 5, 2, 6, 3, 4], #[1, 0, 3, 5, 6, 2, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove99 : CheckedMaskMove where
-  level := 5
-  source := 657756
-  destination := 42218
-  witness := ⟨#[2, 3, 4, 0, 1, 5, 6], #[3, 4, 0, 1, 2, 5, 6]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
+noncomputable def maskMove0 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1111
+
+noncomputable def maskMove1 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1112
+
+noncomputable def maskMove2 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1104
+
+noncomputable def maskMove3 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1114
+
+noncomputable def maskMove4 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1115
+
+noncomputable def maskMove5 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1116
+
+noncomputable def maskMove6 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1117
+
+noncomputable def maskMove7 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1118
+
+noncomputable def maskMove8 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1119
+
+noncomputable def maskMove9 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1120
+
+noncomputable def maskMove10 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1103
+
+noncomputable def maskMove11 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1122
+
+noncomputable def maskMove12 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1123
+
+noncomputable def maskMove13 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1124
+
+noncomputable def maskMove14 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1125
+
+noncomputable def maskMove15 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1126
+
+noncomputable def maskMove16 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1127
+
+noncomputable def maskMove17 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1018
+
+noncomputable def maskMove18 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1019
+
+noncomputable def maskMove19 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1020
+
+noncomputable def maskMove20 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1021
+
+noncomputable def maskMove21 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1022
+
+noncomputable def maskMove22 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1023
+
+noncomputable def maskMove23 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1024
+
+noncomputable def maskMove24 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1025
+
+noncomputable def maskMove25 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1026
+
+noncomputable def maskMove26 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1027
+
+noncomputable def maskMove27 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1028
+
+noncomputable def maskMove28 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1029
+
+noncomputable def maskMove29 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1094
+
+noncomputable def maskMove30 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1031
+
+noncomputable def maskMove31 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1032
+
+noncomputable def maskMove32 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1033
+
+noncomputable def maskMove33 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1034
+
+noncomputable def maskMove34 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1035
+
+noncomputable def maskMove35 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1036
+
+noncomputable def maskMove36 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1037
+
+noncomputable def maskMove37 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1038
+
+noncomputable def maskMove38 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1039
+
+noncomputable def maskMove39 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1040
+
+noncomputable def maskMove40 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1041
+
+noncomputable def maskMove41 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1042
+
+noncomputable def maskMove42 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1043
+
+noncomputable def maskMove43 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1044
+
+noncomputable def maskMove44 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1045
+
+noncomputable def maskMove45 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1046
+
+noncomputable def maskMove46 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1047
+
+noncomputable def maskMove47 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1048
+
+noncomputable def maskMove48 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1049
+
+noncomputable def maskMove49 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1093
+
+noncomputable def maskMove50 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1051
+
+noncomputable def maskMove51 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1052
+
+noncomputable def maskMove52 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1053
+
+noncomputable def maskMove53 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1054
+
+noncomputable def maskMove54 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1055
+
+noncomputable def maskMove55 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1056
+
+noncomputable def maskMove56 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1057
+
+noncomputable def maskMove57 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1099
+
+noncomputable def maskMove58 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1086
+
+noncomputable def maskMove59 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1100
+
+noncomputable def maskMove60 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1061
+
+noncomputable def maskMove61 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1062
+
+noncomputable def maskMove62 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1063
+
+noncomputable def maskMove63 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1064
+
+noncomputable def maskMove64 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1065
+
+noncomputable def maskMove65 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1066
+
+noncomputable def maskMove66 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1067
+
+noncomputable def maskMove67 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1068
+
+noncomputable def maskMove68 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1069
+
+noncomputable def maskMove69 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1070
+
+noncomputable def maskMove70 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1071
+
+noncomputable def maskMove71 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1089
+
+noncomputable def maskMove72 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1073
+
+noncomputable def maskMove73 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1090
+
+noncomputable def maskMove74 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1095
+
+noncomputable def maskMove75 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1076
+
+noncomputable def maskMove76 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1077
+
+noncomputable def maskMove77 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1096
+
+noncomputable def maskMove78 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1091
+
+noncomputable def maskMove79 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1080
+
+noncomputable def maskMove80 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1128
+
+noncomputable def maskMove81 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1153
+
+noncomputable def maskMove82 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1133
+
+noncomputable def maskMove83 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1139
+
+noncomputable def maskMove84 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1134
+
+noncomputable def maskMove85 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1150
+
+noncomputable def maskMove86 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1146
+
+noncomputable def maskMove87 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1135
+
+noncomputable def maskMove88 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1147
+
+noncomputable def maskMove89 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1136
+
+noncomputable def maskMove90 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1148
+
+noncomputable def maskMove91 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1137
+
+noncomputable def maskMove92 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1149
+
+noncomputable def maskMove93 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1130
+
+noncomputable def maskMove94 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1151
+
+noncomputable def maskMove95 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1152
+
+noncomputable def maskMove96 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1030
+
+noncomputable def maskMove97 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1081
+
+noncomputable def maskMove98 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1105
+
+noncomputable def maskMove99 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1075
 
 noncomputable def pattern0 : Pattern :=
-  replayPatternAt 3 ⟨220, (0, 3), (0, 3), #[0, 0, 0, 0, 1]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨220, (0, 3), (0, 3), #[0, 0, 0, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02514 (by decide +kernel))
 
 noncomputable def row0 : WeightedRow := ⟨mkRat (-143079) 2097152, #[(⟨5, 220, 2, 2, #[0, 0, 0, 0, 1]⟩, 1), (⟨5, 220, 2, 2, #[0, 0, 1, 1, 0]⟩, -1), (⟨6, 700, 2, 2, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 1881, 3, 3, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 0, 0, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 5948, 2, 2, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 956, 3, 3, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 1916, 8, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 5948, 2, 2, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 6010, 12, 12, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 956, 2, 2, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 5948, 4, 4, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 1916, 5, 5, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 6010, 3, 3, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 1916, 3, 3, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 6010, 4, 4, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 6010, 3, 3, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 7071, 7, 7, #[0, 0, 0, 0, 0, 1]⟩, -1)]⟩
 
@@ -2089,6 +869,7 @@ theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
 
 theorem witnessOK0 :
     degreeRowCachedMasksOK pattern0 sizeOK0 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00220.vertex0 witnesses0 row0 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2098,8 +879,8 @@ theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK0)
 
 noncomputable def pattern1 : Pattern :=
-  replayPatternAt 4 ⟨700, (1, 4), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨700, (1, 4), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05478 (by decide +kernel))
 
 noncomputable def row1 : WeightedRow := ⟨mkRat (-1376053) 33554432, #[(⟨6, 700, 7, 7, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 700, 7, 7, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2428, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2940, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2940, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6908, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6841, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7094, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39548, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6841, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39548, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7094, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43821, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43894, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43894, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44025, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42108, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42234, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42234, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44281, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44342, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44406, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44473, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44537, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44342, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44473, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44406, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44537, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44857, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44863, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -2109,6 +890,7 @@ theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
 
 theorem witnessOK1 :
     degreeRowCachedMasksOK pattern1 sizeOK1 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00700.vertex0 witnesses1 row1 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2118,8 +900,8 @@ theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK1)
 
 noncomputable def pattern2 : Pattern :=
-  replayPatternAt 4 ⟨700, (1, 4), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨700, (1, 4), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05478 (by decide +kernel))
 
 noncomputable def row2 : WeightedRow := ⟨mkRat (29305) 67108864, #[(⟨6, 700, 7, 7, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 700, 7, 7, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨7, 2924, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2940, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6904, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6908, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7090, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7094, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39672, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39540, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39548, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39672, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43892, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43894, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44024, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44025, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42232, 5, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42234, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44280, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44281, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44404, 5, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44406, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44536, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44537, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44472, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44473, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44536, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44537, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44862, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44863, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -2129,6 +911,7 @@ theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
 
 theorem witnessOK2 :
     degreeRowCachedMasksOK pattern2 sizeOK2 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00700.vertex1 witnesses2 row2 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2138,8 +921,8 @@ theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK2)
 
 noncomputable def pattern3 : Pattern :=
-  replayPatternAt 4 ⟨700, (1, 4), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨700, (1, 4), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05478 (by decide +kernel))
 
 noncomputable def row3 : WeightedRow := ⟨mkRat (1146395) 33554432, #[(⟨6, 700, 7, 7, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 700, 7, 7, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨7, 2924, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2940, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6904, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6908, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39540, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39548, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39672, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7090, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7094, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39672, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43892, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43894, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44024, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44025, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42232, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42234, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44280, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44281, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44472, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44473, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44536, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44537, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44404, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44406, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44536, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44537, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44862, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44863, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -2149,6 +932,7 @@ theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
 
 theorem witnessOK3 :
     degreeRowCachedMasksOK pattern3 sizeOK3 2 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00700.vertex2 witnesses3 row3 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2158,8 +942,8 @@ theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK3)
 
 noncomputable def pattern4 : Pattern :=
-  replayPatternAt 4 ⟨700, (1, 4), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨700, (1, 4), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05478 (by decide +kernel))
 
 noncomputable def row4 : WeightedRow := ⟨mkRat (-5935569) 33554432, #[(⟨6, 700, 7, 7, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 700, 7, 7, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨7, 6825, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6841, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7090, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7094, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39540, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39548, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39672, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42218, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43821, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43892, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43894, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43892, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43894, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44024, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44025, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44340, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44342, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44404, 5, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44406, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44472, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44473, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44536, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44537, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44856, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44857, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44862, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44863, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -2169,6 +953,7 @@ theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
 
 theorem witnessOK4 :
     degreeRowCachedMasksOK pattern4 sizeOK4 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00700.vertex3 witnesses4 row4 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2178,8 +963,8 @@ theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK4)
 
 noncomputable def pattern5 : Pattern :=
-  replayPatternAt 4 ⟨700, (1, 4), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨700, (1, 4), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05478 (by decide +kernel))
 
 noncomputable def row5 : WeightedRow := ⟨mkRat (-1147009) 67108864, #[(⟨6, 700, 7, 7, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 700, 7, 7, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨7, 6825, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6841, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39540, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39548, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7090, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7094, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39672, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42218, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43821, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43892, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43894, 9, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43892, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43894, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44024, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44025, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44340, 5, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44342, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44472, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44473, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44404, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44406, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44536, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44537, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44856, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44857, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44862, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44863, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -2189,6 +974,7 @@ theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
 
 theorem witnessOK5 :
     degreeRowCachedMasksOK pattern5 sizeOK5 4 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00700.vertex4 witnesses5 row5 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2198,8 +984,8 @@ theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK5)
 
 noncomputable def pattern6 : Pattern :=
-  replayPatternAt 4 ⟨700, (1, 4), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨700, (1, 4), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05478 (by decide +kernel))
 
 noncomputable def row6 : WeightedRow := ⟨mkRat (3037021) 67108864, #[(⟨6, 700, 7, 7, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 700, 7, 7, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨7, 42100, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42108, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42232, 5, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42234, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42232, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42234, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44280, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44281, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44340, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44342, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44404, 5, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44406, 10, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44472, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44473, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44536, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44537, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44340, 5, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44342, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44472, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44473, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44404, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44406, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44536, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44537, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44856, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44857, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44862, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44863, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -2209,6 +995,7 @@ theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
 
 theorem witnessOK6 :
     degreeRowCachedMasksOK pattern6 sizeOK6 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00700.vertex5 witnesses6 row6 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2218,8 +1005,8 @@ theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK6)
 
 noncomputable def pattern7 : Pattern :=
-  replayPatternAt 3 ⟨220, (0, 3), (1, 2), #[0, 0, 0, 0, 1]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨220, (0, 3), (1, 2), #[0, 0, 0, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02540 (by decide +kernel))
 
 noncomputable def row7 : WeightedRow := ⟨mkRat (-2997781) 67108864, #[(⟨5, 220, 2, 4, #[0, 0, 0, 0, 1]⟩, 1), (⟨5, 220, 2, 4, #[0, 0, 0, 0, 2]⟩, -1), (⟨6, 700, 7, 9, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 956, 3, 9, #[0, 1, 0, 0, 0, 0]⟩, -2), (⟨6, 1916, 8, 10, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 3, 9, #[0, 1, 0, 0, 0, 0]⟩, -2), (⟨6, 1916, 3, 8, #[0, 0, 1, 0, 0, 0]⟩, -2), (⟨6, 5948, 2, 8, #[0, 0, 1, 0, 0, 0]⟩, -2), (⟨6, 6010, 4, 12, #[0, 1, 0, 0, 0, 0]⟩, -2), (⟨6, 5948, 4, 5, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 6010, 3, 8, #[0, 0, 0, 1, 0, 0]⟩, -2), (⟨6, 7071, 7, 9, #[0, 0, 0, 0, 0, 1]⟩, -1)]⟩
 
@@ -2229,6 +1016,7 @@ theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
 
 theorem witnessOK7 :
     degreeRowCachedMasksOK pattern7 sizeOK7 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00220.vertex4 witnesses7 row7 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2238,8 +1026,8 @@ theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK7)
 
 noncomputable def pattern8 : Pattern :=
-  replayPatternAt 3 ⟨220, (0, 3), (1, 2), #[0, 0, 0, 0, 1]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨220, (0, 3), (1, 2), #[0, 0, 0, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02540 (by decide +kernel))
 
 noncomputable def row8 : WeightedRow := ⟨mkRat (896683) 33554432, #[(⟨5, 220, 2, 4, #[0, 0, 0, 0, 1]⟩, 1), (⟨5, 220, 2, 4, #[0, 0, 0, 1, 1]⟩, -1), (⟨6, 700, 2, 7, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 956, 3, 9, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 3, 6, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1916, 8, 10, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 956, 2, 7, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1916, 3, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 5948, 2, 5, #[0, 0, 0, 0, 0, 1]⟩, -2), (⟨6, 6010, 4, 12, #[0, 1, 0, 0, 0, 0]⟩, -2), (⟨6, 1881, 0, 9, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 5948, 2, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1916, 3, 5, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 6010, 3, 8, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6010, 3, 6, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 7071, 7, 9, #[0, 0, 0, 0, 0, 1]⟩, -1)]⟩
 
@@ -2249,6 +1037,7 @@ theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
 
 theorem witnessOK8 :
     degreeRowCachedMasksOK pattern8 sizeOK8 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00220.vertex2 witnesses8 row8 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2258,8 +1047,8 @@ theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK8)
 
 noncomputable def pattern9 : Pattern :=
-  replayPatternAt 3 ⟨220, (0, 3), (1, 2), #[0, 0, 0, 0, 1]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨220, (0, 3), (1, 2), #[0, 0, 0, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02540 (by decide +kernel))
 
 noncomputable def row9 : WeightedRow := ⟨mkRat (896683) 33554432, #[(⟨5, 220, 2, 4, #[0, 0, 0, 0, 1]⟩, 1), (⟨5, 220, 2, 4, #[0, 0, 0, 1, 1]⟩, -1), (⟨6, 700, 2, 7, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 956, 3, 9, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 3, 6, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1916, 8, 10, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 0, 9, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 5948, 2, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 5948, 2, 5, #[0, 0, 0, 0, 0, 1]⟩, -2), (⟨6, 6010, 4, 12, #[0, 1, 0, 0, 0, 0]⟩, -2), (⟨6, 956, 2, 7, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1916, 3, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1916, 3, 5, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 6010, 3, 8, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6010, 3, 6, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 7071, 7, 9, #[0, 0, 0, 0, 0, 1]⟩, -1)]⟩
 
@@ -2269,6 +1058,7 @@ theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
 
 theorem witnessOK9 :
     degreeRowCachedMasksOK pattern9 sizeOK9 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00220.vertex2 witnesses9 row9 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2278,8 +1068,8 @@ theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK9)
 
 noncomputable def pattern10 : Pattern :=
-  replayPatternAt 3 ⟨220, (0, 3), (1, 2), #[0, 0, 0, 0, 1]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨220, (0, 3), (1, 2), #[0, 0, 0, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02540 (by decide +kernel))
 
 noncomputable def row10 : WeightedRow := ⟨mkRat (-9083511) 67108864, #[(⟨5, 220, 2, 4, #[0, 0, 0, 0, 1]⟩, 1), (⟨5, 220, 2, 4, #[0, 1, 0, 0, 1]⟩, -1), (⟨6, 700, 2, 5, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 1881, 3, 9, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 956, 2, 7, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1916, 3, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1881, 0, 9, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 5948, 2, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 5948, 2, 5, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 6010, 4, 12, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 956, 2, 5, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 5948, 4, 5, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 1916, 3, 5, #[0, 0, 0, 0, 0, 1]⟩, -2), (⟨6, 6010, 3, 8, #[0, 0, 0, 1, 0, 0]⟩, -2), (⟨6, 6010, 3, 6, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 7071, 7, 9, #[0, 0, 0, 0, 0, 1]⟩, -1)]⟩
 
@@ -2289,6 +1079,7 @@ theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
 
 theorem witnessOK10 :
     degreeRowCachedMasksOK pattern10 sizeOK10 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00220.vertex0 witnesses10 row10 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2298,8 +1089,8 @@ theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK10)
 
 noncomputable def pattern11 : Pattern :=
-  replayPatternAt 3 ⟨220, (0, 3), (1, 2), #[0, 0, 0, 0, 1]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨220, (0, 3), (1, 2), #[0, 0, 0, 0, 1]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02540 (by decide +kernel))
 
 noncomputable def row11 : WeightedRow := ⟨mkRat (-9083511) 67108864, #[(⟨5, 220, 2, 4, #[0, 0, 0, 0, 1]⟩, 1), (⟨5, 220, 2, 4, #[0, 1, 0, 0, 1]⟩, -1), (⟨6, 700, 2, 5, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 1881, 3, 9, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1881, 0, 9, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 5948, 2, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 956, 2, 7, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1916, 3, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 5948, 2, 5, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 6010, 4, 12, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 956, 2, 5, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 5948, 4, 5, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 1916, 3, 5, #[0, 0, 0, 0, 0, 1]⟩, -2), (⟨6, 6010, 3, 8, #[0, 0, 0, 1, 0, 0]⟩, -2), (⟨6, 6010, 3, 6, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 7071, 7, 9, #[0, 0, 0, 0, 0, 1]⟩, -1)]⟩
 
@@ -2309,6 +1100,7 @@ theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
 
 theorem witnessOK11 :
     degreeRowCachedMasksOK pattern11 sizeOK11 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00220.vertex0 witnesses11 row11 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2318,8 +1110,8 @@ theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK11)
 
 noncomputable def pattern12 : Pattern :=
-  replayPatternAt 4 ⟨700, (1, 4), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨700, (1, 4), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05485 (by decide +kernel))
 
 noncomputable def row12 : WeightedRow := ⟨mkRat (886777) 16777216, #[(⟨6, 700, 7, 9, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 700, 7, 9, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2428, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2940, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 6908, 9, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6841, 7, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 7094, 9, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 39548, 9, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 39674, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 43821, 9, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43894, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44025, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42108, 10, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42234, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44281, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44342, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44406, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44473, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44537, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44857, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44863, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -2329,6 +1121,7 @@ theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
 
 theorem witnessOK12 :
     degreeRowCachedMasksOK pattern12 sizeOK12 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00700.vertex0 witnesses12 row12 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2338,8 +1131,8 @@ theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK12)
 
 noncomputable def pattern13 : Pattern :=
-  replayPatternAt 4 ⟨700, (1, 4), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨700, (1, 4), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05485 (by decide +kernel))
 
 noncomputable def row13 : WeightedRow := ⟨mkRat (-53533) 16777216, #[(⟨6, 700, 7, 9, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 700, 7, 9, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨7, 2924, 3, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2940, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6904, 9, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6908, 9, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7090, 9, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7094, 9, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39672, 9, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 39674, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 39540, 9, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39548, 9, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43892, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43894, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44024, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44025, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42232, 5, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42234, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44280, 10, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44281, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44404, 5, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44406, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44536, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44537, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44472, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44473, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44862, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44863, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -2349,6 +1142,7 @@ theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
 
 theorem witnessOK13 :
     degreeRowCachedMasksOK pattern13 sizeOK13 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00700.vertex1 witnesses13 row13 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2358,8 +1152,8 @@ theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK13)
 
 noncomputable def pattern14 : Pattern :=
-  replayPatternAt 4 ⟨700, (1, 4), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨700, (1, 4), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05485 (by decide +kernel))
 
 noncomputable def row14 : WeightedRow := ⟨mkRat (-53533) 16777216, #[(⟨6, 700, 7, 9, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 700, 7, 9, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨7, 2924, 3, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2940, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6904, 9, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6908, 9, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39540, 9, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39548, 9, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39672, 9, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 39674, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 7090, 9, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7094, 9, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43892, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43894, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44024, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44025, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42232, 5, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42234, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44280, 10, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44281, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44472, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44473, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44536, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44537, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44404, 5, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44406, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44862, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44863, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -2369,6 +1163,7 @@ theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
 
 theorem witnessOK14 :
     degreeRowCachedMasksOK pattern14 sizeOK14 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00700.vertex1 witnesses14 row14 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2378,8 +1173,8 @@ theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK14)
 
 noncomputable def pattern15 : Pattern :=
-  replayPatternAt 4 ⟨700, (1, 4), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨700, (1, 4), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05485 (by decide +kernel))
 
 noncomputable def row15 : WeightedRow := ⟨mkRat (-4265753) 16777216, #[(⟨6, 700, 7, 9, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 700, 7, 9, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨7, 6825, 3, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6841, 7, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7090, 9, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7094, 9, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39540, 9, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39548, 9, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39672, 9, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42218, 3, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43821, 9, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43892, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 43894, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44024, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44025, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44340, 5, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44342, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44404, 5, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44406, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44472, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44473, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44536, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44537, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44856, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44857, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44859, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44862, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44863, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -2389,6 +1184,7 @@ theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
 
 theorem witnessOK15 :
     degreeRowCachedMasksOK pattern15 sizeOK15 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00700.vertex3 witnesses15 row15 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2437,1169 +1233,299 @@ namespace EN.Certificate.ReplayDegreeRows.Rows05792
 set_option maxRecDepth 30000
 set_option maxHeartbeats 20000000
 
-noncomputable def maskMove0 : CheckedMaskMove where
-  level := 4
-  source := 700
-  destination := 700
-  witness := ⟨#[0, 2, 1, 4, 3, 5], #[0, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove1 : CheckedMaskMove where
-  level := 5
-  source := 133468
-  destination := 6825
-  witness := ⟨#[1, 2, 4, 0, 3, 5, 6], #[3, 0, 1, 4, 2, 5, 6]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove2 : CheckedMaskMove where
-  level := 5
-  source := 133500
-  destination := 6841
-  witness := ⟨#[0, 2, 3, 1, 4, 6, 5], #[0, 3, 1, 2, 4, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove3 : CheckedMaskMove where
-  level := 5
-  source := 134492
-  destination := 7090
-  witness := ⟨#[0, 1, 3, 2, 5, 6, 4], #[0, 1, 3, 2, 6, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove4 : CheckedMaskMove where
-  level := 5
-  source := 134524
-  destination := 7094
-  witness := ⟨#[0, 1, 4, 2, 5, 6, 3], #[0, 1, 3, 6, 2, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove5 : CheckedMaskMove where
-  level := 5
-  source := 149852
-  destination := 39540
-  witness := ⟨#[0, 1, 2, 3, 5, 6, 4], #[0, 1, 2, 3, 6, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove6 : CheckedMaskMove where
-  level := 5
-  source := 149884
-  destination := 39548
-  witness := ⟨#[0, 1, 2, 3, 5, 6, 4], #[0, 1, 2, 3, 6, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove7 : CheckedMaskMove where
-  level := 5
-  source := 150876
-  destination := 39672
-  witness := ⟨#[0, 1, 2, 4, 5, 6, 3], #[0, 1, 2, 6, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove8 : CheckedMaskMove where
-  level := 5
-  source := 150908
-  destination := 39674
-  witness := ⟨#[0, 1, 3, 4, 5, 6, 2], #[0, 1, 6, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove9 : CheckedMaskMove where
-  level := 5
-  source := 657756
-  destination := 42218
-  witness := ⟨#[2, 3, 4, 0, 1, 5, 6], #[3, 4, 0, 1, 2, 5, 6]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove10 : CheckedMaskMove where
-  level := 5
-  source := 657788
-  destination := 43821
-  witness := ⟨#[0, 2, 5, 1, 3, 6, 4], #[0, 3, 1, 4, 6, 2, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove11 : CheckedMaskMove where
-  level := 5
-  source := 658780
-  destination := 43892
-  witness := ⟨#[0, 1, 4, 3, 5, 6, 2], #[0, 1, 6, 3, 2, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove12 : CheckedMaskMove where
-  level := 5
-  source := 658812
-  destination := 43894
-  witness := ⟨#[0, 1, 4, 3, 5, 6, 2], #[0, 1, 6, 3, 2, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove13 : CheckedMaskMove where
-  level := 5
-  source := 674140
-  destination := 43892
-  witness := ⟨#[0, 4, 1, 5, 3, 6, 2], #[0, 2, 6, 4, 1, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove14 : CheckedMaskMove where
-  level := 5
-  source := 674172
-  destination := 43894
-  witness := ⟨#[0, 4, 1, 5, 3, 6, 2], #[0, 2, 6, 4, 1, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove15 : CheckedMaskMove where
-  level := 5
-  source := 675164
-  destination := 44024
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove16 : CheckedMaskMove where
-  level := 5
-  source := 675196
-  destination := 44025
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove17 : CheckedMaskMove where
-  level := 5
-  source := 1182044
-  destination := 44340
-  witness := ⟨#[3, 1, 6, 0, 4, 2, 5], #[3, 1, 5, 0, 4, 6, 2]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove18 : CheckedMaskMove where
-  level := 5
-  source := 1182076
-  destination := 44342
-  witness := ⟨#[0, 1, 4, 3, 6, 5, 2], #[0, 1, 6, 3, 2, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove19 : CheckedMaskMove where
-  level := 5
-  source := 1183068
-  destination := 44404
-  witness := ⟨#[1, 0, 5, 2, 6, 4, 3], #[1, 0, 3, 6, 5, 2, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove20 : CheckedMaskMove where
-  level := 5
-  source := 1183100
-  destination := 44406
-  witness := ⟨#[0, 1, 4, 3, 6, 5, 2], #[0, 1, 6, 3, 2, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove21 : CheckedMaskMove where
-  level := 5
-  source := 1198428
-  destination := 44472
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove22 : CheckedMaskMove where
-  level := 5
-  source := 1198460
-  destination := 44473
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove23 : CheckedMaskMove where
-  level := 5
-  source := 1199452
-  destination := 44536
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove24 : CheckedMaskMove where
-  level := 5
-  source := 1199484
-  destination := 44537
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove25 : CheckedMaskMove where
-  level := 5
-  source := 1706332
-  destination := 44856
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove26 : CheckedMaskMove where
-  level := 5
-  source := 1706364
-  destination := 44857
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove27 : CheckedMaskMove where
-  level := 5
-  source := 1707356
-  destination := 44858
-  witness := ⟨#[1, 2, 3, 4, 5, 6, 0], #[6, 0, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove28 : CheckedMaskMove where
-  level := 5
-  source := 1707388
-  destination := 44859
-  witness := ⟨#[1, 2, 3, 4, 5, 6, 0], #[6, 0, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove29 : CheckedMaskMove where
-  level := 5
-  source := 1722716
-  destination := 44858
-  witness := ⟨#[1, 3, 2, 5, 4, 6, 0], #[6, 0, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove30 : CheckedMaskMove where
-  level := 5
-  source := 1722748
-  destination := 44859
-  witness := ⟨#[1, 3, 2, 5, 4, 6, 0], #[6, 0, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove31 : CheckedMaskMove where
-  level := 5
-  source := 1723740
-  destination := 44862
-  witness := ⟨#[1, 2, 3, 4, 5, 6, 0], #[6, 0, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove32 : CheckedMaskMove where
-  level := 5
-  source := 1723772
-  destination := 44863
-  witness := ⟨#[1, 2, 3, 4, 5, 6, 0], #[6, 0, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove33 : CheckedMaskMove where
-  level := 4
-  source := 700
-  destination := 700
-  witness := ⟨#[0, 1, 2, 3, 4, 5], #[0, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove34 : CheckedMaskMove where
-  level := 5
-  source := 1050972
-  destination := 42100
-  witness := ⟨#[0, 1, 2, 5, 6, 3, 4], #[0, 1, 2, 5, 6, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove35 : CheckedMaskMove where
-  level := 5
-  source := 1051004
-  destination := 42108
-  witness := ⟨#[0, 1, 2, 5, 6, 3, 4], #[0, 1, 2, 5, 6, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove36 : CheckedMaskMove where
-  level := 5
-  source := 1051996
-  destination := 42232
-  witness := ⟨#[1, 0, 5, 2, 6, 3, 4], #[1, 0, 3, 5, 6, 2, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove37 : CheckedMaskMove where
-  level := 5
-  source := 1052028
-  destination := 42234
-  witness := ⟨#[0, 1, 3, 4, 6, 5, 2], #[0, 1, 6, 2, 3, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove38 : CheckedMaskMove where
-  level := 5
-  source := 1067356
-  destination := 42232
-  witness := ⟨#[1, 5, 0, 6, 2, 3, 4], #[2, 0, 4, 5, 6, 1, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove39 : CheckedMaskMove where
-  level := 5
-  source := 1067388
-  destination := 42234
-  witness := ⟨#[0, 3, 1, 6, 4, 5, 2], #[0, 2, 6, 1, 4, 5, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove40 : CheckedMaskMove where
-  level := 5
-  source := 1068380
-  destination := 44280
-  witness := ⟨#[0, 1, 2, 5, 6, 4, 3], #[0, 1, 2, 6, 5, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove41 : CheckedMaskMove where
-  level := 5
-  source := 1068412
-  destination := 44281
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove42 : CheckedMaskMove where
-  level := 5
-  source := 1575260
-  destination := 44340
-  witness := ⟨#[3, 6, 1, 4, 0, 2, 5], #[4, 2, 5, 0, 3, 6, 1]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove43 : CheckedMaskMove where
-  level := 5
-  source := 1575292
-  destination := 44342
-  witness := ⟨#[0, 4, 1, 6, 3, 5, 2], #[0, 2, 6, 4, 1, 5, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove44 : CheckedMaskMove where
-  level := 5
-  source := 1576284
-  destination := 44472
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove45 : CheckedMaskMove where
-  level := 5
-  source := 1576316
-  destination := 44473
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove46 : CheckedMaskMove where
-  level := 5
-  source := 1591644
-  destination := 44404
-  witness := ⟨#[1, 5, 0, 6, 2, 4, 3], #[2, 0, 4, 6, 5, 1, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove47 : CheckedMaskMove where
-  level := 5
-  source := 1591676
-  destination := 44406
-  witness := ⟨#[0, 4, 1, 6, 3, 5, 2], #[0, 2, 6, 4, 1, 5, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove48 : CheckedMaskMove where
-  level := 5
-  source := 1592668
-  destination := 44536
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove49 : CheckedMaskMove where
-  level := 5
-  source := 1592700
-  destination := 44537
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove50 : CheckedMaskMove where
-  level := 3
-  source := 221
-  destination := 221
-  witness := ⟨#[0, 1, 2, 3, 4], #[0, 1, 2, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove51 : CheckedMaskMove where
-  level := 4
-  source := 941
-  destination := 701
-  witness := ⟨#[1, 0, 3, 2, 4, 5], #[1, 0, 3, 2, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove52 : CheckedMaskMove where
-  level := 4
-  source := 957
-  destination := 957
-  witness := ⟨#[0, 1, 2, 3, 4, 5], #[0, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove53 : CheckedMaskMove where
-  level := 4
-  source := 2989
-  destination := 1883
-  witness := ⟨#[1, 0, 2, 3, 5, 4], #[1, 0, 2, 3, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove54 : CheckedMaskMove where
-  level := 4
-  source := 3005
-  destination := 1917
-  witness := ⟨#[0, 1, 2, 4, 5, 3], #[0, 1, 2, 5, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove55 : CheckedMaskMove where
-  level := 4
-  source := 9133
-  destination := 958
-  witness := ⟨#[2, 0, 4, 1, 3, 5], #[1, 3, 0, 4, 2, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove56 : CheckedMaskMove where
-  level := 4
-  source := 9149
-  destination := 1917
-  witness := ⟨#[1, 0, 4, 2, 5, 3], #[1, 0, 3, 5, 2, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove57 : CheckedMaskMove where
-  level := 4
-  source := 11181
-  destination := 5949
-  witness := ⟨#[1, 0, 3, 2, 5, 4], #[1, 0, 3, 2, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove58 : CheckedMaskMove where
-  level := 4
-  source := 11197
-  destination := 6011
-  witness := ⟨#[0, 1, 3, 4, 5, 2], #[0, 1, 5, 2, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove59 : CheckedMaskMove where
-  level := 4
-  source := 17325
-  destination := 1885
-  witness := ⟨#[3, 0, 4, 2, 1, 5], #[1, 4, 3, 0, 2, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove60 : CheckedMaskMove where
-  level := 4
-  source := 17341
-  destination := 5950
-  witness := ⟨#[0, 2, 1, 5, 3, 4], #[0, 2, 1, 4, 5, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove61 : CheckedMaskMove where
-  level := 4
-  source := 19373
-  destination := 6010
-  witness := ⟨#[0, 2, 1, 5, 4, 3], #[0, 2, 1, 5, 4, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove62 : CheckedMaskMove where
-  level := 4
-  source := 19389
-  destination := 6014
-  witness := ⟨#[0, 2, 1, 5, 4, 3], #[0, 2, 1, 5, 4, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove63 : CheckedMaskMove where
-  level := 4
-  source := 25517
-  destination := 2014
-  witness := ⟨#[3, 0, 5, 1, 2, 4], #[1, 3, 4, 0, 5, 2]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove64 : CheckedMaskMove where
-  level := 4
-  source := 25533
-  destination := 6014
-  witness := ⟨#[2, 0, 5, 1, 4, 3], #[1, 3, 0, 5, 4, 2]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove65 : CheckedMaskMove where
-  level := 4
-  source := 27565
-  destination := 7101
-  witness := ⟨#[3, 0, 5, 2, 4, 1], #[1, 5, 3, 0, 4, 2]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove66 : CheckedMaskMove where
-  level := 4
-  source := 27581
-  destination := 7103
-  witness := ⟨#[1, 2, 3, 4, 5, 0], #[5, 0, 1, 2, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove67 : CheckedMaskMove where
-  level := 4
-  source := 701
-  destination := 701
-  witness := ⟨#[0, 1, 2, 3, 4, 5], #[0, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove68 : CheckedMaskMove where
-  level := 4
-  source := 2749
-  destination := 958
-  witness := ⟨#[0, 2, 1, 4, 3, 5], #[0, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove69 : CheckedMaskMove where
-  level := 4
-  source := 8893
-  destination := 1883
-  witness := ⟨#[0, 1, 3, 2, 5, 4], #[0, 1, 3, 2, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove70 : CheckedMaskMove where
-  level := 4
-  source := 10941
-  destination := 5949
-  witness := ⟨#[0, 1, 2, 3, 5, 4], #[0, 1, 2, 3, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove71 : CheckedMaskMove where
-  level := 4
-  source := 17085
-  destination := 1885
-  witness := ⟨#[0, 3, 2, 4, 1, 5], #[0, 4, 2, 1, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove72 : CheckedMaskMove where
-  level := 4
-  source := 19133
-  destination := 2014
-  witness := ⟨#[0, 3, 1, 5, 2, 4], #[0, 2, 4, 1, 5, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove73 : CheckedMaskMove where
-  level := 4
-  source := 25277
-  destination := 6010
-  witness := ⟨#[2, 0, 5, 1, 4, 3], #[1, 3, 0, 5, 4, 2]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove74 : CheckedMaskMove where
-  level := 4
-  source := 27325
-  destination := 7101
-  witness := ⟨#[0, 3, 2, 5, 4, 1], #[0, 5, 2, 1, 4, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove75 : CheckedMaskMove where
-  level := 4
-  source := 8877
-  destination := 762
-  witness := ⟨#[2, 1, 4, 0, 3, 5], #[3, 1, 0, 4, 2, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove76 : CheckedMaskMove where
-  level := 4
-  source := 10925
-  destination := 5941
-  witness := ⟨#[0, 1, 2, 3, 5, 4], #[0, 1, 2, 3, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove77 : CheckedMaskMove where
-  level := 4
-  source := 25261
-  destination := 1916
-  witness := ⟨#[3, 1, 5, 0, 2, 4], #[3, 1, 4, 0, 5, 2]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove78 : CheckedMaskMove where
-  level := 4
-  source := 27309
-  destination := 7100
-  witness := ⟨#[0, 3, 2, 5, 4, 1], #[0, 5, 2, 1, 4, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove79 : CheckedMaskMove where
-  level := 4
-  source := 2733
-  destination := 762
-  witness := ⟨#[1, 2, 0, 4, 3, 5], #[2, 0, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove80 : CheckedMaskMove where
-  level := 4
-  source := 19117
-  destination := 1916
-  witness := ⟨#[1, 3, 0, 5, 2, 4], #[2, 0, 4, 1, 5, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove81 : CheckedMaskMove where
-  level := 4
-  source := 17069
-  destination := 1749
-  witness := ⟨#[1, 3, 2, 4, 0, 5], #[4, 0, 2, 1, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove82 : CheckedMaskMove where
-  level := 5
-  source := 2429
-  destination := 2429
-  witness := ⟨#[0, 1, 2, 3, 4, 5, 6], #[0, 1, 2, 3, 4, 5, 6]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove83 : CheckedMaskMove where
-  level := 5
-  source := 3453
-  destination := 2941
-  witness := ⟨#[0, 1, 2, 3, 4, 6, 5], #[0, 1, 2, 3, 4, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove84 : CheckedMaskMove where
-  level := 5
-  source := 18813
-  destination := 2942
-  witness := ⟨#[0, 2, 1, 4, 3, 6, 5], #[0, 2, 1, 4, 3, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove85 : CheckedMaskMove where
-  level := 5
-  source := 19837
-  destination := 6909
-  witness := ⟨#[0, 1, 2, 4, 5, 6, 3], #[0, 1, 2, 6, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove86 : CheckedMaskMove where
-  level := 5
-  source := 133501
-  destination := 6843
-  witness := ⟨#[0, 1, 3, 2, 5, 6, 4], #[0, 1, 3, 2, 6, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove87 : CheckedMaskMove where
-  level := 5
-  source := 134525
-  destination := 7095
-  witness := ⟨#[0, 1, 4, 2, 5, 6, 3], #[0, 1, 3, 6, 2, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove88 : CheckedMaskMove where
-  level := 5
-  source := 149885
-  destination := 39549
-  witness := ⟨#[0, 1, 2, 3, 5, 6, 4], #[0, 1, 2, 3, 6, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove89 : CheckedMaskMove where
-  level := 5
-  source := 150909
-  destination := 39675
-  witness := ⟨#[0, 1, 3, 4, 5, 6, 2], #[0, 1, 6, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove90 : CheckedMaskMove where
-  level := 5
-  source := 526717
-  destination := 6845
-  witness := ⟨#[0, 3, 2, 4, 1, 6, 5], #[0, 4, 2, 1, 3, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove91 : CheckedMaskMove where
-  level := 5
-  source := 527741
-  destination := 39550
-  witness := ⟨#[0, 2, 1, 5, 3, 6, 4], #[0, 2, 1, 4, 6, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove92 : CheckedMaskMove where
-  level := 5
-  source := 543101
-  destination := 7102
-  witness := ⟨#[0, 3, 1, 5, 2, 6, 4], #[0, 2, 4, 1, 6, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove93 : CheckedMaskMove where
-  level := 5
-  source := 544125
-  destination := 39678
-  witness := ⟨#[0, 2, 1, 5, 4, 6, 3], #[0, 2, 1, 6, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove94 : CheckedMaskMove where
-  level := 5
-  source := 657789
-  destination := 43823
-  witness := ⟨#[0, 1, 5, 2, 4, 6, 3], #[0, 1, 3, 6, 4, 2, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove95 : CheckedMaskMove where
-  level := 5
-  source := 658813
-  destination := 43895
-  witness := ⟨#[0, 1, 4, 3, 5, 6, 2], #[0, 1, 6, 3, 2, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove96 : CheckedMaskMove where
-  level := 5
-  source := 674173
-  destination := 43901
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove97 : CheckedMaskMove where
-  level := 5
-  source := 675197
-  destination := 44027
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove98 : CheckedMaskMove where
-  level := 5
-  source := 1051005
-  destination := 42109
-  witness := ⟨#[0, 1, 2, 5, 6, 3, 4], #[0, 1, 2, 5, 6, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove99 : CheckedMaskMove where
-  level := 5
-  source := 1052029
-  destination := 42235
-  witness := ⟨#[0, 1, 3, 4, 6, 5, 2], #[0, 1, 6, 2, 3, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove100 : CheckedMaskMove where
-  level := 5
-  source := 1067389
-  destination := 42238
-  witness := ⟨#[0, 2, 1, 6, 5, 4, 3], #[0, 2, 1, 6, 5, 4, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove101 : CheckedMaskMove where
-  level := 5
-  source := 1068413
-  destination := 44283
-  witness := ⟨#[0, 1, 3, 4, 6, 5, 2], #[0, 1, 6, 2, 3, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove102 : CheckedMaskMove where
-  level := 5
-  source := 1182077
-  destination := 44343
-  witness := ⟨#[0, 1, 4, 3, 6, 5, 2], #[0, 1, 6, 3, 2, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove103 : CheckedMaskMove where
-  level := 5
-  source := 1183101
-  destination := 44407
-  witness := ⟨#[0, 1, 4, 3, 6, 5, 2], #[0, 1, 6, 3, 2, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove104 : CheckedMaskMove where
-  level := 5
-  source := 1198461
-  destination := 44475
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove105 : CheckedMaskMove where
-  level := 5
-  source := 1199485
-  destination := 44539
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove106 : CheckedMaskMove where
-  level := 5
-  source := 1575293
-  destination := 44349
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove107 : CheckedMaskMove where
-  level := 5
-  source := 1576317
-  destination := 44477
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove108 : CheckedMaskMove where
-  level := 5
-  source := 1591677
-  destination := 44413
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove109 : CheckedMaskMove where
-  level := 5
-  source := 1592701
-  destination := 44541
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove110 : CheckedMaskMove where
-  level := 5
-  source := 1706365
-  destination := 44859
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove111 : CheckedMaskMove where
-  level := 5
-  source := 1707389
-  destination := 44923
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove112 : CheckedMaskMove where
-  level := 5
-  source := 1722749
-  destination := 44925
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove113 : CheckedMaskMove where
-  level := 5
-  source := 1723773
-  destination := 44927
-  witness := ⟨#[1, 2, 3, 4, 5, 6, 0], #[6, 0, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove114 : CheckedMaskMove where
-  level := 5
-  source := 3421
-  destination := 2925
-  witness := ⟨#[0, 1, 2, 3, 4, 6, 5], #[0, 1, 2, 3, 4, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove115 : CheckedMaskMove where
-  level := 5
-  source := 19805
-  destination := 6905
-  witness := ⟨#[0, 1, 2, 4, 5, 6, 3], #[0, 1, 2, 6, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove116 : CheckedMaskMove where
-  level := 5
-  source := 134493
-  destination := 7091
-  witness := ⟨#[0, 1, 3, 2, 5, 6, 4], #[0, 1, 3, 2, 6, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove117 : CheckedMaskMove where
-  level := 5
-  source := 150877
-  destination := 39673
-  witness := ⟨#[0, 1, 2, 4, 5, 6, 3], #[0, 1, 2, 6, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove118 : CheckedMaskMove where
-  level := 5
-  source := 527709
-  destination := 39542
-  witness := ⟨#[0, 2, 1, 5, 3, 6, 4], #[0, 2, 1, 4, 6, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove119 : CheckedMaskMove where
-  level := 5
-  source := 544093
-  destination := 39674
-  witness := ⟨#[0, 2, 1, 5, 4, 6, 3], #[0, 2, 1, 6, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove120 : CheckedMaskMove where
-  level := 5
-  source := 658781
-  destination := 43893
-  witness := ⟨#[0, 1, 4, 3, 5, 6, 2], #[0, 1, 6, 3, 2, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove121 : CheckedMaskMove where
-  level := 5
-  source := 675165
-  destination := 44026
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove122 : CheckedMaskMove where
-  level := 5
-  source := 1051997
-  destination := 42233
-  witness := ⟨#[0, 1, 2, 5, 6, 4, 3], #[0, 1, 2, 6, 5, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove123 : CheckedMaskMove where
-  level := 5
-  source := 1068381
-  destination := 44281
-  witness := ⟨#[0, 1, 2, 5, 6, 4, 3], #[0, 1, 2, 6, 5, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove124 : CheckedMaskMove where
-  level := 5
-  source := 1183069
-  destination := 44405
-  witness := ⟨#[0, 1, 4, 3, 6, 5, 2], #[0, 1, 6, 3, 2, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove125 : CheckedMaskMove where
-  level := 5
-  source := 1199453
-  destination := 44538
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove126 : CheckedMaskMove where
-  level := 5
-  source := 1576285
-  destination := 44476
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove127 : CheckedMaskMove where
-  level := 5
-  source := 1592669
-  destination := 44540
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove128 : CheckedMaskMove where
-  level := 5
-  source := 1707357
-  destination := 44922
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove129 : CheckedMaskMove where
-  level := 5
-  source := 1723741
-  destination := 44926
-  witness := ⟨#[1, 2, 3, 4, 5, 6, 0], #[6, 0, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove130 : CheckedMaskMove where
-  level := 5
-  source := 18781
-  destination := 2926
-  witness := ⟨#[0, 2, 1, 4, 3, 6, 5], #[0, 2, 1, 4, 3, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove131 : CheckedMaskMove where
-  level := 5
-  source := 149853
-  destination := 39541
-  witness := ⟨#[0, 1, 2, 3, 5, 6, 4], #[0, 1, 2, 3, 6, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove132 : CheckedMaskMove where
-  level := 5
-  source := 543069
-  destination := 7094
-  witness := ⟨#[0, 3, 1, 5, 2, 6, 4], #[0, 2, 4, 1, 6, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove133 : CheckedMaskMove where
-  level := 5
-  source := 674141
-  destination := 43900
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove134 : CheckedMaskMove where
-  level := 5
-  source := 1067357
-  destination := 42234
-  witness := ⟨#[0, 2, 1, 6, 5, 4, 3], #[0, 2, 1, 6, 5, 4, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove135 : CheckedMaskMove where
-  level := 5
-  source := 1198429
-  destination := 44474
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove136 : CheckedMaskMove where
-  level := 5
-  source := 1591645
-  destination := 44412
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove137 : CheckedMaskMove where
-  level := 5
-  source := 1722717
-  destination := 44924
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove138 : CheckedMaskMove where
-  level := 5
-  source := 133469
-  destination := 6827
-  witness := ⟨#[0, 2, 3, 1, 4, 6, 5], #[0, 3, 1, 2, 4, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove139 : CheckedMaskMove where
-  level := 5
-  source := 657757
-  destination := 43815
-  witness := ⟨#[0, 2, 5, 1, 3, 6, 4], #[0, 3, 1, 4, 6, 2, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove140 : CheckedMaskMove where
-  level := 5
-  source := 1182045
-  destination := 44341
-  witness := ⟨#[0, 1, 4, 3, 6, 5, 2], #[0, 1, 6, 3, 2, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove141 : CheckedMaskMove where
-  level := 5
-  source := 1706333
-  destination := 44858
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove142 : CheckedMaskMove where
-  level := 5
-  source := 526685
-  destination := 6829
-  witness := ⟨#[0, 3, 2, 4, 1, 6, 5], #[0, 4, 2, 1, 3, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove143 : CheckedMaskMove where
-  level := 5
-  source := 1575261
-  destination := 44348
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove144 : CheckedMaskMove where
-  level := 5
-  source := 1050973
-  destination := 42101
-  witness := ⟨#[0, 1, 2, 5, 6, 3, 4], #[0, 1, 2, 5, 6, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
+noncomputable def maskMove0 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1081
+
+noncomputable def maskMove1 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1090
+
+noncomputable def maskMove2 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1022
+
+noncomputable def maskMove3 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1052
+
+noncomputable def maskMove4 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1023
+
+noncomputable def maskMove5 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1067
+
+noncomputable def maskMove6 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1024
+
+noncomputable def maskMove7 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1053
+
+noncomputable def maskMove8 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1025
+
+noncomputable def maskMove9 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1075
+
+noncomputable def maskMove10 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1030
+
+noncomputable def maskMove11 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1056
+
+noncomputable def maskMove12 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1031
+
+noncomputable def maskMove13 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1069
+
+noncomputable def maskMove14 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1032
+
+noncomputable def maskMove15 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1057
+
+noncomputable def maskMove16 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1033
+
+noncomputable def maskMove17 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1076
+
+noncomputable def maskMove18 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1038
+
+noncomputable def maskMove19 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1100
+
+noncomputable def maskMove20 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1039
+
+noncomputable def maskMove21 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1071
+
+noncomputable def maskMove22 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1040
+
+noncomputable def maskMove23 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1061
+
+noncomputable def maskMove24 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1041
+
+noncomputable def maskMove25 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1077
+
+noncomputable def maskMove26 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1046
+
+noncomputable def maskMove27 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1064
+
+noncomputable def maskMove28 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1047
+
+noncomputable def maskMove29 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1073
+
+noncomputable def maskMove30 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1048
+
+noncomputable def maskMove31 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1065
+
+noncomputable def maskMove32 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1049
+
+noncomputable def maskMove33 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1112
+
+noncomputable def maskMove34 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1080
+
+noncomputable def maskMove35 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1034
+
+noncomputable def maskMove36 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1105
+
+noncomputable def maskMove37 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1035
+
+noncomputable def maskMove38 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1106
+
+noncomputable def maskMove39 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1036
+
+noncomputable def maskMove40 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1086
+
+noncomputable def maskMove41 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1037
+
+noncomputable def maskMove42 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1091
+
+noncomputable def maskMove43 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1042
+
+noncomputable def maskMove44 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1062
+
+noncomputable def maskMove45 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1043
+
+noncomputable def maskMove46 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1089
+
+noncomputable def maskMove47 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1044
+
+noncomputable def maskMove48 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1063
+
+noncomputable def maskMove49 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1045
+
+noncomputable def maskMove50 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0000
+
+noncomputable def maskMove51 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0029
+
+noncomputable def maskMove52 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0026
+
+noncomputable def maskMove53 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0030
+
+noncomputable def maskMove54 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0028
+
+noncomputable def maskMove55 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0003
+
+noncomputable def maskMove56 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0004
+
+noncomputable def maskMove57 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0007
+
+noncomputable def maskMove58 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0008
+
+noncomputable def maskMove59 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0019
+
+noncomputable def maskMove60 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0020
+
+noncomputable def maskMove61 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0023
+
+noncomputable def maskMove62 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0024
+
+noncomputable def maskMove63 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0011
+
+noncomputable def maskMove64 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0012
+
+noncomputable def maskMove65 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0015
+
+noncomputable def maskMove66 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0016
+
+noncomputable def maskMove67 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0025
+
+noncomputable def maskMove68 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0027
+
+noncomputable def maskMove69 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1154
+
+noncomputable def maskMove70 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0006
+
+noncomputable def maskMove71 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0018
+
+noncomputable def maskMove72 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0022
+
+noncomputable def maskMove73 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0045
+
+noncomputable def maskMove74 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0014
+
+noncomputable def maskMove75 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0001
+
+noncomputable def maskMove76 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0005
+
+noncomputable def maskMove77 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0009
+
+noncomputable def maskMove78 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1155
+
+noncomputable def maskMove79 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0032
+
+noncomputable def maskMove80 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0021
+
+noncomputable def maskMove81 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0017
+
+noncomputable def maskMove82 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0301
+
+noncomputable def maskMove83 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0302
+
+noncomputable def maskMove84 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0303
+
+noncomputable def maskMove85 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0304
+
+noncomputable def maskMove86 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1107
+
+noncomputable def maskMove87 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0306
+
+noncomputable def maskMove88 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0307
+
+noncomputable def maskMove89 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0308
+
+noncomputable def maskMove90 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0309
+
+noncomputable def maskMove91 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0310
+
+noncomputable def maskMove92 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0311
+
+noncomputable def maskMove93 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0312
+
+noncomputable def maskMove94 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0313
+
+noncomputable def maskMove95 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0314
+
+noncomputable def maskMove96 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0315
+
+noncomputable def maskMove97 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0316
+
+noncomputable def maskMove98 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0317
+
+noncomputable def maskMove99 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0318
+
+noncomputable def maskMove100 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0319
+
+noncomputable def maskMove101 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0320
+
+noncomputable def maskMove102 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0321
+
+noncomputable def maskMove103 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0322
+
+noncomputable def maskMove104 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0323
+
+noncomputable def maskMove105 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0324
+
+noncomputable def maskMove106 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0325
+
+noncomputable def maskMove107 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0326
+
+noncomputable def maskMove108 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0327
+
+noncomputable def maskMove109 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0328
+
+noncomputable def maskMove110 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0329
+
+noncomputable def maskMove111 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0330
+
+noncomputable def maskMove112 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0331
+
+noncomputable def maskMove113 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0332
+
+noncomputable def maskMove114 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0365
+
+noncomputable def maskMove115 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0334
+
+noncomputable def maskMove116 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0335
+
+noncomputable def maskMove117 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0336
+
+noncomputable def maskMove118 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0337
+
+noncomputable def maskMove119 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0338
+
+noncomputable def maskMove120 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0339
+
+noncomputable def maskMove121 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0340
+
+noncomputable def maskMove122 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0366
+
+noncomputable def maskMove123 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0342
+
+noncomputable def maskMove124 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1108
+
+noncomputable def maskMove125 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0344
+
+noncomputable def maskMove126 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0345
+
+noncomputable def maskMove127 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0346
+
+noncomputable def maskMove128 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0347
+
+noncomputable def maskMove129 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0348
+
+noncomputable def maskMove130 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0349
+
+noncomputable def maskMove131 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0350
+
+noncomputable def maskMove132 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0351
+
+noncomputable def maskMove133 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1109
+
+noncomputable def maskMove134 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0353
+
+noncomputable def maskMove135 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0354
+
+noncomputable def maskMove136 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1110
+
+noncomputable def maskMove137 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0356
+
+noncomputable def maskMove138 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0357
+
+noncomputable def maskMove139 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1111
+
+noncomputable def maskMove140 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0359
+
+noncomputable def maskMove141 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0360
+
+noncomputable def maskMove142 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0361
+
+noncomputable def maskMove143 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1112
+
+noncomputable def maskMove144 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0363
 
 noncomputable def pattern0 : Pattern :=
-  replayPatternAt 4 ⟨700, (1, 4), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨700, (1, 4), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05485 (by decide +kernel))
 
 noncomputable def row0 : WeightedRow := ⟨mkRat (-4265753) 16777216, #[(⟨6, 700, 7, 9, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 700, 7, 9, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨7, 6825, 3, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6841, 7, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39540, 9, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39548, 9, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7090, 9, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7094, 9, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39672, 9, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42218, 3, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43821, 9, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43892, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 43894, 9, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44024, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44025, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44340, 5, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44342, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44472, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44473, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44404, 5, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44406, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44536, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44537, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44856, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44857, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44859, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44862, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44863, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -3609,6 +1535,7 @@ theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
 
 theorem witnessOK0 :
     degreeRowCachedMasksOK pattern0 sizeOK0 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00700.vertex3 witnesses0 row0 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3618,8 +1545,8 @@ theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK0)
 
 noncomputable def pattern1 : Pattern :=
-  replayPatternAt 4 ⟨700, (1, 4), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨700, (1, 4), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05485 (by decide +kernel))
 
 noncomputable def row1 : WeightedRow := ⟨mkRat (-7953615) 33554432, #[(⟨6, 700, 7, 9, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 700, 7, 9, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨7, 42100, 10, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42108, 10, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42232, 5, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 42234, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44280, 10, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44281, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44340, 5, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44342, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44404, 5, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44406, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44472, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44473, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44536, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44537, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44856, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44857, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44859, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44862, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44863, 13, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -3629,6 +1556,7 @@ theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
 
 theorem witnessOK1 :
     degreeRowCachedMasksOK pattern1 sizeOK1 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00700.vertex5 witnesses1 row1 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3638,8 +1566,8 @@ theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK1)
 
 noncomputable def pattern2 : Pattern :=
-  replayPatternAt 3 ⟨221, (0, 1), (0, 1), #[0, 1, 0, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨221, (0, 1), (0, 1), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02559 (by decide +kernel))
 
 noncomputable def row2 : WeightedRow := ⟨mkRat (-2300335) 67108864, #[(⟨5, 221, 0, 0, #[0, 1, 0, 0, 0]⟩, 1), (⟨5, 221, 0, 0, #[0, 2, 0, 0, 0]⟩, -1), (⟨6, 701, 0, 0, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 957, 0, 0, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 958, 1, 1, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 0, 0, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 0, 0, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 0, 0, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 5949, 0, 0, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6011, 0, 0, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1885, 2, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 5950, 1, 1, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 2014, 2, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6014, 1, 1, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6010, 1, 1, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6014, 1, 1, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 7101, 2, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7103, 5, 5, #[0, 0, 1, 0, 0, 0]⟩, -1)]⟩
 
@@ -3649,6 +1577,7 @@ theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
 
 theorem witnessOK2 :
     degreeRowCachedMasksOK pattern2 sizeOK2 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex1 witnesses2 row2 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3658,8 +1587,8 @@ theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK2)
 
 noncomputable def pattern3 : Pattern :=
-  replayPatternAt 3 ⟨221, (0, 1), (0, 1), #[0, 1, 0, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨221, (0, 1), (0, 1), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02559 (by decide +kernel))
 
 noncomputable def row3 : WeightedRow := ⟨mkRat (-1868533) 67108864, #[(⟨5, 221, 0, 0, #[0, 1, 0, 0, 0]⟩, 1), (⟨5, 221, 0, 0, #[1, 1, 0, 0, 0]⟩, -1), (⟨6, 701, 0, 0, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 957, 0, 0, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 0, 0, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 0, 0, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 958, 1, 1, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1917, 0, 0, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 5949, 0, 0, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6011, 0, 0, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1885, 2, 2, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 5950, 1, 1, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6010, 1, 1, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6014, 1, 1, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 2014, 2, 2, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6014, 1, 1, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 7101, 2, 2, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7103, 5, 5, #[0, 0, 1, 0, 0, 0]⟩, -1)]⟩
 
@@ -3669,6 +1598,7 @@ theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
 
 theorem witnessOK3 :
     degreeRowCachedMasksOK pattern3 sizeOK3 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex0 witnesses3 row3 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3678,8 +1608,8 @@ theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK3)
 
 noncomputable def pattern4 : Pattern :=
-  replayPatternAt 3 ⟨221, (0, 1), (0, 1), #[0, 1, 0, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨221, (0, 1), (0, 1), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02559 (by decide +kernel))
 
 noncomputable def row4 : WeightedRow := ⟨mkRat (27997) 33554432, #[(⟨5, 221, 0, 0, #[0, 1, 0, 0, 0]⟩, 1), (⟨5, 221, 0, 0, #[0, 1, 0, 1, 0]⟩, -1), (⟨6, 762, 5, 5, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 958, 1, 1, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 0, 0, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 0, 0, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 5941, 0, 0, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 5949, 0, 0, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 5949, 0, 0, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6011, 0, 0, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 6, 6, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 2014, 2, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6010, 1, 1, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6014, 1, 1, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7100, 2, 2, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7101, 2, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7101, 2, 2, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7103, 5, 5, #[0, 0, 1, 0, 0, 0]⟩, -1)]⟩
 
@@ -3689,6 +1619,7 @@ theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
 
 theorem witnessOK4 :
     degreeRowCachedMasksOK pattern4 sizeOK4 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex3 witnesses4 row4 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3698,8 +1629,8 @@ theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK4)
 
 noncomputable def pattern5 : Pattern :=
-  replayPatternAt 3 ⟨221, (0, 1), (0, 1), #[0, 1, 0, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨221, (0, 1), (0, 1), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02559 (by decide +kernel))
 
 noncomputable def row5 : WeightedRow := ⟨mkRat (-2628139) 67108864, #[(⟨5, 221, 0, 0, #[0, 1, 0, 0, 0]⟩, 1), (⟨5, 221, 0, 0, #[0, 1, 1, 0, 0]⟩, -1), (⟨6, 762, 5, 5, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1883, 0, 0, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 958, 1, 1, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1917, 0, 0, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 5941, 0, 0, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 5949, 0, 0, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 5949, 0, 0, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6011, 0, 0, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 6, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6010, 1, 1, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 2014, 2, 2, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6014, 1, 1, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 7100, 2, 2, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7101, 2, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7101, 2, 2, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7103, 5, 5, #[0, 0, 1, 0, 0, 0]⟩, -1)]⟩
 
@@ -3709,6 +1640,7 @@ theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
 
 theorem witnessOK5 :
     degreeRowCachedMasksOK pattern5 sizeOK5 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex2 witnesses5 row5 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3718,8 +1650,8 @@ theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK5)
 
 noncomputable def pattern6 : Pattern :=
-  replayPatternAt 3 ⟨221, (0, 1), (0, 1), #[0, 1, 0, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨221, (0, 1), (0, 1), #[0, 1, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02559 (by decide +kernel))
 
 noncomputable def row6 : WeightedRow := ⟨mkRat (-235047) 33554432, #[(⟨5, 221, 0, 0, #[0, 1, 0, 0, 0]⟩, 1), (⟨5, 221, 0, 0, #[0, 1, 0, 0, 1]⟩, -1), (⟨6, 1749, 6, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 1885, 2, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1885, 2, 2, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 5950, 1, 1, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1916, 6, 6, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 2014, 2, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6010, 1, 1, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6014, 1, 1, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 6, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6010, 1, 1, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 2014, 2, 2, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6014, 1, 1, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 7100, 2, 2, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7101, 2, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7101, 2, 2, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7103, 5, 5, #[0, 0, 1, 0, 0, 0]⟩, -1)]⟩
 
@@ -3729,6 +1661,7 @@ theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
 
 theorem witnessOK6 :
     degreeRowCachedMasksOK pattern6 sizeOK6 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex4 witnesses6 row6 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3738,8 +1671,8 @@ theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK6)
 
 noncomputable def pattern7 : Pattern :=
-  replayPatternAt 4 ⟨701, (0, 1), (0, 1), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨701, (0, 1), (0, 1), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05490 (by decide +kernel))
 
 noncomputable def row7 : WeightedRow := ⟨mkRat (1689259) 67108864, #[(⟨6, 701, 0, 0, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 701, 0, 0, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2429, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2941, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2942, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6909, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6843, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7095, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39549, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39675, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6845, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39550, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7102, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39678, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43823, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43895, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43901, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42109, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42235, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42238, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44283, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44343, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44407, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44475, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44539, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44349, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44413, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44541, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44925, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44927, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -3749,6 +1682,7 @@ theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
 
 theorem witnessOK7 :
     degreeRowCachedMasksOK pattern7 sizeOK7 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00701.vertex0 witnesses7 row7 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3758,8 +1692,8 @@ theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK7)
 
 noncomputable def pattern8 : Pattern :=
-  replayPatternAt 4 ⟨701, (0, 1), (0, 1), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨701, (0, 1), (0, 1), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05490 (by decide +kernel))
 
 noncomputable def row8 : WeightedRow := ⟨mkRat (496643) 67108864, #[(⟨6, 701, 0, 0, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 701, 0, 0, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨7, 2925, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2941, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6905, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6909, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7091, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7095, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39673, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39675, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39542, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39550, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39678, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43893, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43895, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44026, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42233, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42235, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44281, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44283, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44405, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44407, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44538, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44539, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44476, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44540, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44541, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44922, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44926, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44927, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -3769,6 +1703,7 @@ theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
 
 theorem witnessOK8 :
     degreeRowCachedMasksOK pattern8 sizeOK8 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00701.vertex1 witnesses8 row8 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3778,8 +1713,8 @@ theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK8)
 
 noncomputable def pattern9 : Pattern :=
-  replayPatternAt 4 ⟨701, (0, 1), (0, 1), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨701, (0, 1), (0, 1), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05490 (by decide +kernel))
 
 noncomputable def row9 : WeightedRow := ⟨mkRat (-143983) 33554432, #[(⟨6, 701, 0, 0, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 701, 0, 0, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨7, 2926, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2942, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6905, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6909, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39541, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39549, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39673, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39675, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7094, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7102, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39678, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43900, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43901, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44026, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42234, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42238, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44281, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44283, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44474, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44475, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44538, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44539, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44412, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44413, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44540, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44541, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44924, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44925, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44926, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44927, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -3789,6 +1724,7 @@ theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
 
 theorem witnessOK9 :
     degreeRowCachedMasksOK pattern9 sizeOK9 2 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00701.vertex2 witnesses9 row9 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3798,8 +1734,8 @@ theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK9)
 
 noncomputable def pattern10 : Pattern :=
-  replayPatternAt 4 ⟨701, (0, 1), (0, 1), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨701, (0, 1), (0, 1), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05490 (by decide +kernel))
 
 noncomputable def row10 : WeightedRow := ⟨mkRat (-1504549) 67108864, #[(⟨6, 701, 0, 0, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 701, 0, 0, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨7, 6827, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6843, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7091, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7095, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39541, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39549, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39673, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39675, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43815, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43823, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43893, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43895, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43900, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43901, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44026, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44341, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44343, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44405, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44407, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44474, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44475, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44538, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44539, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44922, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44924, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44925, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44926, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44927, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -3809,6 +1745,7 @@ theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
 
 theorem witnessOK10 :
     degreeRowCachedMasksOK pattern10 sizeOK10 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00701.vertex3 witnesses10 row10 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3818,8 +1755,8 @@ theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK10)
 
 noncomputable def pattern11 : Pattern :=
-  replayPatternAt 4 ⟨701, (0, 1), (0, 1), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨701, (0, 1), (0, 1), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05490 (by decide +kernel))
 
 noncomputable def row11 : WeightedRow := ⟨mkRat (681175) 67108864, #[(⟨6, 701, 0, 0, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 701, 0, 0, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨7, 6829, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6845, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39542, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39550, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7094, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7102, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39678, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43815, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43823, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43893, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43895, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43900, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43901, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44026, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44348, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44349, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44476, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44412, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44413, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44540, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44541, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44922, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44924, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44925, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44926, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44927, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -3829,6 +1766,7 @@ theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
 
 theorem witnessOK11 :
     degreeRowCachedMasksOK pattern11 sizeOK11 4 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00701.vertex4 witnesses11 row11 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3838,8 +1776,8 @@ theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK11)
 
 noncomputable def pattern12 : Pattern :=
-  replayPatternAt 4 ⟨701, (0, 1), (0, 1), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨701, (0, 1), (0, 1), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05490 (by decide +kernel))
 
 noncomputable def row12 : WeightedRow := ⟨mkRat (-70941) 16777216, #[(⟨6, 701, 0, 0, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 701, 0, 0, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨7, 42101, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42109, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42233, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42235, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42234, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42238, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44281, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44283, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44341, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44343, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44405, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44407, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44474, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44475, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44538, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44539, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44348, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44349, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44476, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44412, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44413, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44540, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44541, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44922, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44924, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44925, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44926, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44927, 6, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -3849,6 +1787,7 @@ theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
 
 theorem witnessOK12 :
     degreeRowCachedMasksOK pattern12 sizeOK12 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00701.vertex5 witnesses12 row12 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3858,8 +1797,8 @@ theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK12)
 
 noncomputable def pattern13 : Pattern :=
-  replayPatternAt 3 ⟨221, (0, 1), (0, 3), #[1, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨221, (0, 1), (0, 3), #[1, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02580 (by decide +kernel))
 
 noncomputable def row13 : WeightedRow := ⟨mkRat (-426811) 16777216, #[(⟨5, 221, 0, 2, #[1, 0, 0, 0, 0]⟩, 1), (⟨5, 221, 0, 2, #[2, 0, 0, 0, 0]⟩, -1), (⟨6, 701, 0, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 957, 0, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 958, 1, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 0, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 0, 1, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 0, 5, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 5949, 0, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6011, 0, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1885, 2, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 5950, 1, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 2014, 2, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6014, 1, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6010, 1, 5, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6014, 1, 5, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 7101, 2, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7103, 5, 7, #[0, 1, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -3869,6 +1808,7 @@ theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
 
 theorem witnessOK13 :
     degreeRowCachedMasksOK pattern13 sizeOK13 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex0 witnesses13 row13 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3878,8 +1818,8 @@ theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK13)
 
 noncomputable def pattern14 : Pattern :=
-  replayPatternAt 3 ⟨221, (0, 1), (0, 3), #[1, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨221, (0, 1), (0, 3), #[1, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02580 (by decide +kernel))
 
 noncomputable def row14 : WeightedRow := ⟨mkRat (2625) 16777216, #[(⟨5, 221, 0, 2, #[1, 0, 0, 0, 0]⟩, 1), (⟨5, 221, 0, 2, #[1, 1, 0, 0, 0]⟩, -1), (⟨6, 701, 0, 5, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 957, 0, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 0, 6, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 0, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 958, 1, 5, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1917, 0, 5, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 5949, 0, 5, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6011, 0, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1885, 2, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 5950, 1, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6010, 1, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6014, 1, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 2014, 2, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6014, 1, 5, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 7101, 2, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7103, 5, 7, #[0, 1, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -3889,6 +1829,7 @@ theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
 
 theorem witnessOK14 :
     degreeRowCachedMasksOK pattern14 sizeOK14 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex1 witnesses14 row14 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3898,8 +1839,8 @@ theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK14)
 
 noncomputable def pattern15 : Pattern :=
-  replayPatternAt 3 ⟨221, (0, 1), (0, 3), #[1, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨221, (0, 1), (0, 3), #[1, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02580 (by decide +kernel))
 
 noncomputable def row15 : WeightedRow := ⟨mkRat (-966145) 33554432, #[(⟨5, 221, 0, 2, #[1, 0, 0, 0, 0]⟩, 1), (⟨5, 221, 0, 2, #[1, 0, 1, 0, 0]⟩, -1), (⟨6, 762, 5, 7, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 958, 1, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 0, 6, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 0, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 5941, 0, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 5949, 0, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 5949, 0, 5, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6011, 0, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 6, 8, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 2014, 2, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6010, 1, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6014, 1, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7100, 2, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7101, 2, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7101, 2, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7103, 5, 7, #[0, 1, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -3909,6 +1850,7 @@ theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
 
 theorem witnessOK15 :
     degreeRowCachedMasksOK pattern15 sizeOK15 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex2 witnesses15 row15 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3957,809 +1899,209 @@ namespace EN.Certificate.ReplayDegreeRows.Rows05808
 set_option maxRecDepth 30000
 set_option maxHeartbeats 20000000
 
-noncomputable def maskMove0 : CheckedMaskMove where
-  level := 3
-  source := 221
-  destination := 221
-  witness := ⟨#[0, 1, 2, 3, 4], #[0, 1, 2, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove1 : CheckedMaskMove where
-  level := 4
-  source := 8877
-  destination := 762
-  witness := ⟨#[2, 1, 4, 0, 3, 5], #[3, 1, 0, 4, 2, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove2 : CheckedMaskMove where
-  level := 4
-  source := 8893
-  destination := 1883
-  witness := ⟨#[0, 1, 3, 2, 5, 4], #[0, 1, 3, 2, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove3 : CheckedMaskMove where
-  level := 4
-  source := 9133
-  destination := 958
-  witness := ⟨#[2, 0, 4, 1, 3, 5], #[1, 3, 0, 4, 2, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove4 : CheckedMaskMove where
-  level := 4
-  source := 9149
-  destination := 1917
-  witness := ⟨#[1, 0, 4, 2, 5, 3], #[1, 0, 3, 5, 2, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove5 : CheckedMaskMove where
-  level := 4
-  source := 10925
-  destination := 5941
-  witness := ⟨#[0, 1, 2, 3, 5, 4], #[0, 1, 2, 3, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove6 : CheckedMaskMove where
-  level := 4
-  source := 10941
-  destination := 5949
-  witness := ⟨#[0, 1, 2, 3, 5, 4], #[0, 1, 2, 3, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove7 : CheckedMaskMove where
-  level := 4
-  source := 11181
-  destination := 5949
-  witness := ⟨#[1, 0, 3, 2, 5, 4], #[1, 0, 3, 2, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove8 : CheckedMaskMove where
-  level := 4
-  source := 11197
-  destination := 6011
-  witness := ⟨#[0, 1, 3, 4, 5, 2], #[0, 1, 5, 2, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove9 : CheckedMaskMove where
-  level := 4
-  source := 25261
-  destination := 1916
-  witness := ⟨#[3, 1, 5, 0, 2, 4], #[3, 1, 4, 0, 5, 2]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove10 : CheckedMaskMove where
-  level := 4
-  source := 25277
-  destination := 6010
-  witness := ⟨#[2, 0, 5, 1, 4, 3], #[1, 3, 0, 5, 4, 2]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove11 : CheckedMaskMove where
-  level := 4
-  source := 25517
-  destination := 2014
-  witness := ⟨#[3, 0, 5, 1, 2, 4], #[1, 3, 4, 0, 5, 2]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove12 : CheckedMaskMove where
-  level := 4
-  source := 25533
-  destination := 6014
-  witness := ⟨#[2, 0, 5, 1, 4, 3], #[1, 3, 0, 5, 4, 2]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove13 : CheckedMaskMove where
-  level := 4
-  source := 27309
-  destination := 7100
-  witness := ⟨#[0, 3, 2, 5, 4, 1], #[0, 5, 2, 1, 4, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove14 : CheckedMaskMove where
-  level := 4
-  source := 27325
-  destination := 7101
-  witness := ⟨#[0, 3, 2, 5, 4, 1], #[0, 5, 2, 1, 4, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove15 : CheckedMaskMove where
-  level := 4
-  source := 27565
-  destination := 7101
-  witness := ⟨#[3, 0, 5, 2, 4, 1], #[1, 5, 3, 0, 4, 2]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove16 : CheckedMaskMove where
-  level := 4
-  source := 27581
-  destination := 7103
-  witness := ⟨#[1, 2, 3, 4, 5, 0], #[5, 0, 1, 2, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove17 : CheckedMaskMove where
-  level := 4
-  source := 17069
-  destination := 1749
-  witness := ⟨#[1, 3, 2, 4, 0, 5], #[4, 0, 2, 1, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove18 : CheckedMaskMove where
-  level := 4
-  source := 17085
-  destination := 1885
-  witness := ⟨#[0, 3, 2, 4, 1, 5], #[0, 4, 2, 1, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove19 : CheckedMaskMove where
-  level := 4
-  source := 17325
-  destination := 1885
-  witness := ⟨#[3, 0, 4, 2, 1, 5], #[1, 4, 3, 0, 2, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove20 : CheckedMaskMove where
-  level := 4
-  source := 17341
-  destination := 5950
-  witness := ⟨#[0, 2, 1, 5, 3, 4], #[0, 2, 1, 4, 5, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove21 : CheckedMaskMove where
-  level := 4
-  source := 19117
-  destination := 1916
-  witness := ⟨#[1, 3, 0, 5, 2, 4], #[2, 0, 4, 1, 5, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove22 : CheckedMaskMove where
-  level := 4
-  source := 19133
-  destination := 2014
-  witness := ⟨#[0, 3, 1, 5, 2, 4], #[0, 2, 4, 1, 5, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove23 : CheckedMaskMove where
-  level := 4
-  source := 19373
-  destination := 6010
-  witness := ⟨#[0, 2, 1, 5, 4, 3], #[0, 2, 1, 5, 4, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove24 : CheckedMaskMove where
-  level := 4
-  source := 19389
-  destination := 6014
-  witness := ⟨#[0, 2, 1, 5, 4, 3], #[0, 2, 1, 5, 4, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove25 : CheckedMaskMove where
-  level := 4
-  source := 701
-  destination := 701
-  witness := ⟨#[0, 1, 2, 3, 4, 5], #[0, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove26 : CheckedMaskMove where
-  level := 5
-  source := 2429
-  destination := 2429
-  witness := ⟨#[0, 1, 2, 3, 4, 5, 6], #[0, 1, 2, 3, 4, 5, 6]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove27 : CheckedMaskMove where
-  level := 5
-  source := 3453
-  destination := 2941
-  witness := ⟨#[0, 1, 2, 3, 4, 6, 5], #[0, 1, 2, 3, 4, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove28 : CheckedMaskMove where
-  level := 5
-  source := 18813
-  destination := 2942
-  witness := ⟨#[0, 2, 1, 4, 3, 6, 5], #[0, 2, 1, 4, 3, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove29 : CheckedMaskMove where
-  level := 5
-  source := 19837
-  destination := 6909
-  witness := ⟨#[0, 1, 2, 4, 5, 6, 3], #[0, 1, 2, 6, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove30 : CheckedMaskMove where
-  level := 5
-  source := 133501
-  destination := 6843
-  witness := ⟨#[0, 1, 3, 2, 5, 6, 4], #[0, 1, 3, 2, 6, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove31 : CheckedMaskMove where
-  level := 5
-  source := 134525
-  destination := 7095
-  witness := ⟨#[0, 1, 4, 2, 5, 6, 3], #[0, 1, 3, 6, 2, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove32 : CheckedMaskMove where
-  level := 5
-  source := 149885
-  destination := 39549
-  witness := ⟨#[0, 1, 2, 3, 5, 6, 4], #[0, 1, 2, 3, 6, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove33 : CheckedMaskMove where
-  level := 5
-  source := 150909
-  destination := 39675
-  witness := ⟨#[0, 1, 3, 4, 5, 6, 2], #[0, 1, 6, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove34 : CheckedMaskMove where
-  level := 5
-  source := 526717
-  destination := 6845
-  witness := ⟨#[0, 3, 2, 4, 1, 6, 5], #[0, 4, 2, 1, 3, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove35 : CheckedMaskMove where
-  level := 5
-  source := 527741
-  destination := 39550
-  witness := ⟨#[0, 2, 1, 5, 3, 6, 4], #[0, 2, 1, 4, 6, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove36 : CheckedMaskMove where
-  level := 5
-  source := 543101
-  destination := 7102
-  witness := ⟨#[0, 3, 1, 5, 2, 6, 4], #[0, 2, 4, 1, 6, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove37 : CheckedMaskMove where
-  level := 5
-  source := 544125
-  destination := 39678
-  witness := ⟨#[0, 2, 1, 5, 4, 6, 3], #[0, 2, 1, 6, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove38 : CheckedMaskMove where
-  level := 5
-  source := 657789
-  destination := 43823
-  witness := ⟨#[0, 1, 5, 2, 4, 6, 3], #[0, 1, 3, 6, 4, 2, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove39 : CheckedMaskMove where
-  level := 5
-  source := 658813
-  destination := 43895
-  witness := ⟨#[0, 1, 4, 3, 5, 6, 2], #[0, 1, 6, 3, 2, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove40 : CheckedMaskMove where
-  level := 5
-  source := 674173
-  destination := 43901
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove41 : CheckedMaskMove where
-  level := 5
-  source := 675197
-  destination := 44027
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove42 : CheckedMaskMove where
-  level := 5
-  source := 1051005
-  destination := 42109
-  witness := ⟨#[0, 1, 2, 5, 6, 3, 4], #[0, 1, 2, 5, 6, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove43 : CheckedMaskMove where
-  level := 5
-  source := 1052029
-  destination := 42235
-  witness := ⟨#[0, 1, 3, 4, 6, 5, 2], #[0, 1, 6, 2, 3, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove44 : CheckedMaskMove where
-  level := 5
-  source := 1067389
-  destination := 42238
-  witness := ⟨#[0, 2, 1, 6, 5, 4, 3], #[0, 2, 1, 6, 5, 4, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove45 : CheckedMaskMove where
-  level := 5
-  source := 1068413
-  destination := 44283
-  witness := ⟨#[0, 1, 3, 4, 6, 5, 2], #[0, 1, 6, 2, 3, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove46 : CheckedMaskMove where
-  level := 5
-  source := 1182077
-  destination := 44343
-  witness := ⟨#[0, 1, 4, 3, 6, 5, 2], #[0, 1, 6, 3, 2, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove47 : CheckedMaskMove where
-  level := 5
-  source := 1183101
-  destination := 44407
-  witness := ⟨#[0, 1, 4, 3, 6, 5, 2], #[0, 1, 6, 3, 2, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove48 : CheckedMaskMove where
-  level := 5
-  source := 1198461
-  destination := 44475
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove49 : CheckedMaskMove where
-  level := 5
-  source := 1199485
-  destination := 44539
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove50 : CheckedMaskMove where
-  level := 5
-  source := 1575293
-  destination := 44349
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove51 : CheckedMaskMove where
-  level := 5
-  source := 1576317
-  destination := 44477
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove52 : CheckedMaskMove where
-  level := 5
-  source := 1591677
-  destination := 44413
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove53 : CheckedMaskMove where
-  level := 5
-  source := 1592701
-  destination := 44541
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove54 : CheckedMaskMove where
-  level := 5
-  source := 1706365
-  destination := 44859
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove55 : CheckedMaskMove where
-  level := 5
-  source := 1707389
-  destination := 44923
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove56 : CheckedMaskMove where
-  level := 5
-  source := 1722749
-  destination := 44925
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove57 : CheckedMaskMove where
-  level := 5
-  source := 1723773
-  destination := 44927
-  witness := ⟨#[1, 2, 3, 4, 5, 6, 0], #[6, 0, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove58 : CheckedMaskMove where
-  level := 5
-  source := 3421
-  destination := 2925
-  witness := ⟨#[0, 1, 2, 3, 4, 6, 5], #[0, 1, 2, 3, 4, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove59 : CheckedMaskMove where
-  level := 5
-  source := 19805
-  destination := 6905
-  witness := ⟨#[0, 1, 2, 4, 5, 6, 3], #[0, 1, 2, 6, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove60 : CheckedMaskMove where
-  level := 5
-  source := 134493
-  destination := 7091
-  witness := ⟨#[0, 1, 3, 2, 5, 6, 4], #[0, 1, 3, 2, 6, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove61 : CheckedMaskMove where
-  level := 5
-  source := 150877
-  destination := 39673
-  witness := ⟨#[0, 1, 2, 4, 5, 6, 3], #[0, 1, 2, 6, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove62 : CheckedMaskMove where
-  level := 5
-  source := 527709
-  destination := 39542
-  witness := ⟨#[0, 2, 1, 5, 3, 6, 4], #[0, 2, 1, 4, 6, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove63 : CheckedMaskMove where
-  level := 5
-  source := 544093
-  destination := 39674
-  witness := ⟨#[0, 2, 1, 5, 4, 6, 3], #[0, 2, 1, 6, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove64 : CheckedMaskMove where
-  level := 5
-  source := 658781
-  destination := 43893
-  witness := ⟨#[0, 1, 4, 3, 5, 6, 2], #[0, 1, 6, 3, 2, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove65 : CheckedMaskMove where
-  level := 5
-  source := 675165
-  destination := 44026
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove66 : CheckedMaskMove where
-  level := 5
-  source := 1051997
-  destination := 42233
-  witness := ⟨#[0, 1, 3, 4, 6, 5, 2], #[0, 1, 6, 2, 3, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove67 : CheckedMaskMove where
-  level := 5
-  source := 1068381
-  destination := 44281
-  witness := ⟨#[0, 1, 3, 4, 6, 5, 2], #[0, 1, 6, 2, 3, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove68 : CheckedMaskMove where
-  level := 5
-  source := 1183069
-  destination := 44405
-  witness := ⟨#[0, 1, 4, 3, 6, 5, 2], #[0, 1, 6, 3, 2, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove69 : CheckedMaskMove where
-  level := 5
-  source := 1199453
-  destination := 44538
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove70 : CheckedMaskMove where
-  level := 5
-  source := 1576285
-  destination := 44476
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove71 : CheckedMaskMove where
-  level := 5
-  source := 1592669
-  destination := 44540
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove72 : CheckedMaskMove where
-  level := 5
-  source := 1707357
-  destination := 44922
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove73 : CheckedMaskMove where
-  level := 5
-  source := 1723741
-  destination := 44926
-  witness := ⟨#[1, 2, 3, 4, 5, 6, 0], #[6, 0, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove74 : CheckedMaskMove where
-  level := 5
-  source := 18781
-  destination := 2926
-  witness := ⟨#[0, 2, 1, 4, 3, 6, 5], #[0, 2, 1, 4, 3, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove75 : CheckedMaskMove where
-  level := 5
-  source := 149853
-  destination := 39541
-  witness := ⟨#[0, 1, 2, 3, 5, 6, 4], #[0, 1, 2, 3, 6, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove76 : CheckedMaskMove where
-  level := 5
-  source := 543069
-  destination := 7094
-  witness := ⟨#[0, 3, 1, 5, 2, 6, 4], #[0, 2, 4, 1, 6, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove77 : CheckedMaskMove where
-  level := 5
-  source := 674141
-  destination := 43900
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove78 : CheckedMaskMove where
-  level := 5
-  source := 1067357
-  destination := 42234
-  witness := ⟨#[0, 2, 1, 6, 5, 4, 3], #[0, 2, 1, 6, 5, 4, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove79 : CheckedMaskMove where
-  level := 5
-  source := 1198429
-  destination := 44474
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove80 : CheckedMaskMove where
-  level := 5
-  source := 1591645
-  destination := 44412
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove81 : CheckedMaskMove where
-  level := 5
-  source := 1722717
-  destination := 44924
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove82 : CheckedMaskMove where
-  level := 5
-  source := 133469
-  destination := 6827
-  witness := ⟨#[0, 2, 3, 1, 4, 6, 5], #[0, 3, 1, 2, 4, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove83 : CheckedMaskMove where
-  level := 5
-  source := 657757
-  destination := 43815
-  witness := ⟨#[0, 2, 5, 1, 3, 6, 4], #[0, 3, 1, 4, 6, 2, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove84 : CheckedMaskMove where
-  level := 5
-  source := 1182045
-  destination := 44341
-  witness := ⟨#[0, 1, 4, 3, 6, 5, 2], #[0, 1, 6, 3, 2, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove85 : CheckedMaskMove where
-  level := 5
-  source := 1706333
-  destination := 44858
-  witness := ⟨#[0, 2, 3, 4, 5, 6, 1], #[0, 6, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove86 : CheckedMaskMove where
-  level := 5
-  source := 526685
-  destination := 6829
-  witness := ⟨#[0, 3, 2, 4, 1, 6, 5], #[0, 4, 2, 1, 3, 6, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove87 : CheckedMaskMove where
-  level := 5
-  source := 1575261
-  destination := 44348
-  witness := ⟨#[0, 3, 2, 5, 4, 6, 1], #[0, 6, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove88 : CheckedMaskMove where
-  level := 5
-  source := 1050973
-  destination := 42101
-  witness := ⟨#[0, 1, 2, 5, 6, 3, 4], #[0, 1, 2, 5, 6, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove89 : CheckedMaskMove where
-  level := 4
-  source := 957
-  destination := 957
-  witness := ⟨#[0, 1, 2, 3, 4, 5], #[0, 1, 2, 3, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove90 : CheckedMaskMove where
-  level := 4
-  source := 2749
-  destination := 958
-  witness := ⟨#[0, 2, 1, 4, 3, 5], #[0, 2, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove91 : CheckedMaskMove where
-  level := 4
-  source := 3005
-  destination := 1917
-  witness := ⟨#[0, 1, 2, 4, 5, 3], #[0, 1, 2, 5, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove92 : CheckedMaskMove where
-  level := 4
-  source := 941
-  destination := 701
-  witness := ⟨#[1, 0, 3, 2, 4, 5], #[1, 0, 3, 2, 4, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove93 : CheckedMaskMove where
-  level := 4
-  source := 2989
-  destination := 1883
-  witness := ⟨#[1, 0, 2, 3, 5, 4], #[1, 0, 2, 3, 5, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove94 : CheckedMaskMove where
-  level := 4
-  source := 2733
-  destination := 762
-  witness := ⟨#[1, 2, 0, 4, 3, 5], #[2, 0, 1, 4, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove95 : CheckedMaskMove where
-  level := 4
-  source := 27309
-  destination := 7100
-  witness := ⟨#[0, 4, 1, 5, 3, 2], #[0, 2, 5, 4, 1, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove96 : CheckedMaskMove where
-  level := 5
-  source := 1051997
-  destination := 42233
-  witness := ⟨#[0, 1, 2, 5, 6, 4, 3], #[0, 1, 2, 6, 5, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove97 : CheckedMaskMove where
-  level := 5
-  source := 1068381
-  destination := 44281
-  witness := ⟨#[0, 1, 2, 5, 6, 4, 3], #[0, 1, 2, 6, 5, 3, 4]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove98 : CheckedMaskMove where
-  level := 5
-  source := 674141
-  destination := 43900
-  witness := ⟨#[0, 4, 1, 5, 3, 6, 2], #[0, 2, 6, 4, 1, 3, 5]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
-
-noncomputable def maskMove99 : CheckedMaskMove where
-  level := 5
-  source := 1591645
-  destination := 44412
-  witness := ⟨#[0, 4, 1, 6, 3, 5, 2], #[0, 2, 6, 4, 1, 5, 3]⟩
-  valid := by decide +kernel
-  mask_eq := by decide +kernel
+noncomputable def maskMove0 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0000
+
+noncomputable def maskMove1 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0001
+
+noncomputable def maskMove2 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1154
+
+noncomputable def maskMove3 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0003
+
+noncomputable def maskMove4 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0004
+
+noncomputable def maskMove5 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0005
+
+noncomputable def maskMove6 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0006
+
+noncomputable def maskMove7 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0007
+
+noncomputable def maskMove8 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0008
+
+noncomputable def maskMove9 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0009
+
+noncomputable def maskMove10 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0045
+
+noncomputable def maskMove11 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0011
+
+noncomputable def maskMove12 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0012
+
+noncomputable def maskMove13 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P003.m1155
+
+noncomputable def maskMove14 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0014
+
+noncomputable def maskMove15 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0015
+
+noncomputable def maskMove16 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0016
+
+noncomputable def maskMove17 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0017
+
+noncomputable def maskMove18 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0018
+
+noncomputable def maskMove19 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0019
+
+noncomputable def maskMove20 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0020
+
+noncomputable def maskMove21 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0021
+
+noncomputable def maskMove22 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0022
+
+noncomputable def maskMove23 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0023
+
+noncomputable def maskMove24 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0024
+
+noncomputable def maskMove25 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0025
+
+noncomputable def maskMove26 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0301
+
+noncomputable def maskMove27 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0302
+
+noncomputable def maskMove28 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0303
+
+noncomputable def maskMove29 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0304
+
+noncomputable def maskMove30 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1107
+
+noncomputable def maskMove31 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0306
+
+noncomputable def maskMove32 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0307
+
+noncomputable def maskMove33 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0308
+
+noncomputable def maskMove34 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0309
+
+noncomputable def maskMove35 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0310
+
+noncomputable def maskMove36 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0311
+
+noncomputable def maskMove37 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0312
+
+noncomputable def maskMove38 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0313
+
+noncomputable def maskMove39 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0314
+
+noncomputable def maskMove40 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0315
+
+noncomputable def maskMove41 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0316
+
+noncomputable def maskMove42 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0317
+
+noncomputable def maskMove43 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0318
+
+noncomputable def maskMove44 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0319
+
+noncomputable def maskMove45 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0320
+
+noncomputable def maskMove46 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0321
+
+noncomputable def maskMove47 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0322
+
+noncomputable def maskMove48 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0323
+
+noncomputable def maskMove49 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0324
+
+noncomputable def maskMove50 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0325
+
+noncomputable def maskMove51 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0326
+
+noncomputable def maskMove52 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0327
+
+noncomputable def maskMove53 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0328
+
+noncomputable def maskMove54 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0329
+
+noncomputable def maskMove55 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0330
+
+noncomputable def maskMove56 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0331
+
+noncomputable def maskMove57 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0332
+
+noncomputable def maskMove58 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0365
+
+noncomputable def maskMove59 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0334
+
+noncomputable def maskMove60 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0335
+
+noncomputable def maskMove61 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0336
+
+noncomputable def maskMove62 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0337
+
+noncomputable def maskMove63 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0338
+
+noncomputable def maskMove64 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0339
+
+noncomputable def maskMove65 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0340
+
+noncomputable def maskMove66 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1113
+
+noncomputable def maskMove67 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1114
+
+noncomputable def maskMove68 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1108
+
+noncomputable def maskMove69 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0344
+
+noncomputable def maskMove70 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0345
+
+noncomputable def maskMove71 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0346
+
+noncomputable def maskMove72 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0347
+
+noncomputable def maskMove73 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0348
+
+noncomputable def maskMove74 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0349
+
+noncomputable def maskMove75 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0350
+
+noncomputable def maskMove76 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0351
+
+noncomputable def maskMove77 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1109
+
+noncomputable def maskMove78 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0353
+
+noncomputable def maskMove79 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0354
+
+noncomputable def maskMove80 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1110
+
+noncomputable def maskMove81 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0356
+
+noncomputable def maskMove82 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0357
+
+noncomputable def maskMove83 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1111
+
+noncomputable def maskMove84 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0359
+
+noncomputable def maskMove85 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0360
+
+noncomputable def maskMove86 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0361
+
+noncomputable def maskMove87 : CheckedMaskMove := EN.Certificate.DegreeTransfer.R003.r1112
+
+noncomputable def maskMove88 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0363
+
+noncomputable def maskMove89 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0026
+
+noncomputable def maskMove90 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0027
+
+noncomputable def maskMove91 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0028
+
+noncomputable def maskMove92 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0029
+
+noncomputable def maskMove93 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0030
+
+noncomputable def maskMove94 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0032
+
+noncomputable def maskMove95 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P000.m0033
+
+noncomputable def maskMove96 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0366
+
+noncomputable def maskMove97 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0342
+
+noncomputable def maskMove98 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0352
+
+noncomputable def maskMove99 : CheckedMaskMove := EN.Certificate.DegreeTransfer.P001.m0355
 
 noncomputable def pattern0 : Pattern :=
-  replayPatternAt 3 ⟨221, (0, 1), (0, 3), #[1, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨221, (0, 1), (0, 3), #[1, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02580 (by decide +kernel))
 
 noncomputable def row0 : WeightedRow := ⟨mkRat (-3028647) 67108864, #[(⟨5, 221, 0, 2, #[1, 0, 0, 0, 0]⟩, 1), (⟨5, 221, 0, 2, #[1, 0, 0, 1, 0]⟩, -1), (⟨6, 762, 1, 5, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1883, 0, 1, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 958, 1, 5, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1917, 0, 5, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 5941, 0, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 5949, 0, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 5949, 0, 5, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6011, 0, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 2, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6010, 1, 5, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 2014, 2, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6014, 1, 5, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 7100, 2, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7101, 2, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7101, 2, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7103, 5, 7, #[0, 1, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -4769,6 +2111,7 @@ theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
 
 theorem witnessOK0 :
     degreeRowCachedMasksOK pattern0 sizeOK0 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex3 witnesses0 row0 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
@@ -4778,8 +2121,8 @@ theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK0)
 
 noncomputable def pattern1 : Pattern :=
-  replayPatternAt 3 ⟨221, (0, 1), (0, 3), #[1, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨221, (0, 1), (0, 3), #[1, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02580 (by decide +kernel))
 
 noncomputable def row1 : WeightedRow := ⟨mkRat (-2404845) 67108864, #[(⟨5, 221, 0, 2, #[1, 0, 0, 0, 0]⟩, 1), (⟨5, 221, 0, 2, #[1, 0, 0, 0, 1]⟩, -1), (⟨6, 1749, 6, 7, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1885, 2, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1885, 2, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 5950, 1, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 6, 8, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 2014, 2, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6010, 1, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6014, 1, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 2, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6010, 1, 5, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 2014, 2, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6014, 1, 5, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 7100, 2, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7101, 2, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7101, 2, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7103, 5, 7, #[0, 1, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -4789,6 +2132,7 @@ theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
 
 theorem witnessOK1 :
     degreeRowCachedMasksOK pattern1 sizeOK1 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex4 witnesses1 row1 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
@@ -4798,8 +2142,8 @@ theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK1)
 
 noncomputable def pattern2 : Pattern :=
-  replayPatternAt 4 ⟨701, (0, 1), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨701, (0, 1), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05497 (by decide +kernel))
 
 noncomputable def row2 : WeightedRow := ⟨mkRat (-891027) 67108864, #[(⟨6, 701, 0, 2, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 701, 0, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2429, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2941, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2942, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6909, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6843, 0, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7095, 0, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39549, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39675, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6845, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39550, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7102, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39678, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43823, 0, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43895, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43901, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42109, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42235, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42238, 1, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44283, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44343, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44407, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44475, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44539, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44349, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44413, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44541, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44925, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44927, 6, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -4809,6 +2153,7 @@ theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
 
 theorem witnessOK2 :
     degreeRowCachedMasksOK pattern2 sizeOK2 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00701.vertex0 witnesses2 row2 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
@@ -4818,8 +2163,8 @@ theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK2)
 
 noncomputable def pattern3 : Pattern :=
-  replayPatternAt 4 ⟨701, (0, 1), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨701, (0, 1), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05497 (by decide +kernel))
 
 noncomputable def row3 : WeightedRow := ⟨mkRat (95573) 33554432, #[(⟨6, 701, 0, 2, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 701, 0, 2, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨7, 2925, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2941, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6905, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6909, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7091, 0, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7095, 0, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39673, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39675, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39542, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39550, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39678, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43893, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43895, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44026, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42233, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42235, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44281, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44283, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44405, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44407, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44538, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44539, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44476, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44540, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44541, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44922, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44926, 6, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44927, 6, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -4829,6 +2174,7 @@ theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
 
 theorem witnessOK3 :
     degreeRowCachedMasksOK pattern3 sizeOK3 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00701.vertex1 witnesses3 row3 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
@@ -4838,8 +2184,8 @@ theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK3)
 
 noncomputable def pattern4 : Pattern :=
-  replayPatternAt 4 ⟨701, (0, 1), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨701, (0, 1), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05497 (by decide +kernel))
 
 noncomputable def row4 : WeightedRow := ⟨mkRat (1830185) 33554432, #[(⟨6, 701, 0, 2, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 701, 0, 2, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨7, 2926, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2942, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6905, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6909, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39541, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39549, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39673, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39675, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7094, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7102, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39678, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43900, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43901, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44026, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42234, 1, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42238, 1, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44281, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44283, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44474, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44475, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44538, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44539, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44412, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44413, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44540, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44541, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44924, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44925, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44926, 6, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44927, 6, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -4849,6 +2195,7 @@ theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
 
 theorem witnessOK4 :
     degreeRowCachedMasksOK pattern4 sizeOK4 2 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00701.vertex2 witnesses4 row4 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
@@ -4858,8 +2205,8 @@ theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK4)
 
 noncomputable def pattern5 : Pattern :=
-  replayPatternAt 4 ⟨701, (0, 1), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨701, (0, 1), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05497 (by decide +kernel))
 
 noncomputable def row5 : WeightedRow := ⟨mkRat (-2447505) 67108864, #[(⟨6, 701, 0, 2, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 701, 0, 2, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨7, 6827, 0, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6843, 0, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7091, 0, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7095, 0, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39541, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39549, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39673, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39675, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43815, 0, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43823, 0, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43893, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43895, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43900, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43901, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44026, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44341, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44343, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44405, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44407, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44474, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44475, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44538, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44539, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44922, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44924, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44925, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44926, 6, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44927, 6, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -4869,6 +2216,7 @@ theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
 
 theorem witnessOK5 :
     degreeRowCachedMasksOK pattern5 sizeOK5 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00701.vertex3 witnesses5 row5 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
@@ -4878,8 +2226,8 @@ theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK5)
 
 noncomputable def pattern6 : Pattern :=
-  replayPatternAt 4 ⟨701, (0, 1), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨701, (0, 1), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05497 (by decide +kernel))
 
 noncomputable def row6 : WeightedRow := ⟨mkRat (52899) 67108864, #[(⟨6, 701, 0, 2, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 701, 0, 2, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨7, 6829, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6845, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39542, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39550, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7094, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7102, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39678, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43815, 0, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43823, 0, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43893, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43895, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43900, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43901, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44026, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44348, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44349, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44476, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44412, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44413, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44540, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44541, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44922, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44924, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44925, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44926, 6, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44927, 6, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -4889,6 +2237,7 @@ theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
 
 theorem witnessOK6 :
     degreeRowCachedMasksOK pattern6 sizeOK6 4 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00701.vertex4 witnesses6 row6 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
@@ -4898,8 +2247,8 @@ theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK6)
 
 noncomputable def pattern7 : Pattern :=
-  replayPatternAt 4 ⟨701, (0, 1), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨701, (0, 1), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05497 (by decide +kernel))
 
 noncomputable def row7 : WeightedRow := ⟨mkRat (3169) 67108864, #[(⟨6, 701, 0, 2, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 701, 0, 2, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨7, 42101, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42109, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42233, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42235, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42234, 1, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42238, 1, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44281, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44283, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44341, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44343, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44405, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44407, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44474, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44475, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44538, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44539, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44348, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44349, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44476, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44412, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44413, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44540, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44541, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44858, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44922, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44924, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44925, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44926, 6, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44927, 6, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -4909,6 +2258,7 @@ theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
 
 theorem witnessOK7 :
     degreeRowCachedMasksOK pattern7 sizeOK7 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00701.vertex5 witnesses7 row7 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
@@ -4918,8 +2268,8 @@ theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK7)
 
 noncomputable def pattern8 : Pattern :=
-  replayPatternAt 3 ⟨221, (0, 1), (0, 4), #[1, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨221, (0, 1), (0, 4), #[1, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02601 (by decide +kernel))
 
 noncomputable def row8 : WeightedRow := ⟨mkRat (840867) 67108864, #[(⟨5, 221, 0, 3, #[1, 0, 0, 0, 0]⟩, 1), (⟨5, 221, 0, 3, #[2, 0, 0, 0, 0]⟩, -1), (⟨6, 701, 0, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 957, 0, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 958, 1, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 0, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 0, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 0, 8, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 5949, 0, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6011, 0, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1885, 0, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 5950, 1, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 2014, 1, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6014, 1, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6010, 1, 10, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6014, 1, 10, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 7101, 2, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7103, 5, 8, #[0, 1, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -4929,6 +2279,7 @@ theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
 
 theorem witnessOK8 :
     degreeRowCachedMasksOK pattern8 sizeOK8 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex0 witnesses8 row8 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
@@ -4938,8 +2289,8 @@ theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK8)
 
 noncomputable def pattern9 : Pattern :=
-  replayPatternAt 3 ⟨221, (0, 1), (0, 4), #[1, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨221, (0, 1), (0, 4), #[1, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02601 (by decide +kernel))
 
 noncomputable def row9 : WeightedRow := ⟨mkRat (-13289) 16777216, #[(⟨5, 221, 0, 3, #[1, 0, 0, 0, 0]⟩, 1), (⟨5, 221, 0, 3, #[1, 1, 0, 0, 0]⟩, -1), (⟨6, 701, 0, 7, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 957, 0, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 0, 8, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 0, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 958, 1, 9, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1917, 0, 8, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 5949, 0, 8, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6011, 0, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1885, 2, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 5950, 1, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6010, 1, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6014, 1, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 2014, 2, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6014, 1, 10, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 7101, 2, 12, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7103, 5, 8, #[0, 1, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -4949,6 +2300,7 @@ theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
 
 theorem witnessOK9 :
     degreeRowCachedMasksOK pattern9 sizeOK9 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex1 witnesses9 row9 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
@@ -4958,8 +2310,8 @@ theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK9)
 
 noncomputable def pattern10 : Pattern :=
-  replayPatternAt 3 ⟨221, (0, 1), (0, 4), #[1, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨221, (0, 1), (0, 4), #[1, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02601 (by decide +kernel))
 
 noncomputable def row10 : WeightedRow := ⟨mkRat (-1159209) 67108864, #[(⟨5, 221, 0, 3, #[1, 0, 0, 0, 0]⟩, 1), (⟨5, 221, 0, 3, #[1, 0, 1, 0, 0]⟩, -1), (⟨6, 762, 5, 6, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 958, 1, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1883, 0, 8, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1917, 0, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 5941, 0, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 5949, 0, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 5949, 0, 8, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6011, 0, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 5, 6, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 2014, 1, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6010, 1, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6014, 1, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7100, 2, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7101, 2, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7101, 2, 12, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7103, 5, 8, #[0, 1, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -4969,6 +2321,7 @@ theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
 
 theorem witnessOK10 :
     degreeRowCachedMasksOK pattern10 sizeOK10 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex2 witnesses10 row10 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
@@ -4978,8 +2331,8 @@ theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK10)
 
 noncomputable def pattern11 : Pattern :=
-  replayPatternAt 3 ⟨221, (0, 1), (0, 4), #[1, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨221, (0, 1), (0, 4), #[1, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02601 (by decide +kernel))
 
 noncomputable def row11 : WeightedRow := ⟨mkRat (-2602081) 67108864, #[(⟨5, 221, 0, 3, #[1, 0, 0, 0, 0]⟩, 1), (⟨5, 221, 0, 3, #[1, 0, 0, 1, 0]⟩, -1), (⟨6, 762, 5, 9, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1883, 0, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 958, 1, 9, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1917, 0, 8, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 5941, 0, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 5949, 0, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 5949, 0, 8, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6011, 0, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 6, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6010, 1, 10, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 2014, 2, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6014, 1, 10, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 7100, 2, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7101, 2, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7101, 2, 12, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7103, 5, 8, #[0, 1, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -4989,6 +2342,7 @@ theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
 
 theorem witnessOK11 :
     degreeRowCachedMasksOK pattern11 sizeOK11 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex3 witnesses11 row11 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
@@ -4998,8 +2352,8 @@ theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK11)
 
 noncomputable def pattern12 : Pattern :=
-  replayPatternAt 3 ⟨221, (0, 1), (0, 4), #[1, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨221, (0, 1), (0, 4), #[1, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02601 (by decide +kernel))
 
 noncomputable def row12 : WeightedRow := ⟨mkRat (-2664277) 67108864, #[(⟨5, 221, 0, 3, #[1, 0, 0, 0, 0]⟩, 1), (⟨5, 221, 0, 3, #[1, 0, 0, 0, 1]⟩, -1), (⟨6, 1749, 0, 6, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1885, 0, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1885, 2, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 5950, 1, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 5, 6, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 2014, 1, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6010, 1, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 6014, 1, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1916, 6, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6010, 1, 10, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 2014, 2, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6014, 1, 10, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 7100, 2, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7101, 2, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7101, 2, 12, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7103, 5, 8, #[0, 1, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -5009,6 +2363,7 @@ theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
 
 theorem witnessOK12 :
     degreeRowCachedMasksOK pattern12 sizeOK12 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex4 witnesses12 row12 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
@@ -5018,8 +2373,8 @@ theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK12)
 
 noncomputable def pattern13 : Pattern :=
-  replayPatternAt 4 ⟨701, (0, 1), (0, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨701, (0, 1), (0, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05504 (by decide +kernel))
 
 noncomputable def row13 : WeightedRow := ⟨mkRat (-181867) 67108864, #[(⟨6, 701, 0, 3, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 701, 0, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2429, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2941, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2942, 1, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6909, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6843, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7095, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39549, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39675, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6845, 0, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39550, 1, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7102, 1, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39678, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43823, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43895, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43901, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42109, 0, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42235, 0, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42238, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44283, 0, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44343, 0, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44407, 0, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44475, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44539, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44349, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44413, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44541, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44859, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44925, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44927, 6, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -5029,6 +2384,7 @@ theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
 
 theorem witnessOK13 :
     degreeRowCachedMasksOK pattern13 sizeOK13 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00701.vertex0 witnesses13 row13 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
@@ -5038,8 +2394,8 @@ theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK13)
 
 noncomputable def pattern14 : Pattern :=
-  replayPatternAt 4 ⟨701, (0, 1), (0, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨701, (0, 1), (0, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05504 (by decide +kernel))
 
 noncomputable def row14 : WeightedRow := ⟨mkRat (237233) 33554432, #[(⟨6, 701, 0, 3, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 701, 0, 3, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨7, 2925, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2941, 0, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6905, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6909, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7091, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7095, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39673, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39675, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39542, 1, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39550, 1, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39678, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43893, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43895, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44026, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42233, 0, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42235, 0, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44281, 0, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44283, 0, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44405, 0, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44407, 0, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44538, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44539, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44476, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44540, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44541, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44922, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44926, 6, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44927, 6, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -5049,6 +2405,7 @@ theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
 
 theorem witnessOK14 :
     degreeRowCachedMasksOK pattern14 sizeOK14 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00701.vertex1 witnesses14 row14 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
@@ -5058,8 +2415,8 @@ theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK14)
 
 noncomputable def pattern15 : Pattern :=
-  replayPatternAt 4 ⟨701, (0, 1), (0, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨701, (0, 1), (0, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v05504 (by decide +kernel))
 
 noncomputable def row15 : WeightedRow := ⟨mkRat (-1704211) 67108864, #[(⟨6, 701, 0, 3, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 701, 0, 3, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨7, 2926, 1, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 2942, 1, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6905, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6909, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39541, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39549, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39673, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39675, 0, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7094, 1, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7102, 1, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39674, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39678, 1, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43900, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 43901, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44026, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42234, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 42238, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44281, 0, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44283, 0, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44474, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44475, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44538, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44539, 1, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44412, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44413, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44540, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44541, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44924, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44925, 2, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44926, 6, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44927, 6, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -5069,6 +2426,7 @@ theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
 
 theorem witnessOK15 :
     degreeRowCachedMasksOK pattern15 sizeOK15 2 EN.Certificate.ReplayDegreeMaskRows.Size6Mask00701.vertex2 witnesses15 row15 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]

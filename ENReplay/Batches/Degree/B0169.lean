@@ -1,4 +1,6 @@
 module
+public import ENReplay.DegreeTransfer.VerifiedPattern
+public import ENReplay.DegreeTransfer.ReusableChecks
 public import EN.Certificate.ReplayDegreePattern
 public import EN.Certificate.ReplayObjectiveWitness
 public import EN.Certificate.ReplayVerifiedTerms
@@ -63,8 +65,8 @@ set_option maxRecDepth 30000
 set_option maxHeartbeats 20000000
 
 noncomputable def pattern0 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 1), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 1), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08956 (by decide +kernel))
 
 noncomputable def row0 : WeightedRow := ⟨mkRat (-24585) 2097152, #[(⟨6, 1783, 0, 9, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 0, 9, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨7, 6895, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7159, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7927, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 15343, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44007, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44527, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48111, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44013, 2, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48115, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48119, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113643, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 3, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 4, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48887, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 2, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 112111, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 2, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 2, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114166, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 7, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 7, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114174, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -74,6 +76,7 @@ theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
 
 theorem witnessOK0 :
     degreeRowCachedMasksOK pattern0 sizeOK0 2 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex2 witnesses0 row0 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
@@ -83,8 +86,8 @@ theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK0)
 
 noncomputable def pattern1 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 1), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 1), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08956 (by decide +kernel))
 
 noncomputable def row1 : WeightedRow := ⟨mkRat (-910061) 67108864, #[(⟨6, 1783, 0, 9, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 0, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨7, 39655, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39671, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44007, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44007, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44527, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48111, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48045, 2, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48061, 2, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113643, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111979, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113967, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 2, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 112111, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114168, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 7, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 7, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114174, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -94,6 +97,7 @@ theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
 
 theorem witnessOK1 :
     degreeRowCachedMasksOK pattern1 sizeOK1 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex3 witnesses1 row1 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
@@ -103,8 +107,8 @@ theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK1)
 
 noncomputable def pattern2 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 1), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 1), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08956 (by decide +kernel))
 
 noncomputable def row2 : WeightedRow := ⟨mkRat (-739903) 67108864, #[(⟨6, 1783, 0, 9, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 0, 9, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨7, 39662, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39678, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44013, 0, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44013, 2, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48115, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48119, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48045, 2, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48061, 2, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113643, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113974, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 2, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 2, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114166, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114168, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 7, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 7, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114174, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -114,6 +118,7 @@ theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
 
 theorem witnessOK2 :
     degreeRowCachedMasksOK pattern2 sizeOK2 4 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex4 witnesses2 row2 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
@@ -123,8 +128,8 @@ theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK2)
 
 noncomputable def pattern3 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 1), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 1), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08956 (by decide +kernel))
 
 noncomputable def row3 : WeightedRow := ⟨mkRat (-969079) 67108864, #[(⟨6, 1783, 0, 9, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 0, 9, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨7, 44461, 2, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48755, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 2, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 3, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 4, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48887, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111979, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113967, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 2, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 112111, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113974, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 2, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 2, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114166, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114168, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 7, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 7, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114174, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 6, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -134,6 +139,7 @@ theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
 
 theorem witnessOK3 :
     degreeRowCachedMasksOK pattern3 sizeOK3 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex5 witnesses3 row3 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
@@ -143,8 +149,8 @@ theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK3)
 
 noncomputable def pattern4 : Pattern :=
-  replayPatternAt 3 ⟨255, (0, 2), (1, 4), #[0, 0, 1, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨255, (0, 2), (1, 4), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v03428 (by decide +kernel))
 
 noncomputable def row4 : WeightedRow := ⟨mkRat (-3378227) 67108864, #[(⟨5, 255, 1, 6, #[0, 0, 1, 0, 0]⟩, 1), (⟨5, 255, 1, 6, #[0, 0, 2, 0, 0]⟩, -1), (⟨6, 1783, 0, 10, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 0, 10, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 3, 5, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 2047, 1, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6007, 1, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6015, 1, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6015, 4, 5, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6143, 1, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6014, 1, 6, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7103, 0, 9, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 7103, 2, 5, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 7167, 1, 7, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 8157, 2, 8, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 8159, 2, 8, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 8159, 4, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 8191, 2, 8, #[0, 0, 0, 1, 0, 0]⟩, -1)]⟩
 
@@ -154,6 +160,7 @@ theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
 
 theorem witnessOK4 :
     degreeRowCachedMasksOK pattern4 sizeOK4 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00255.vertex2 witnesses4 row4 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
@@ -163,8 +170,8 @@ theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK4)
 
 noncomputable def pattern5 : Pattern :=
-  replayPatternAt 3 ⟨255, (0, 2), (1, 4), #[0, 0, 1, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨255, (0, 2), (1, 4), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v03428 (by decide +kernel))
 
 noncomputable def row5 : WeightedRow := ⟨mkRat (-3338125) 33554432, #[(⟨5, 255, 1, 6, #[0, 0, 1, 0, 0]⟩, 1), (⟨5, 255, 1, 6, #[1, 0, 1, 0, 0]⟩, -1), (⟨6, 767, 1, 7, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1919, 0, 10, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1023, 1, 7, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 2047, 1, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1919, 2, 8, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6015, 1, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 2047, 2, 8, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6143, 1, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 5951, 2, 5, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7103, 0, 9, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6655, 1, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7167, 1, 7, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 7103, 4, 7, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8159, 2, 8, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7167, 3, 8, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8191, 2, 8, #[0, 0, 0, 1, 0, 0]⟩, -1)]⟩
 
@@ -174,6 +181,7 @@ theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
 
 theorem witnessOK5 :
     degreeRowCachedMasksOK pattern5 sizeOK5 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00255.vertex0 witnesses5 row5 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
@@ -183,8 +191,8 @@ theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK5)
 
 noncomputable def pattern6 : Pattern :=
-  replayPatternAt 3 ⟨255, (0, 2), (1, 4), #[0, 0, 1, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨255, (0, 2), (1, 4), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v03428 (by decide +kernel))
 
 noncomputable def row6 : WeightedRow := ⟨mkRat (-152003) 16777216, #[(⟨5, 255, 1, 6, #[0, 0, 1, 0, 0]⟩, 1), (⟨5, 255, 1, 6, #[0, 1, 1, 0, 0]⟩, -1), (⟨6, 767, 3, 5, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1919, 3, 5, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1023, 1, 7, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 2047, 1, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1919, 3, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6015, 4, 5, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 2047, 2, 8, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6143, 1, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 5951, 0, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7103, 2, 5, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6655, 1, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7167, 1, 7, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 7103, 2, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8159, 4, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7167, 3, 8, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8191, 2, 8, #[0, 0, 0, 1, 0, 0]⟩, -1)]⟩
 
@@ -194,6 +202,7 @@ theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
 
 theorem witnessOK6 :
     degreeRowCachedMasksOK pattern6 sizeOK6 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00255.vertex1 witnesses6 row6 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
@@ -203,8 +212,8 @@ theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK6)
 
 noncomputable def pattern7 : Pattern :=
-  replayPatternAt 3 ⟨255, (0, 2), (1, 4), #[0, 0, 1, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨255, (0, 2), (1, 4), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v03428 (by decide +kernel))
 
 noncomputable def row7 : WeightedRow := ⟨mkRat (-58301) 8388608, #[(⟨5, 255, 1, 6, #[0, 0, 1, 0, 0]⟩, 1), (⟨5, 255, 1, 6, #[0, 0, 1, 1, 0]⟩, -1), (⟨6, 1783, 6, 10, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6007, 1, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1919, 2, 8, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6015, 1, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1919, 3, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6015, 4, 5, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 2047, 2, 8, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6143, 1, 8, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6014, 5, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 8157, 2, 8, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7103, 4, 7, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8159, 2, 8, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7103, 2, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8159, 4, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7167, 3, 8, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8191, 2, 8, #[0, 0, 0, 1, 0, 0]⟩, -1)]⟩
 
@@ -214,6 +223,7 @@ theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
 
 theorem witnessOK7 :
     degreeRowCachedMasksOK pattern7 sizeOK7 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00255.vertex3 witnesses7 row7 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
@@ -223,8 +233,8 @@ theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK7)
 
 noncomputable def pattern8 : Pattern :=
-  replayPatternAt 3 ⟨255, (0, 2), (1, 4), #[0, 0, 1, 0, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨255, (0, 2), (1, 4), #[0, 0, 1, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v03428 (by decide +kernel))
 
 noncomputable def row8 : WeightedRow := ⟨mkRat (-891005) 67108864, #[(⟨5, 255, 1, 6, #[0, 0, 1, 0, 0]⟩, 1), (⟨5, 255, 1, 6, #[0, 0, 1, 0, 1]⟩, -1), (⟨6, 5875, 0, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6014, 1, 6, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 5951, 2, 5, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7103, 0, 9, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 5951, 0, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7103, 2, 5, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6655, 1, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7167, 1, 7, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6014, 5, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 8157, 2, 8, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7103, 4, 7, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8159, 2, 8, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7103, 2, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8159, 4, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7167, 3, 8, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8191, 2, 8, #[0, 0, 0, 1, 0, 0]⟩, -1)]⟩
 
@@ -234,6 +244,7 @@ theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
 
 theorem witnessOK8 :
     degreeRowCachedMasksOK pattern8 sizeOK8 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00255.vertex4 witnesses8 row8 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
@@ -243,8 +254,8 @@ theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK8)
 
 noncomputable def pattern9 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 1), (2, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 1), (2, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08963 (by decide +kernel))
 
 noncomputable def row9 : WeightedRow := ⟨mkRat (-167431) 8388608, #[(⟨6, 1783, 0, 10, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 0, 10, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6647, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7159, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7159, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 15343, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39671, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48111, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39678, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48119, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48061, 2, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48755, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 5, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48887, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113967, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 2, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 2, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 7, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -254,6 +265,7 @@ theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
 
 theorem witnessOK9 :
     degreeRowCachedMasksOK pattern9 sizeOK9 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex0 witnesses9 row9 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
@@ -263,8 +275,8 @@ theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK9)
 
 noncomputable def pattern10 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 1), (2, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 1), (2, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08963 (by decide +kernel))
 
 noncomputable def row10 : WeightedRow := ⟨mkRat (-49843) 2097152, #[(⟨6, 1783, 0, 10, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 0, 10, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨7, 6895, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7159, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7927, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 15343, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44007, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44527, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48111, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44013, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48115, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48119, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113643, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 2, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48887, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 112111, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114166, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114174, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -274,6 +286,7 @@ theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
 
 theorem witnessOK10 :
     degreeRowCachedMasksOK pattern10 sizeOK10 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex1 witnesses10 row10 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
@@ -283,8 +296,8 @@ theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK10)
 
 noncomputable def pattern11 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 1), (2, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 1), (2, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08963 (by decide +kernel))
 
 noncomputable def row11 : WeightedRow := ⟨mkRat (-1584365) 67108864, #[(⟨6, 1783, 0, 10, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 0, 10, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨7, 6895, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7159, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7927, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 15343, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44007, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44527, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48111, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44013, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48115, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48119, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113643, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 5, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 5, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48887, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 5, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 2, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 112111, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 2, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 2, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114166, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 7, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 7, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114174, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -294,6 +307,7 @@ theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
 
 theorem witnessOK11 :
     degreeRowCachedMasksOK pattern11 sizeOK11 2 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex2 witnesses11 row11 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
@@ -303,8 +317,8 @@ theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK11)
 
 noncomputable def pattern12 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 1), (2, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 1), (2, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08963 (by decide +kernel))
 
 noncomputable def row12 : WeightedRow := ⟨mkRat (-1124681) 67108864, #[(⟨6, 1783, 0, 10, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 0, 10, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨7, 39655, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39671, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44007, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44007, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44527, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48111, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48045, 2, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48061, 2, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113643, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111979, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113967, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 5, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 2, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 112111, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114168, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 7, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 7, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114174, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -314,6 +328,7 @@ theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
 
 theorem witnessOK12 :
     degreeRowCachedMasksOK pattern12 sizeOK12 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex3 witnesses12 row12 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
@@ -323,8 +338,8 @@ theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK12)
 
 noncomputable def pattern13 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 1), (2, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 1), (2, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08963 (by decide +kernel))
 
 noncomputable def row13 : WeightedRow := ⟨mkRat (-774375) 67108864, #[(⟨6, 1783, 0, 10, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 0, 10, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨7, 39662, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39678, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44013, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44013, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48115, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48119, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48045, 2, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48061, 2, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 1, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113643, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113974, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 2, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 2, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114166, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114168, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 7, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 7, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114174, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -334,6 +349,7 @@ theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
 
 theorem witnessOK13 :
     degreeRowCachedMasksOK pattern13 sizeOK13 4 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex4 witnesses13 row13 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
@@ -343,8 +359,8 @@ theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK13)
 
 noncomputable def pattern14 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 1), (2, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 1), (2, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08963 (by decide +kernel))
 
 noncomputable def row14 : WeightedRow := ⟨mkRat (-1529205) 67108864, #[(⟨6, 1783, 0, 10, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 0, 10, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨7, 44461, 2, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48755, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 2, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 5, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 5, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48887, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111979, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113967, 1, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 5, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 2, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 112111, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 1, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113974, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 2, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 2, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114166, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114168, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 7, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 7, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114174, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 6, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -354,6 +370,7 @@ theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
 
 theorem witnessOK14 :
     degreeRowCachedMasksOK pattern14 sizeOK14 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex5 witnesses14 row14 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
@@ -363,8 +380,8 @@ theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK14)
 
 noncomputable def pattern15 : Pattern :=
-  replayPatternAt 3 ⟨255, (2, 3), (2, 3), #[0, 0, 0, 1, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨255, (2, 3), (2, 3), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v03511 (by decide +kernel))
 
 noncomputable def row15 : WeightedRow := ⟨mkRat (-228199) 33554432, #[(⟨5, 255, 7, 7, #[0, 0, 0, 1, 0]⟩, 1), (⟨5, 255, 7, 7, #[0, 0, 0, 2, 0]⟩, -1), (⟨6, 1783, 2, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 6, 6, #[0, 1, 0, 0, 0, 0]⟩, -2), (⟨6, 2047, 9, 9, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6007, 0, 0, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6015, 9, 9, #[0, 0, 0, 1, 0, 0]⟩, -2), (⟨6, 6143, 9, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6014, 3, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7103, 8, 8, #[0, 1, 0, 0, 0, 0]⟩, -2), (⟨6, 7167, 11, 11, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 8157, 0, 0, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 8159, 12, 12, #[0, 0, 0, 0, 1, 0]⟩, -2), (⟨6, 8191, 12, 12, #[0, 0, 0, 0, 1, 0]⟩, -1)]⟩
 
@@ -374,6 +391,7 @@ theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
 
 theorem witnessOK15 :
     degreeRowCachedMasksOK pattern15 sizeOK15 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00255.vertex3 witnesses15 row15 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
@@ -423,8 +441,8 @@ set_option maxRecDepth 30000
 set_option maxHeartbeats 20000000
 
 noncomputable def pattern0 : Pattern :=
-  replayPatternAt 3 ⟨255, (2, 3), (2, 3), #[0, 0, 0, 1, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨255, (2, 3), (2, 3), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v03511 (by decide +kernel))
 
 noncomputable def row0 : WeightedRow := ⟨mkRat (-102693) 67108864, #[(⟨5, 255, 7, 7, #[0, 0, 0, 1, 0]⟩, 1), (⟨5, 255, 7, 7, #[0, 1, 0, 1, 0]⟩, -1), (⟨6, 767, 9, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 1919, 6, 6, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1023, 9, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 2047, 9, 9, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1919, 6, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6015, 9, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 2047, 9, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6143, 9, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 5951, 12, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7103, 8, 8, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6655, 11, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 7167, 11, 11, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 7103, 8, 8, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8159, 12, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7167, 11, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8191, 12, 12, #[0, 0, 0, 0, 1, 0]⟩, -1)]⟩
 
@@ -434,6 +452,7 @@ theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
 
 theorem witnessOK0 :
     degreeRowCachedMasksOK pattern0 sizeOK0 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00255.vertex0 witnesses0 row0 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
@@ -450,8 +469,8 @@ theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
   rowOK0 H w D hD
 
 noncomputable def pattern2 : Pattern :=
-  replayPatternAt 3 ⟨255, (2, 3), (2, 3), #[0, 0, 0, 1, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨255, (2, 3), (2, 3), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v03511 (by decide +kernel))
 
 noncomputable def row2 : WeightedRow := ⟨mkRat (-936921) 67108864, #[(⟨5, 255, 7, 7, #[0, 0, 0, 1, 0]⟩, 1), (⟨5, 255, 7, 7, #[0, 0, 1, 1, 0]⟩, -1), (⟨6, 1783, 2, 2, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6007, 0, 0, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 6, 6, #[0, 0, 0, 1, 0, 0]⟩, -2), (⟨6, 6015, 9, 9, #[0, 0, 0, 1, 0, 0]⟩, -2), (⟨6, 2047, 9, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6143, 9, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6014, 3, 3, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 8157, 0, 0, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 7103, 8, 8, #[0, 0, 0, 0, 0, 1]⟩, -2), (⟨6, 8159, 12, 12, #[0, 0, 0, 0, 1, 0]⟩, -2), (⟨6, 7167, 11, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8191, 12, 12, #[0, 0, 0, 0, 1, 0]⟩, -1)]⟩
 
@@ -461,6 +480,7 @@ theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
 
 theorem witnessOK2 :
     degreeRowCachedMasksOK pattern2 sizeOK2 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00255.vertex2 witnesses2 row2 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
@@ -470,8 +490,8 @@ theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK2)
 
 noncomputable def pattern3 : Pattern :=
-  replayPatternAt 3 ⟨255, (2, 3), (2, 3), #[0, 0, 0, 1, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨255, (2, 3), (2, 3), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v03511 (by decide +kernel))
 
 noncomputable def row3 : WeightedRow := ⟨mkRat (-63413) 16777216, #[(⟨5, 255, 7, 7, #[0, 0, 0, 1, 0]⟩, 1), (⟨5, 255, 7, 7, #[0, 0, 0, 1, 1]⟩, -1), (⟨6, 5875, 12, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 6014, 3, 3, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 5951, 12, 12, #[0, 0, 0, 0, 1, 0]⟩, -2), (⟨6, 7103, 8, 8, #[0, 1, 0, 0, 0, 0]⟩, -2), (⟨6, 6655, 11, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 7167, 11, 11, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6014, 3, 3, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 8157, 0, 0, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 7103, 8, 8, #[0, 0, 0, 0, 0, 1]⟩, -2), (⟨6, 8159, 12, 12, #[0, 0, 0, 0, 1, 0]⟩, -2), (⟨6, 7167, 11, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8191, 12, 12, #[0, 0, 0, 0, 1, 0]⟩, -1)]⟩
 
@@ -481,6 +501,7 @@ theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
 
 theorem witnessOK3 :
     degreeRowCachedMasksOK pattern3 sizeOK3 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00255.vertex4 witnesses3 row3 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
@@ -490,8 +511,8 @@ theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK3)
 
 noncomputable def pattern4 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08970 (by decide +kernel))
 
 noncomputable def row4 : WeightedRow := ⟨mkRat (33653) 67108864, #[(⟨6, 1783, 2, 2, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 2, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6647, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7159, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 15343, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39671, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 48111, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39678, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 48119, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48061, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 113647, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48755, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 48887, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113967, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114159, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114167, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114175, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -501,6 +522,7 @@ theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
 
 theorem witnessOK4 :
     degreeRowCachedMasksOK pattern4 sizeOK4 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex0 witnesses4 row4 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
@@ -510,8 +532,8 @@ theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK4)
 
 noncomputable def pattern5 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08970 (by decide +kernel))
 
 noncomputable def row5 : WeightedRow := ⟨mkRat (-371519) 67108864, #[(⟨6, 1783, 2, 2, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 2, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨7, 6895, 7, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7159, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7927, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 15343, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44007, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44527, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48111, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44013, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48115, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48119, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113643, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48887, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 112111, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114166, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114174, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -521,6 +543,7 @@ theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
 
 theorem witnessOK5 :
     degreeRowCachedMasksOK pattern5 sizeOK5 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex1 witnesses5 row5 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
@@ -537,8 +560,8 @@ theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
   rowOK5 H w D hD
 
 noncomputable def pattern7 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08970 (by decide +kernel))
 
 noncomputable def row7 : WeightedRow := ⟨mkRat (-782133) 67108864, #[(⟨6, 1783, 2, 2, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 2, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨7, 39655, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39671, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44007, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44015, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44527, 11, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48111, 2, 2, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48045, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48061, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 111599, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 113643, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111979, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113967, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114031, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 112111, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114168, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114171, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114174, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -548,6 +571,7 @@ theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
 
 theorem witnessOK7 :
     degreeRowCachedMasksOK pattern7 sizeOK7 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex3 witnesses7 row7 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
@@ -557,8 +581,8 @@ theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK7)
 
 noncomputable def pattern8 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08970 (by decide +kernel))
 
 noncomputable def row8 : WeightedRow := ⟨mkRat (31665) 67108864, #[(⟨6, 1783, 2, 2, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 2, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨7, 39662, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39678, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44013, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44027, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 48115, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48119, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48045, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48061, 0, 0, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 111599, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 113643, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113974, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114039, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114166, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114168, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114171, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114174, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -568,6 +592,7 @@ theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
 
 theorem witnessOK8 :
     degreeRowCachedMasksOK pattern8 sizeOK8 4 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex4 witnesses8 row8 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
@@ -577,8 +602,8 @@ theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK8)
 
 noncomputable def pattern9 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (0, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08970 (by decide +kernel))
 
 noncomputable def row9 : WeightedRow := ⟨mkRat (-6835) 2097152, #[(⟨6, 1783, 2, 2, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 2, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨7, 44461, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48755, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 15, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 48759, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44923, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48887, 13, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111979, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113967, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114031, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 112111, 12, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 3, 3, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113974, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114039, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114166, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 4, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114168, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114171, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114174, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 8, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -588,6 +613,7 @@ theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
 
 theorem witnessOK9 :
     degreeRowCachedMasksOK pattern9 sizeOK9 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex5 witnesses9 row9 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
@@ -597,8 +623,8 @@ theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK9)
 
 noncomputable def pattern10 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (0, 5), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (0, 5), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08976 (by decide +kernel))
 
 noncomputable def row10 : WeightedRow := ⟨mkRat (-661817) 67108864, #[(⟨6, 1783, 2, 4, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 4, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6647, 2, 4, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7159, 2, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 15343, 2, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39671, 0, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 2, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 48111, 2, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39678, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 48119, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48061, 0, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 113647, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48755, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 12, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 48887, 12, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113967, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114159, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114167, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114175, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -608,6 +634,7 @@ theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
 
 theorem witnessOK10 :
     degreeRowCachedMasksOK pattern10 sizeOK10 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex0 witnesses10 row10 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
@@ -617,8 +644,8 @@ theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK10)
 
 noncomputable def pattern11 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (0, 5), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (0, 5), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08976 (by decide +kernel))
 
 noncomputable def row11 : WeightedRow := ⟨mkRat (-225683) 33554432, #[(⟨6, 1783, 2, 4, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 4, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨7, 6895, 7, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7159, 2, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7927, 11, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 15343, 2, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44007, 1, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 2, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44527, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48111, 2, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44013, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48115, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48119, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113643, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 12, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48887, 12, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 12, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 112111, 12, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114166, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114174, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -628,6 +655,7 @@ theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
 
 theorem witnessOK11 :
     degreeRowCachedMasksOK pattern11 sizeOK11 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex1 witnesses11 row11 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
@@ -644,8 +672,8 @@ theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
   rowOK11 H w D hD
 
 noncomputable def pattern13 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (0, 5), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (0, 5), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08976 (by decide +kernel))
 
 noncomputable def row13 : WeightedRow := ⟨mkRat (-1483805) 67108864, #[(⟨6, 1783, 2, 4, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 4, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨7, 39655, 0, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39671, 0, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44007, 1, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44015, 2, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44527, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48111, 2, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48045, 0, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48061, 0, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 111599, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 113643, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111979, 12, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113967, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 12, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114031, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 112111, 12, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114168, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114171, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114174, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -655,6 +683,7 @@ theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
 
 theorem witnessOK13 :
     degreeRowCachedMasksOK pattern13 sizeOK13 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex3 witnesses13 row13 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
@@ -664,8 +693,8 @@ theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK13)
 
 noncomputable def pattern14 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (0, 5), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (0, 5), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08976 (by decide +kernel))
 
 noncomputable def row14 : WeightedRow := ⟨mkRat (-185811) 33554432, #[(⟨6, 1783, 2, 4, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 4, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨7, 39662, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39678, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44013, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44027, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 48115, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48119, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48045, 0, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48061, 0, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 111599, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 113643, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113974, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114039, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114166, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114168, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114171, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114174, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -675,6 +704,7 @@ theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
 
 theorem witnessOK14 :
     degreeRowCachedMasksOK pattern14 sizeOK14 4 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex4 witnesses14 row14 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
@@ -684,8 +714,8 @@ theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK14)
 
 noncomputable def pattern15 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (0, 5), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (0, 5), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08976 (by decide +kernel))
 
 noncomputable def row15 : WeightedRow := ⟨mkRat (-588367) 67108864, #[(⟨6, 1783, 2, 4, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 4, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨7, 44461, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48755, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 11, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 48759, 12, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44923, 11, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48887, 12, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111979, 12, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113967, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 12, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114031, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 112111, 12, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 3, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113974, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114039, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114166, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 4, 5, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114168, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114171, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114174, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 8, 10, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -695,6 +725,7 @@ theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
 
 theorem witnessOK15 :
     degreeRowCachedMasksOK pattern15 sizeOK15 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex5 witnesses15 row15 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
@@ -744,8 +775,8 @@ set_option maxRecDepth 30000
 set_option maxHeartbeats 20000000
 
 noncomputable def pattern0 : Pattern :=
-  replayPatternAt 3 ⟨255, (0, 1), (2, 3), #[0, 0, 0, 1, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨255, (0, 1), (2, 3), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v03326 (by decide +kernel))
 
 noncomputable def row0 : WeightedRow := ⟨mkRat (-9747) 67108864, #[(⟨5, 255, 0, 7, #[0, 0, 0, 1, 0]⟩, 1), (⟨5, 255, 0, 7, #[0, 0, 0, 2, 0]⟩, -1), (⟨6, 1783, 2, 5, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 0, 9, #[0, 0, 1, 0, 0, 0]⟩, -2), (⟨6, 2047, 0, 9, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6007, 0, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6015, 0, 9, #[0, 0, 0, 1, 0, 0]⟩, -2), (⟨6, 6143, 0, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6014, 3, 9, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7103, 0, 11, #[0, 0, 1, 0, 0, 0]⟩, -2), (⟨6, 7167, 0, 11, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 8157, 0, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 8159, 0, 12, #[0, 0, 0, 0, 1, 0]⟩, -2), (⟨6, 8191, 0, 12, #[0, 0, 0, 0, 1, 0]⟩, -1)]⟩
 
@@ -755,6 +786,7 @@ theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
 
 theorem witnessOK0 :
     degreeRowCachedMasksOK pattern0 sizeOK0 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00255.vertex3 witnesses0 row0 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
@@ -764,8 +796,8 @@ theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK0)
 
 noncomputable def pattern1 : Pattern :=
-  replayPatternAt 3 ⟨255, (0, 1), (2, 3), #[0, 0, 0, 1, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨255, (0, 1), (2, 3), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v03326 (by decide +kernel))
 
 noncomputable def row1 : WeightedRow := ⟨mkRat (36987) 8388608, #[(⟨5, 255, 0, 7, #[0, 0, 0, 1, 0]⟩, 1), (⟨5, 255, 0, 7, #[0, 1, 0, 1, 0]⟩, -1), (⟨6, 767, 0, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 1919, 0, 9, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1023, 0, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 2047, 0, 9, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1919, 0, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6015, 0, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 2047, 0, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6143, 0, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 5951, 1, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7103, 0, 11, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6655, 0, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 7167, 0, 11, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 7103, 0, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8159, 0, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7167, 0, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8191, 0, 12, #[0, 0, 0, 0, 1, 0]⟩, -1)]⟩
 
@@ -775,6 +807,7 @@ theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
 
 theorem witnessOK1 :
     degreeRowCachedMasksOK pattern1 sizeOK1 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00255.vertex0 witnesses1 row1 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
@@ -791,8 +824,8 @@ theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
   rowOK1 H w D hD
 
 noncomputable def pattern3 : Pattern :=
-  replayPatternAt 3 ⟨255, (0, 1), (2, 3), #[0, 0, 0, 1, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨255, (0, 1), (2, 3), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v03326 (by decide +kernel))
 
 noncomputable def row3 : WeightedRow := ⟨mkRat (-1382779) 67108864, #[(⟨5, 255, 0, 7, #[0, 0, 0, 1, 0]⟩, 1), (⟨5, 255, 0, 7, #[0, 0, 1, 1, 0]⟩, -1), (⟨6, 1783, 2, 5, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6007, 0, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 1919, 0, 9, #[0, 0, 0, 1, 0, 0]⟩, -2), (⟨6, 6015, 0, 9, #[0, 0, 0, 1, 0, 0]⟩, -2), (⟨6, 2047, 0, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6143, 0, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6014, 3, 9, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 8157, 0, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7103, 0, 11, #[0, 0, 0, 0, 0, 1]⟩, -2), (⟨6, 8159, 0, 12, #[0, 0, 0, 0, 1, 0]⟩, -2), (⟨6, 7167, 0, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8191, 0, 12, #[0, 0, 0, 0, 1, 0]⟩, -1)]⟩
 
@@ -802,6 +835,7 @@ theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
 
 theorem witnessOK3 :
     degreeRowCachedMasksOK pattern3 sizeOK3 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00255.vertex2 witnesses3 row3 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
@@ -811,8 +845,8 @@ theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK3)
 
 noncomputable def pattern4 : Pattern :=
-  replayPatternAt 3 ⟨255, (0, 1), (2, 3), #[0, 0, 0, 1, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨255, (0, 1), (2, 3), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v03326 (by decide +kernel))
 
 noncomputable def row4 : WeightedRow := ⟨mkRat (-280069) 67108864, #[(⟨5, 255, 0, 7, #[0, 0, 0, 1, 0]⟩, 1), (⟨5, 255, 0, 7, #[0, 0, 0, 1, 1]⟩, -1), (⟨6, 5875, 5, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 6014, 3, 9, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 5951, 1, 12, #[0, 0, 0, 0, 1, 0]⟩, -2), (⟨6, 7103, 0, 11, #[0, 0, 1, 0, 0, 0]⟩, -2), (⟨6, 6655, 0, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 7167, 0, 11, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6014, 3, 9, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 8157, 0, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7103, 0, 11, #[0, 0, 0, 0, 0, 1]⟩, -2), (⟨6, 8159, 0, 12, #[0, 0, 0, 0, 1, 0]⟩, -2), (⟨6, 7167, 0, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8191, 0, 12, #[0, 0, 0, 0, 1, 0]⟩, -1)]⟩
 
@@ -822,6 +856,7 @@ theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
 
 theorem witnessOK4 :
     degreeRowCachedMasksOK pattern4 sizeOK4 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00255.vertex4 witnesses4 row4 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
@@ -831,8 +866,8 @@ theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK4)
 
 noncomputable def pattern5 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (1, 2), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (1, 2), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08982 (by decide +kernel))
 
 noncomputable def row5 : WeightedRow := ⟨mkRat (-542211) 67108864, #[(⟨6, 1783, 2, 5, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 5, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6647, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7159, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 15343, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39671, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 48111, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39678, 3, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 4, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 48119, 4, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48061, 0, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 113647, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48755, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 48887, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113967, 3, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114159, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114167, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114175, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -842,6 +877,7 @@ theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
 
 theorem witnessOK5 :
     degreeRowCachedMasksOK pattern5 sizeOK5 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex0 witnesses5 row5 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
@@ -851,8 +887,8 @@ theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK5)
 
 noncomputable def pattern6 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (1, 2), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (1, 2), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08982 (by decide +kernel))
 
 noncomputable def row6 : WeightedRow := ⟨mkRat (-368599) 33554432, #[(⟨6, 1783, 2, 5, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 5, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨7, 6895, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7159, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7927, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 15343, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44007, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44527, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48111, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44013, 3, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 4, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48115, 4, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48119, 4, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113643, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 0, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48887, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 112111, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114166, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114174, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -862,6 +898,7 @@ theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
 
 theorem witnessOK6 :
     degreeRowCachedMasksOK pattern6 sizeOK6 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex1 witnesses6 row6 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
@@ -878,8 +915,8 @@ theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
   rowOK6 H w D hD
 
 noncomputable def pattern8 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (1, 2), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (1, 2), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08982 (by decide +kernel))
 
 noncomputable def row8 : WeightedRow := ⟨mkRat (-137045) 16777216, #[(⟨6, 1783, 2, 5, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 5, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨7, 39655, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39671, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44007, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44015, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44527, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48111, 2, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48045, 0, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48061, 0, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 111599, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 113643, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111979, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113967, 3, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114031, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 112111, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114168, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114171, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114174, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -889,6 +926,7 @@ theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
 
 theorem witnessOK8 :
     degreeRowCachedMasksOK pattern8 sizeOK8 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex3 witnesses8 row8 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
@@ -898,8 +936,8 @@ theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK8)
 
 noncomputable def pattern9 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (1, 2), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (1, 2), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08982 (by decide +kernel))
 
 noncomputable def row9 : WeightedRow := ⟨mkRat (-334367) 67108864, #[(⟨6, 1783, 2, 5, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 5, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨7, 39662, 3, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39678, 3, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44013, 3, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44027, 4, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 48115, 4, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48119, 4, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48045, 0, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48061, 0, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 111599, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 113643, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113974, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114039, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114166, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114168, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114171, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114174, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -909,6 +947,7 @@ theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
 
 theorem witnessOK9 :
     degreeRowCachedMasksOK pattern9 sizeOK9 4 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex4 witnesses9 row9 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
@@ -918,8 +957,8 @@ theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK9)
 
 noncomputable def pattern10 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (1, 2), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (1, 2), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08982 (by decide +kernel))
 
 noncomputable def row10 : WeightedRow := ⟨mkRat (-56495) 33554432, #[(⟨6, 1783, 2, 5, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 5, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨7, 44461, 0, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48755, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 0, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 48759, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 44923, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48887, 0, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111979, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113967, 3, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114031, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 112111, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113974, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114039, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114166, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114168, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114171, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -2), (⟨7, 114174, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 8, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -929,6 +968,7 @@ theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
 
 theorem witnessOK10 :
     degreeRowCachedMasksOK pattern10 sizeOK10 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex5 witnesses10 row10 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
@@ -938,8 +978,8 @@ theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK10)
 
 noncomputable def pattern11 : Pattern :=
-  replayPatternAt 3 ⟨255, (0, 2), (2, 3), #[0, 0, 0, 1, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨255, (0, 2), (2, 3), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v03446 (by decide +kernel))
 
 noncomputable def row11 : WeightedRow := ⟨mkRat (33521) 33554432, #[(⟨5, 255, 1, 7, #[0, 0, 0, 1, 0]⟩, 1), (⟨5, 255, 1, 7, #[0, 0, 0, 2, 0]⟩, -1), (⟨6, 1783, 2, 6, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 2, 6, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 6, 9, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 2047, 2, 9, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6007, 0, 1, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6015, 1, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6015, 5, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6143, 1, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6014, 3, 10, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7103, 4, 8, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 7103, 8, 11, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 7167, 3, 12, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 8157, 0, 2, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 8159, 2, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 8159, 6, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 8191, 2, 12, #[0, 0, 0, 0, 1, 0]⟩, -1)]⟩
 
@@ -949,6 +989,7 @@ theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
 
 theorem witnessOK11 :
     degreeRowCachedMasksOK pattern11 sizeOK11 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00255.vertex3 witnesses11 row11 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
@@ -958,8 +999,8 @@ theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK11)
 
 noncomputable def pattern12 : Pattern :=
-  replayPatternAt 3 ⟨255, (0, 2), (2, 3), #[0, 0, 0, 1, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨255, (0, 2), (2, 3), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v03446 (by decide +kernel))
 
 noncomputable def row12 : WeightedRow := ⟨mkRat (-49461) 33554432, #[(⟨5, 255, 1, 7, #[0, 0, 0, 1, 0]⟩, 1), (⟨5, 255, 1, 7, #[1, 0, 0, 1, 0]⟩, -1), (⟨6, 767, 1, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 1919, 2, 6, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1023, 1, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 2047, 2, 9, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1919, 0, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6015, 1, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 2047, 1, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6143, 1, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 5951, 2, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7103, 4, 8, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6655, 1, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 7167, 3, 12, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7103, 0, 8, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8159, 2, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7167, 1, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8191, 2, 12, #[0, 0, 0, 0, 1, 0]⟩, -1)]⟩
 
@@ -969,6 +1010,7 @@ theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
 
 theorem witnessOK12 :
     degreeRowCachedMasksOK pattern12 sizeOK12 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00255.vertex0 witnesses12 row12 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
@@ -978,8 +1020,8 @@ theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK12)
 
 noncomputable def pattern13 : Pattern :=
-  replayPatternAt 3 ⟨255, (0, 2), (2, 3), #[0, 0, 0, 1, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨255, (0, 2), (2, 3), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v03446 (by decide +kernel))
 
 noncomputable def row13 : WeightedRow := ⟨mkRat (-237879) 67108864, #[(⟨5, 255, 1, 7, #[0, 0, 0, 1, 0]⟩, 1), (⟨5, 255, 1, 7, #[0, 1, 0, 1, 0]⟩, -1), (⟨6, 767, 5, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 1919, 6, 9, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1023, 1, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 2047, 2, 9, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1919, 5, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6015, 5, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 2047, 1, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6143, 1, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 5951, 9, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7103, 8, 11, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6655, 1, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 7167, 3, 12, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 7103, 5, 8, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8159, 6, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7167, 1, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8191, 2, 12, #[0, 0, 0, 0, 1, 0]⟩, -1)]⟩
 
@@ -989,6 +1031,7 @@ theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
 
 theorem witnessOK13 :
     degreeRowCachedMasksOK pattern13 sizeOK13 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00255.vertex1 witnesses13 row13 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
@@ -998,8 +1041,8 @@ theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK13)
 
 noncomputable def pattern14 : Pattern :=
-  replayPatternAt 3 ⟨255, (0, 2), (2, 3), #[0, 0, 0, 1, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨255, (0, 2), (2, 3), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v03446 (by decide +kernel))
 
 noncomputable def row14 : WeightedRow := ⟨mkRat (65083) 67108864, #[(⟨5, 255, 1, 7, #[0, 0, 0, 1, 0]⟩, 1), (⟨5, 255, 1, 7, #[0, 0, 1, 1, 0]⟩, -1), (⟨6, 1783, 0, 2, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6007, 0, 1, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 0, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6015, 1, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 1919, 5, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6015, 5, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 2047, 1, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6143, 1, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6014, 1, 3, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 8157, 0, 2, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 7103, 0, 8, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8159, 2, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7103, 5, 8, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8159, 6, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7167, 1, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8191, 2, 12, #[0, 0, 0, 0, 1, 0]⟩, -1)]⟩
 
@@ -1009,6 +1052,7 @@ theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
 
 theorem witnessOK14 :
     degreeRowCachedMasksOK pattern14 sizeOK14 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00255.vertex2 witnesses14 row14 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1018,8 +1062,8 @@ theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK14)
 
 noncomputable def pattern15 : Pattern :=
-  replayPatternAt 3 ⟨255, (0, 2), (2, 3), #[0, 0, 0, 1, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨255, (0, 2), (2, 3), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v03446 (by decide +kernel))
 
 noncomputable def row15 : WeightedRow := ⟨mkRat (-35379) 67108864, #[(⟨5, 255, 1, 7, #[0, 0, 0, 1, 0]⟩, 1), (⟨5, 255, 1, 7, #[0, 0, 0, 1, 1]⟩, -1), (⟨6, 5875, 6, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 6014, 3, 10, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 5951, 2, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7103, 4, 8, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 5951, 9, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7103, 8, 11, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6655, 1, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 7167, 3, 12, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6014, 1, 3, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 8157, 0, 2, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 7103, 0, 8, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8159, 2, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7103, 5, 8, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8159, 6, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7167, 1, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8191, 2, 12, #[0, 0, 0, 0, 1, 0]⟩, -1)]⟩
 
@@ -1029,6 +1073,7 @@ theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
 
 theorem witnessOK15 :
     degreeRowCachedMasksOK pattern15 sizeOK15 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00255.vertex4 witnesses15 row15 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1078,8 +1123,8 @@ set_option maxRecDepth 30000
 set_option maxHeartbeats 20000000
 
 noncomputable def pattern0 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (1, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (1, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08988 (by decide +kernel))
 
 noncomputable def row0 : WeightedRow := ⟨mkRat (-493825) 33554432, #[(⟨6, 1783, 2, 6, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 6, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6647, 2, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7159, 2, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7159, 2, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 15343, 2, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39671, 0, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 2, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 2, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48111, 2, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39678, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 4, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48119, 4, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48061, 0, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 3, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 3, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48755, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 9, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48887, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113967, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 3, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 4, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -1089,6 +1134,7 @@ theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
 
 theorem witnessOK0 :
     degreeRowCachedMasksOK pattern0 sizeOK0 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex0 witnesses0 row0 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1098,8 +1144,8 @@ theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK0)
 
 noncomputable def pattern1 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (1, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (1, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08988 (by decide +kernel))
 
 noncomputable def row1 : WeightedRow := ⟨mkRat (-842901) 67108864, #[(⟨6, 1783, 2, 6, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 6, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨7, 6895, 2, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7159, 2, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7927, 2, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 15343, 2, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44007, 1, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 2, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44527, 2, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48111, 2, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44013, 3, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 4, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48115, 4, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48119, 4, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 3, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113643, 3, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 3, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 3, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48887, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 112111, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114166, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114174, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -1109,6 +1155,7 @@ theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
 
 theorem witnessOK1 :
     degreeRowCachedMasksOK pattern1 sizeOK1 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex1 witnesses1 row1 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1118,8 +1165,8 @@ theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK1)
 
 noncomputable def pattern2 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (1, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (1, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08988 (by decide +kernel))
 
 noncomputable def row2 : WeightedRow := ⟨mkRat (-623127) 67108864, #[(⟨6, 1783, 2, 6, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 6, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨7, 6895, 7, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7159, 2, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7927, 2, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 15343, 2, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44007, 1, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 2, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44527, 2, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48111, 2, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44013, 3, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48115, 4, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48119, 4, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113643, 3, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 3, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 9, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48887, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 3, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 112111, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 4, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 4, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114166, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114174, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -1129,6 +1176,7 @@ theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
 
 theorem witnessOK2 :
     degreeRowCachedMasksOK pattern2 sizeOK2 2 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex2 witnesses2 row2 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1138,8 +1186,8 @@ theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK2)
 
 noncomputable def pattern3 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (1, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (1, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08988 (by decide +kernel))
 
 noncomputable def row3 : WeightedRow := ⟨mkRat (-139413) 16777216, #[(⟨6, 1783, 2, 6, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨7, 39655, 0, 1, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39671, 0, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44007, 1, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 2, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44007, 1, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 2, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44527, 2, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48111, 2, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48045, 0, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48061, 0, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 3, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113643, 3, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 3, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111979, 1, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113967, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 3, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 112111, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114168, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114174, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -1149,6 +1197,7 @@ theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
 
 theorem witnessOK3 :
     degreeRowCachedMasksOK pattern3 sizeOK3 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex3 witnesses3 row3 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1158,8 +1207,8 @@ theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK3)
 
 noncomputable def pattern4 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (1, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (1, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08988 (by decide +kernel))
 
 noncomputable def row4 : WeightedRow := ⟨mkRat (-1852271) 67108864, #[(⟨6, 1783, 2, 6, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 6, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨7, 39662, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39678, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44013, 3, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 4, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44013, 3, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48115, 4, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48119, 4, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48045, 0, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48061, 0, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 3, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113643, 3, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 3, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113974, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 4, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 4, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114166, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114168, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114174, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -1169,6 +1218,7 @@ theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
 
 theorem witnessOK4 :
     degreeRowCachedMasksOK pattern4 sizeOK4 4 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex4 witnesses4 row4 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1178,8 +1228,8 @@ theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK4)
 
 noncomputable def pattern5 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (1, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (1, 3), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08988 (by decide +kernel))
 
 noncomputable def row5 : WeightedRow := ⟨mkRat (-867171) 67108864, #[(⟨6, 1783, 2, 6, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 6, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨7, 44461, 3, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48755, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 3, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 9, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48887, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111979, 1, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113967, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 3, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 112111, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 3, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113974, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 4, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 4, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114166, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 4, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114168, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 8, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114174, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 8, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -1189,6 +1239,7 @@ theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
 
 theorem witnessOK5 :
     degreeRowCachedMasksOK pattern5 sizeOK5 5 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex5 witnesses5 row5 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1198,8 +1249,8 @@ theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK5)
 
 noncomputable def pattern6 : Pattern :=
-  replayPatternAt 3 ⟨255, (0, 4), (2, 3), #[0, 0, 0, 1, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨255, (0, 4), (2, 3), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v03495 (by decide +kernel))
 
 noncomputable def row6 : WeightedRow := ⟨mkRat (-4929823) 67108864, #[(⟨5, 255, 3, 7, #[0, 0, 0, 1, 0]⟩, 1), (⟨5, 255, 3, 7, #[0, 0, 0, 2, 0]⟩, -1), (⟨6, 1783, 2, 7, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 3, 6, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 6, 10, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 2047, 4, 9, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6007, 0, 10, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6015, 4, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6015, 8, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6143, 4, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6014, 3, 5, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 7103, 2, 8, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 7103, 7, 11, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 7167, 3, 11, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 8157, 0, 9, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 8159, 4, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 8159, 8, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 8191, 4, 12, #[0, 0, 0, 0, 1, 0]⟩, -1)]⟩
 
@@ -1209,6 +1260,7 @@ theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
 
 theorem witnessOK6 :
     degreeRowCachedMasksOK pattern6 sizeOK6 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00255.vertex3 witnesses6 row6 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1218,8 +1270,8 @@ theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK6)
 
 noncomputable def pattern7 : Pattern :=
-  replayPatternAt 3 ⟨255, (0, 4), (2, 3), #[0, 0, 0, 1, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨255, (0, 4), (2, 3), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v03495 (by decide +kernel))
 
 noncomputable def row7 : WeightedRow := ⟨mkRat (-75681) 33554432, #[(⟨5, 255, 3, 7, #[0, 0, 0, 1, 0]⟩, 1), (⟨5, 255, 3, 7, #[1, 0, 0, 1, 0]⟩, -1), (⟨6, 767, 3, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 1919, 3, 6, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1023, 3, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 2047, 4, 9, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1919, 3, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6015, 4, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 2047, 4, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6143, 4, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 5951, 0, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7103, 2, 8, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 6655, 1, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7167, 3, 11, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 7103, 2, 8, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8159, 4, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7167, 3, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8191, 4, 12, #[0, 0, 0, 0, 1, 0]⟩, -1)]⟩
 
@@ -1229,6 +1281,7 @@ theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
 
 theorem witnessOK7 :
     degreeRowCachedMasksOK pattern7 sizeOK7 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00255.vertex0 witnesses7 row7 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1238,8 +1291,8 @@ theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK7)
 
 noncomputable def pattern8 : Pattern :=
-  replayPatternAt 3 ⟨255, (0, 4), (2, 3), #[0, 0, 0, 1, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨255, (0, 4), (2, 3), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v03495 (by decide +kernel))
 
 noncomputable def row8 : WeightedRow := ⟨mkRat (-336833) 33554432, #[(⟨5, 255, 3, 7, #[0, 0, 0, 1, 0]⟩, 1), (⟨5, 255, 3, 7, #[0, 1, 0, 1, 0]⟩, -1), (⟨6, 767, 7, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 1919, 6, 10, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1023, 3, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 2047, 4, 9, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 1919, 6, 10, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6015, 8, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 2047, 4, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6143, 4, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 5951, 5, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7103, 7, 11, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6655, 1, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7167, 3, 11, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 7103, 7, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8159, 8, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7167, 3, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8191, 4, 12, #[0, 0, 0, 0, 1, 0]⟩, -1)]⟩
 
@@ -1249,6 +1302,7 @@ theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
 
 theorem witnessOK8 :
     degreeRowCachedMasksOK pattern8 sizeOK8 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00255.vertex1 witnesses8 row8 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1258,8 +1312,8 @@ theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK8)
 
 noncomputable def pattern9 : Pattern :=
-  replayPatternAt 3 ⟨255, (0, 4), (2, 3), #[0, 0, 0, 1, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨255, (0, 4), (2, 3), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v03495 (by decide +kernel))
 
 noncomputable def row9 : WeightedRow := ⟨mkRat (-753187) 8388608, #[(⟨5, 255, 3, 7, #[0, 0, 0, 1, 0]⟩, 1), (⟨5, 255, 3, 7, #[0, 0, 1, 1, 0]⟩, -1), (⟨6, 1783, 2, 7, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6007, 0, 10, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 1919, 3, 6, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6015, 4, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 1919, 6, 10, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6015, 8, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 2047, 4, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6143, 4, 9, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨6, 6014, 3, 5, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 8157, 0, 9, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 7103, 2, 8, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8159, 4, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7103, 7, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8159, 8, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7167, 3, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8191, 4, 12, #[0, 0, 0, 0, 1, 0]⟩, -1)]⟩
 
@@ -1269,6 +1323,7 @@ theorem sizeOK9 : size pattern9 ≤ 6 := by decide +kernel
 
 theorem witnessOK9 :
     degreeRowCachedMasksOK pattern9 sizeOK9 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00255.vertex2 witnesses9 row9 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1278,8 +1333,8 @@ theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK9)
 
 noncomputable def pattern10 : Pattern :=
-  replayPatternAt 3 ⟨255, (0, 4), (2, 3), #[0, 0, 0, 1, 0]⟩
-    (ReplayMin.Minimum5.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 3 ⟨255, (0, 4), (2, 3), #[0, 0, 0, 1, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v03495 (by decide +kernel))
 
 noncomputable def row10 : WeightedRow := ⟨mkRat (-442845) 67108864, #[(⟨5, 255, 3, 7, #[0, 0, 0, 1, 0]⟩, 1), (⟨5, 255, 3, 7, #[0, 0, 0, 1, 1]⟩, -1), (⟨6, 5875, 0, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 6014, 3, 5, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨6, 5951, 0, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7103, 2, 8, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 5951, 5, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7103, 7, 11, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6655, 1, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7167, 3, 11, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨6, 6014, 3, 5, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 8157, 0, 9, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨6, 7103, 2, 8, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8159, 4, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7103, 7, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8159, 8, 12, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨6, 7167, 3, 11, #[0, 0, 0, 0, 0, 1]⟩, -1), (⟨6, 8191, 4, 12, #[0, 0, 0, 0, 1, 0]⟩, -1)]⟩
 
@@ -1289,6 +1344,7 @@ theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
 
 theorem witnessOK10 :
     degreeRowCachedMasksOK pattern10 sizeOK10 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00255.vertex4 witnesses10 row10 = true := by
+  apply DegreeReuse.checkMasks_sound
   decide +kernel
 
 theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1298,8 +1354,8 @@ theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK10)
 
 noncomputable def pattern11 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08995 (by decide +kernel))
 
 noncomputable def row11 : WeightedRow := ⟨mkRat (-1458083) 67108864, #[(⟨6, 1783, 2, 7, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 7, #[1, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 6647, 2, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7159, 2, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7159, 2, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 15343, 2, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39671, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 2, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 2, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48111, 2, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39678, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 4, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48119, 4, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48061, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 3, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48755, 5, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 5, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 10, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48887, 5, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113967, 3, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 3, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 3, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 3, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 8, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -1309,6 +1365,7 @@ theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
 
 theorem witnessOK11 :
     degreeRowCachedMasksOK pattern11 sizeOK11 0 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex0 witnesses11 row11 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1318,8 +1375,8 @@ theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK11)
 
 noncomputable def pattern12 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08995 (by decide +kernel))
 
 noncomputable def row12 : WeightedRow := ⟨mkRat (-2854745) 67108864, #[(⟨6, 1783, 2, 7, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 7, #[0, 1, 0, 0, 0, 0]⟩, -1), (⟨7, 6895, 3, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7159, 2, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7927, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 15343, 2, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44007, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 2, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44527, 5, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48111, 2, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44013, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 4, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48115, 4, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48119, 4, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113643, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 5, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 5, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 5, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48887, 5, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 5, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 3, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 112111, 5, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 3, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114166, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114174, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -1329,6 +1386,7 @@ theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
 
 theorem witnessOK12 :
     degreeRowCachedMasksOK pattern12 sizeOK12 1 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex1 witnesses12 row12 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1338,8 +1396,8 @@ theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK12)
 
 noncomputable def pattern13 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08995 (by decide +kernel))
 
 noncomputable def row13 : WeightedRow := ⟨mkRat (-879149) 33554432, #[(⟨6, 1783, 2, 7, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 7, #[0, 0, 1, 0, 0, 0]⟩, -1), (⟨7, 6895, 7, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7159, 2, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 7927, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 15343, 2, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44007, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 2, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44527, 5, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48111, 2, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44013, 3, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48115, 4, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48119, 4, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 3, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113643, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44477, 10, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48759, 10, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44923, 5, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48887, 5, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 10, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 3, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 112111, 5, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 3, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114166, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 8, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114174, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -1349,6 +1407,7 @@ theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
 
 theorem witnessOK13 :
     degreeRowCachedMasksOK pattern13 sizeOK13 2 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex2 witnesses13 row13 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1358,8 +1417,8 @@ theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK13)
 
 noncomputable def pattern14 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08995 (by decide +kernel))
 
 noncomputable def row14 : WeightedRow := ⟨mkRat (-318939) 33554432, #[(⟨6, 1783, 2, 7, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 7, #[0, 0, 0, 1, 0, 0]⟩, -1), (⟨7, 39655, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39671, 0, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44007, 1, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 2, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44007, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44015, 2, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44527, 5, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48111, 2, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48045, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48061, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 3, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113643, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111979, 5, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113967, 3, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 5, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 3, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111983, 10, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114031, 3, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 112111, 5, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114159, 3, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114168, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 8, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114174, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -1369,6 +1428,7 @@ theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
 
 theorem witnessOK14 :
     degreeRowCachedMasksOK pattern14 sizeOK14 3 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex3 witnesses14 row14 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1378,8 +1438,8 @@ theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
     (replayDegreeOK_of_cachedMasks _ _ _ _ _ _ witnessOK14)
 
 noncomputable def pattern15 : Pattern :=
-  replayPatternAt 4 ⟨1783, (0, 3), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (ReplayMin.Minimum6.minimum _ (by decide +kernel)) (by decide +kernel)
+  DegreeReuse.fromVerified 4 ⟨1783, (0, 3), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
+    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v08995 (by decide +kernel))
 
 noncomputable def row15 : WeightedRow := ⟨mkRat (-1372693) 67108864, #[(⟨6, 1783, 2, 7, #[0, 0, 0, 0, 0, 0]⟩, 1), (⟨6, 1783, 2, 7, #[0, 0, 0, 0, 1, 0]⟩, -1), (⟨7, 39662, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 39678, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44013, 3, 6, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 4, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44013, 3, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 44027, 4, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48115, 4, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48119, 4, 8, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48045, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 48061, 0, 11, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 7, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111595, 1, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 111599, 3, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113643, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113647, 3, 9, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113974, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 113975, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114038, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114039, 4, 15, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114166, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114167, 4, 12, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114168, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114169, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114170, 8, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114171, 8, 16, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114174, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1), (⟨7, 114175, 8, 13, #[0, 0, 0, 0, 0, 0, 0]⟩, -1)]⟩
 
@@ -1389,6 +1449,7 @@ theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
 
 theorem witnessOK15 :
     degreeRowCachedMasksOK pattern15 sizeOK15 4 EN.Certificate.ReplayDegreeMaskRows.Size6Mask01783.vertex4 witnesses15 row15 = true := by
+  apply DegreeReuse.ordered_sound
   decide +kernel
 
 theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
