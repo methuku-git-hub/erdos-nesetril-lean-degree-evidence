@@ -3,7 +3,7 @@ module
 public import EN.Certificate.ReplayContributionSupport
 public import ENReplay.Batches.Degree.B0000
 public import ENReplay.Batches.Degree.B0004
-public import ENReplay.Batches.Degree.B0006
+
 public import ENReplay.Batches.Degree.B0008
 public import ENReplay.Batches.Degree.B0012
 

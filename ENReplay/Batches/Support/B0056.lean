@@ -1,10 +1,10 @@
 module
 
 public import EN.Certificate.ReplayContributionSupport
-public import ENReplay.Batches.Degree.B0224
+public import ENReplay.Batches.Degree.B0222
 public import ENReplay.Batches.Degree.B0228
 public import ENReplay.Batches.Degree.B0232
-public import ENReplay.Batches.Degree.B0234
+
 public import ENReplay.Batches.Degree.B0236
 
 @[expose] public section
