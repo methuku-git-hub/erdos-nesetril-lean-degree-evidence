@@ -1,5 +1,6 @@
 module
 public import EN.Certificate.ReplayDegreeMasks
+public import ENReplay.DirectMarks
 
 @[expose] public section
 namespace EN.Certificate.DegreeReuse
@@ -97,7 +98,7 @@ def select : List (Fin 6 × ReplayLabel) → List (VerifiedReplayKey × CheckedM
     Option (List PatternKey)
   | [], [] => some []
   | (n, r) :: rs, (t, p) :: ws =>
-    if (if r.leaves = zeros n then testMove n r t.key p else maskMoveMatches n r t.key p) then
+    if DirectMarks.check n r t.key p then
       (select rs ws).map (t.key :: ·)
     else none
   | _, _ => none
@@ -106,15 +107,14 @@ theorem select_eq (rs : List (Fin 6 × ReplayLabel)) (ws : List (VerifiedReplayK
     select rs ws = replayMaskMoveKeys rs ws := by
   induction rs generalizing ws with
   | nil => cases ws <;> rfl
-  | cons a rs ih =>
-    obtain ⟨n,r⟩ := a
+  | cons r rs ih =>
+    obtain ⟨n,r⟩ := r
     cases ws with
     | nil => rfl
     | cons w ws =>
       obtain ⟨t,p⟩ := w
-      by_cases h : r.leaves = zeros n
-      · simp only [select, replayMaskMoveKeys, h, ↓reduceIte, ih, testMove_eq _ _ _ _ h]
-      · simp only [select, replayMaskMoveKeys, h, ↓reduceIte, ih]
+      simp only [select, replayMaskMoveKeys, DirectMarks.check_eq, ih]
+
 def checkMasks (K : Pattern) (h : size K ≤ 6) (i : K.Active)
     (data : CheckedDegreeMasks) (witnesses : List (VerifiedReplayKey × CheckedMaskMove))
     (row : WeightedRow) : Bool :=
