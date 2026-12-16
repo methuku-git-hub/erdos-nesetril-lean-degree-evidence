@@ -88,7 +88,6 @@ ENReplay.Batches.Support.B0060
 ENReplay.Batches.Support.B0064
 ENReplay.Batches.Support.B0068
 ENReplay.Coefficients.DegreeSource00000
-ENReplay.Coefficients.DegreeSource01536
 ENReplay.Coefficients.DegreeSource03072
 ENReplay.Coefficients.DegreeSource04608
 ENReplay.Coefficients.DegreeSource06144
@@ -99,6 +98,9 @@ ENReplay.Coefficients.DegreeSource12288
 ENReplay.Coefficients.DegreeSource13824
 ENReplay.Coefficients.DegreeSource15360
 ENReplay.Coefficients.DegreeSource16896
+ENReplay.DegreeTransfer.Extensions
+ENReplay.DegreeTransfer.Literal
+ENReplay.DegreeTransfer.More
 ENReplay.DegreeTransfer.P000
 ENReplay.DegreeTransfer.P001
 ENReplay.DegreeTransfer.P002
@@ -106,8 +108,6 @@ ENReplay.DegreeTransfer.P003
 ENReplay.DegreeTransfer.P004
 ENReplay.DegreeTransfer.P005
 ENReplay.DegreeTransfer.P006
-ENReplay.DegreeTransfer.Extensions
-ENReplay.DegreeTransfer.More
 ENReplay.DegreeTransfer.R000
 ENReplay.DegreeTransfer.R001
 ENReplay.DegreeTransfer.R002
@@ -116,4 +116,6 @@ ENReplay.DegreeTransfer.R004
 ENReplay.DegreeTransfer.R005
 ENReplay.DegreeTransfer.ReusableChecks
 ENReplay.DegreeTransfer.VerifiedPattern
-ENReplay.DegreeTransfer.Literal
+ENReplay.Numeric.DegreeEvidence.Inputs0Part000
+ENReplay.Numeric.DegreeEvidence.Inputs0Part001
+ENReplay.Numeric.DegreeEvidence.Inputs0Part002

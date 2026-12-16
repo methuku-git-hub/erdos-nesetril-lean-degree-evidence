@@ -107,7 +107,7 @@ noncomputable def pattern1 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨221, (0, 4), (2, 3), #[0, 0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02754 (by decide +kernel))
 
-noncomputable def row1 : WeightedRow := ⟨mkRat (-6417855) 67108864, degreeTerms% "02754 1;02756 -1;06297 -1;07859 -1;09683 -1;10702 -1;10332 -1;11241 -1;13584 -1;14023 -1;12543 -1;12995 -1;12950 -1;13797 -1;14668 -1;14878 -1;14813 -1;15116 -1"⟩
+noncomputable def row1 : WeightedRow := ⟨mkRat (-6417855) 67108864, degreeTerms% "02754 1;02756 -1;06297 -1;09683 -1;07859 -1;10702 -1;12543 -1;12950 -1;12995 -1;13797 -1;10332 -1;13584 -1;11241 -1;14023 -1;14668 -1;14813 -1;14878 -1;15116 -1"⟩
 
 noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02756 P000.0000;06297 P000.0001;09683 P000.0002;07859 P000.0003;10702 P000.0004;12543 P000.0046;12950 P000.0006;12995 P000.0007;13797 P000.0008;10332 P000.0034;13584 P000.0010;11241 P000.0011;14023 P000.0012;14668 P000.0047;14813 P000.0014;14878 P000.0031;15116 P000.0016"
 
@@ -115,7 +115,7 @@ theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
 
 theorem witnessOK1 :
     degreeRowCachedMasksOK pattern1 sizeOK1 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex3 witnesses1 row1 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
@@ -126,7 +126,7 @@ theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern2 : Pattern := pattern1
 
-noncomputable def row2 : WeightedRow := ⟨mkRat (-1209377) 33554432, degreeTerms% "02754 1;02763 -1;05676 -1;07859 -1;07703 -1;10702 -1;10006 -1;11241 -1;13083 -1;14023 -1;09728 -1;12995 -1;10616 -1;13797 -1;13539 -1;14878 -1;13915 -1;15116 -1"⟩
+noncomputable def row2 : WeightedRow := ⟨mkRat (-1209377) 33554432, degreeTerms% "02754 1;02763 -1;05676 -1;07703 -1;09728 -1;10616 -1;07859 -1;10702 -1;12995 -1;13797 -1;10006 -1;13083 -1;13539 -1;13915 -1;11241 -1;14023 -1;14878 -1;15116 -1"⟩
 
 noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02763 P000.0000;05676 P000.0029;07703 P000.0026;09728 P000.0036;10616 P000.0028;07859 P000.0003;10702 P000.0004;12995 P000.0007;13797 P000.0008;10006 P000.0019;13083 P000.0020;13539 P000.0023;13915 P000.0024;11241 P000.0011;14023 P000.0012;14878 P000.0031;15116 P000.0016"
 
@@ -134,7 +134,7 @@ theorem sizeOK2 : size pattern2 ≤ 6 := sizeOK1
 
 theorem witnessOK2 :
     degreeRowCachedMasksOK pattern2 sizeOK2 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex1 witnesses2 row2 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
@@ -145,7 +145,7 @@ theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern3 : Pattern := pattern1
 
-noncomputable def row3 : WeightedRow := ⟨mkRat (947895) 67108864, degreeTerms% "02754 1;02768 -1;05612 -1;09683 -1;07703 -1;10702 -1;09850 -1;13584 -1;13083 -1;14023 -1;07770 -1;12950 -1;10616 -1;13797 -1;11103 -1;14813 -1;13915 -1;15116 -1"⟩
+noncomputable def row3 : WeightedRow := ⟨mkRat (947895) 67108864, degreeTerms% "02754 1;02768 -1;05612 -1;07703 -1;07770 -1;10616 -1;09683 -1;10702 -1;12950 -1;13797 -1;09850 -1;13083 -1;11103 -1;13915 -1;13584 -1;14023 -1;14813 -1;15116 -1"⟩
 
 noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02768 P000.0000;05612 P000.0025;07703 P000.0026;07770 P000.0027;10616 P000.0028;09683 P000.0002;10702 P000.0004;12950 P000.0006;13797 P000.0008;09850 P000.0018;13083 P000.0020;11103 P000.0022;13915 P000.0024;13584 P000.0010;14023 P000.0012;14813 P000.0014;15116 P000.0016"
 
@@ -153,7 +153,7 @@ theorem sizeOK3 : size pattern3 ≤ 6 := sizeOK1
 
 theorem witnessOK3 :
     degreeRowCachedMasksOK pattern3 sizeOK3 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex0 witnesses3 row3 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
@@ -164,7 +164,7 @@ theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern4 : Pattern := pattern1
 
-noncomputable def row4 : WeightedRow := ⟨mkRat (-1811655) 67108864, degreeTerms% "02754 1;02755 -1;08269 -1;10332 -1;10006 -1;11241 -1;09850 -1;13584 -1;13083 -1;14023 -1;10321 -1;14668 -1;13539 -1;14878 -1;11103 -1;14813 -1;13915 -1;15116 -1"⟩
+noncomputable def row4 : WeightedRow := ⟨mkRat (-1811655) 67108864, degreeTerms% "02754 1;02755 -1;08269 -1;09850 -1;10006 -1;13083 -1;10321 -1;11103 -1;13539 -1;13915 -1;10332 -1;13584 -1;11241 -1;14023 -1;14668 -1;14813 -1;14878 -1;15116 -1"⟩
 
 noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02755 P000.0000;08269 P000.0017;09850 P000.0018;10006 P000.0019;13083 P000.0020;10321 P000.0040;11103 P000.0022;13539 P000.0023;13915 P000.0024;10332 P000.0034;13584 P000.0010;11241 P000.0011;14023 P000.0012;14668 P000.0047;14813 P000.0014;14878 P000.0031;15116 P000.0016"
 
@@ -172,7 +172,7 @@ theorem sizeOK4 : size pattern4 ≤ 6 := sizeOK1
 
 theorem witnessOK4 :
     degreeRowCachedMasksOK pattern4 sizeOK4 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex4 witnesses4 row4 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
@@ -183,7 +183,7 @@ theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern5 : Pattern := pattern1
 
-noncomputable def row5 : WeightedRow := ⟨mkRat (-2411649) 67108864, degreeTerms% "02754 1;02759 -1;06279 -1;12543 -1;09728 -1;12995 -1;07770 -1;12950 -1;10616 -1;13797 -1;10321 -1;14668 -1;13539 -1;14878 -1;11103 -1;14813 -1;13915 -1;15116 -1"⟩
+noncomputable def row5 : WeightedRow := ⟨mkRat (-2411649) 67108864, degreeTerms% "02754 1;02759 -1;06279 -1;07770 -1;09728 -1;10616 -1;12543 -1;12950 -1;12995 -1;13797 -1;10321 -1;11103 -1;13539 -1;13915 -1;14668 -1;14813 -1;14878 -1;15116 -1"⟩
 
 noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02759 P000.0000;06279 P000.0032;07770 P000.0027;09728 P000.0036;10616 P000.0028;12543 P000.0046;12950 P000.0006;12995 P000.0007;13797 P000.0008;10321 P000.0040;11103 P000.0022;13539 P000.0023;13915 P000.0024;14668 P000.0047;14813 P000.0014;14878 P000.0031;15116 P000.0016"
 
@@ -191,7 +191,7 @@ theorem sizeOK5 : size pattern5 ≤ 6 := sizeOK1
 
 theorem witnessOK5 :
     degreeRowCachedMasksOK pattern5 sizeOK5 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex2 witnesses5 row5 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
@@ -980,7 +980,7 @@ noncomputable def pattern10 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨221, (0, 1), (0, 1), #[0, 0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02555 (by decide +kernel))
 
-noncomputable def row10 : WeightedRow := ⟨mkRat (-641303) 16777216, degreeTerms% "02555 1;02557 -1;06339 -1;07715 -1;09616 -1;10415 -1;10379 -1;11120 -1;13463 -1;13831 -1;12519 -1;12833 -1;12832 -1;13625 -1;14650 -1;14724 -1;14721 -1;15047 -1"⟩
+noncomputable def row10 : WeightedRow := ⟨mkRat (-641303) 16777216, degreeTerms% "02555 1;02557 -1;06339 -1;09616 -1;07715 -1;10415 -1;12519 -1;12832 -1;12833 -1;13625 -1;10379 -1;13463 -1;11120 -1;13831 -1;14650 -1;14721 -1;14724 -1;15047 -1"⟩
 
 noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02557 P000.0000;06339 P000.0001;09616 P003.1154;07715 P000.0003;10415 P000.0004;12519 P000.0005;12832 R004.1538;12833 P000.0007;13625 P000.0008;10379 P000.0009;13463 P000.0045;11120 P000.0011;13831 P000.0012;14650 P003.1155;14721 P000.0014;14724 P000.0015;15047 P000.0016"
 
@@ -988,7 +988,7 @@ theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
 
 theorem witnessOK10 :
     degreeRowCachedMasksOK pattern10 sizeOK10 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex3 witnesses10 row10 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
@@ -999,7 +999,7 @@ theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern11 : Pattern := pattern10
 
-noncomputable def row11 : WeightedRow := ⟨mkRat (-1940101) 67108864, degreeTerms% "02555 1;02561 -1;05494 -1;07715 -1;07629 -1;10415 -1;09859 -1;11120 -1;13031 -1;13831 -1;09615 -1;12833 -1;10413 -1;13625 -1;13459 -1;14724 -1;13827 -1;15047 -1"⟩
+noncomputable def row11 : WeightedRow := ⟨mkRat (-1940101) 67108864, degreeTerms% "02555 1;02561 -1;05494 -1;07629 -1;09615 -1;10413 -1;07715 -1;10415 -1;12833 -1;13625 -1;09859 -1;13031 -1;13459 -1;13827 -1;11120 -1;13831 -1;14724 -1;15047 -1"⟩
 
 noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02561 P000.0000;05494 P000.0029;07629 P000.0026;09615 P000.0030;10413 P000.0028;07715 P000.0003;10415 P000.0004;12833 P000.0007;13625 P000.0008;09859 P000.0019;13031 P000.0020;13459 P000.0023;13827 P000.0024;11120 P000.0011;13831 P000.0012;14724 P000.0015;15047 P000.0016"
 
@@ -1007,7 +1007,7 @@ theorem sizeOK11 : size pattern11 ≤ 6 := sizeOK10
 
 theorem witnessOK11 :
     degreeRowCachedMasksOK pattern11 sizeOK11 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex1 witnesses11 row11 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1018,7 +1018,7 @@ theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern12 : Pattern := pattern10
 
-noncomputable def row12 : WeightedRow := ⟨mkRat (-2628495) 67108864, degreeTerms% "02555 1;02562 -1;05493 -1;09616 -1;07629 -1;10415 -1;09857 -1;13463 -1;13031 -1;13831 -1;07712 -1;12832 -1;10413 -1;13625 -1;11116 -1;14721 -1;13827 -1;15047 -1"⟩
+noncomputable def row12 : WeightedRow := ⟨mkRat (-2628495) 67108864, degreeTerms% "02555 1;02562 -1;05493 -1;07629 -1;07712 -1;10413 -1;09616 -1;10415 -1;12832 -1;13625 -1;09857 -1;13031 -1;11116 -1;13827 -1;13463 -1;13831 -1;14721 -1;15047 -1"⟩
 
 noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02562 P000.0035;05493 P000.0025;07629 P000.0026;07712 R004.1539;10413 P000.0028;09616 P003.1154;10415 P000.0004;12832 R004.1538;13625 P000.0008;09857 P000.0018;13031 P000.0020;11116 P000.0022;13827 P000.0024;13463 P000.0045;13831 P000.0012;14721 P000.0014;15047 P000.0016"
 
@@ -1026,7 +1026,7 @@ theorem sizeOK12 : size pattern12 ≤ 6 := sizeOK10
 
 theorem witnessOK12 :
     degreeRowCachedMasksOK pattern12 sizeOK12 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex0 witnesses12 row12 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1037,7 +1037,7 @@ theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern13 : Pattern := pattern10
 
-noncomputable def row13 : WeightedRow := ⟨mkRat (-984611) 67108864, degreeTerms% "02555 1;02556 -1;08298 -1;10379 -1;09859 -1;11120 -1;09857 -1;13463 -1;13031 -1;13831 -1;10374 -1;14650 -1;13459 -1;14724 -1;11116 -1;14721 -1;13827 -1;15047 -1"⟩
+noncomputable def row13 : WeightedRow := ⟨mkRat (-984611) 67108864, degreeTerms% "02555 1;02556 -1;08298 -1;09857 -1;09859 -1;13031 -1;10374 -1;11116 -1;13459 -1;13827 -1;10379 -1;13463 -1;11120 -1;13831 -1;14650 -1;14721 -1;14724 -1;15047 -1"⟩
 
 noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02556 P000.0000;08298 P000.0017;09857 P000.0018;09859 P000.0019;13031 P000.0020;10374 P000.0021;11116 P000.0022;13459 P000.0023;13827 P000.0024;10379 P000.0009;13463 P000.0045;11120 P000.0011;13831 P000.0012;14650 P003.1155;14721 P000.0014;14724 P000.0015;15047 P000.0016"
 
@@ -1045,7 +1045,7 @@ theorem sizeOK13 : size pattern13 ≤ 6 := sizeOK10
 
 theorem witnessOK13 :
     degreeRowCachedMasksOK pattern13 sizeOK13 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex4 witnesses13 row13 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1056,7 +1056,7 @@ theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern14 : Pattern := pattern10
 
-noncomputable def row14 : WeightedRow := ⟨mkRat (-1225137) 67108864, degreeTerms% "02555 1;02558 -1;06335 -1;12519 -1;09615 -1;12833 -1;07712 -1;12832 -1;10413 -1;13625 -1;10374 -1;14650 -1;13459 -1;14724 -1;11116 -1;14721 -1;13827 -1;15047 -1"⟩
+noncomputable def row14 : WeightedRow := ⟨mkRat (-1225137) 67108864, degreeTerms% "02555 1;02558 -1;06335 -1;07712 -1;09615 -1;10413 -1;12519 -1;12832 -1;12833 -1;13625 -1;10374 -1;11116 -1;13459 -1;13827 -1;14650 -1;14721 -1;14724 -1;15047 -1"⟩
 
 noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02558 P000.0000;06335 P000.0032;07712 R004.1539;09615 P000.0030;10413 P000.0028;12519 P000.0005;12832 R004.1538;12833 P000.0007;13625 P000.0008;10374 P000.0021;11116 P000.0022;13459 P000.0023;13827 P000.0024;14650 P003.1155;14721 P000.0014;14724 P000.0015;15047 P000.0016"
 
@@ -1064,7 +1064,7 @@ theorem sizeOK14 : size pattern14 ≤ 6 := sizeOK10
 
 theorem witnessOK14 :
     degreeRowCachedMasksOK pattern14 sizeOK14 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex2 witnesses14 row14 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1233,7 +1233,7 @@ noncomputable def pattern5 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨221, (0, 1), (0, 4), #[0, 0, 1, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02592 (by decide +kernel))
 
-noncomputable def row5 : WeightedRow := ⟨mkRat (-26313) 1048576, degreeTerms% "02592 1;02595 -1;06346 -1;07721 -1;09649 -1;10436 -1;10365 -1;11087 -1;13470 -1;13844 -1;12532 -1;12846 -1;12857 -1;13645 -1;14657 -1;14731 -1;14774 -1;15060 -1"⟩
+noncomputable def row5 : WeightedRow := ⟨mkRat (-26313) 1048576, degreeTerms% "02592 1;02595 -1;06346 -1;07721 -1;09649 -1;10436 -1;12532 -1;12846 -1;12857 -1;13645 -1;10365 -1;11087 -1;13470 -1;13844 -1;14657 -1;14731 -1;14774 -1;15060 -1"⟩
 
 noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02595 P000.0000;06346 P000.0032;07721 P000.0027;09649 P000.0030;10436 P000.0028;12532 P000.0005;12846 P000.0006;12857 R004.1542;13645 P000.0008;10365 P000.0021;11087 P000.0022;13470 P000.0023;13844 P000.0024;14657 P003.1155;14731 P000.0014;14774 P000.0015;15060 P000.0016"
 
@@ -1241,7 +1241,7 @@ theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
 
 theorem witnessOK5 :
     degreeRowCachedMasksOK pattern5 sizeOK5 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex2 witnesses5 row5 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1252,7 +1252,7 @@ theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern6 : Pattern := pattern5
 
-noncomputable def row6 : WeightedRow := ⟨mkRat (-29891) 33554432, degreeTerms% "02592 1;02604 -1;05508 -1;07721 -1;07641 -1;10436 -1;09810 -1;11087 -1;13039 -1;13844 -1;09634 -1;12846 -1;10455 -1;13645 -1;13506 -1;14731 -1;13882 -1;15060 -1"⟩
+noncomputable def row6 : WeightedRow := ⟨mkRat (-29891) 33554432, degreeTerms% "02592 1;02604 -1;05508 -1;07641 -1;07721 -1;10436 -1;09634 -1;10455 -1;12846 -1;13645 -1;09810 -1;13039 -1;11087 -1;13844 -1;13506 -1;13882 -1;14731 -1;15060 -1"⟩
 
 noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02604 P000.0000;05508 P000.0025;07641 P000.0026;07721 P000.0027;10436 P000.0028;09634 P003.1154;10455 P000.0004;12846 P000.0006;13645 P000.0008;09810 P000.0018;13039 P000.0020;11087 P000.0022;13844 P000.0024;13506 P000.0045;13882 P000.0012;14731 P000.0014;15060 P000.0016"
 
@@ -1260,7 +1260,7 @@ theorem sizeOK6 : size pattern6 ≤ 6 := sizeOK5
 
 theorem witnessOK6 :
     degreeRowCachedMasksOK pattern6 sizeOK6 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex0 witnesses6 row6 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1271,7 +1271,7 @@ theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern7 : Pattern := pattern5
 
-noncomputable def row7 : WeightedRow := ⟨mkRat (-37199) 33554432, degreeTerms% "02592 1;02599 -1;05528 -1;09649 -1;07641 -1;10436 -1;09878 -1;13470 -1;13039 -1;13844 -1;07744 -1;12857 -1;10455 -1;13645 -1;11157 -1;14774 -1;13882 -1;15060 -1"⟩
+noncomputable def row7 : WeightedRow := ⟨mkRat (-37199) 33554432, degreeTerms% "02592 1;02599 -1;05528 -1;07641 -1;09649 -1;10436 -1;07744 -1;10455 -1;12857 -1;13645 -1;09878 -1;13039 -1;13470 -1;13844 -1;11157 -1;13882 -1;14774 -1;15060 -1"⟩
 
 noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02599 P000.0000;05528 P000.0029;07641 P000.0026;09649 P000.0030;10436 P000.0028;07744 R004.1543;10455 P000.0004;12857 R004.1542;13645 P000.0008;09878 P000.0019;13039 P000.0020;13470 P000.0023;13844 P000.0024;11157 P000.0011;13882 P000.0012;14774 P000.0015;15060 P000.0016"
 
@@ -1279,7 +1279,7 @@ theorem sizeOK7 : size pattern7 ≤ 6 := sizeOK5
 
 theorem witnessOK7 :
     degreeRowCachedMasksOK pattern7 sizeOK7 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex1 witnesses7 row7 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1290,7 +1290,7 @@ theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern8 : Pattern := pattern5
 
-noncomputable def row8 : WeightedRow := ⟨mkRat (-261573) 16777216, degreeTerms% "02592 1;02593 -1;08250 -1;10365 -1;09810 -1;11087 -1;09878 -1;13470 -1;13039 -1;13844 -1;10388 -1;14657 -1;13506 -1;14731 -1;11157 -1;14774 -1;13882 -1;15060 -1"⟩
+noncomputable def row8 : WeightedRow := ⟨mkRat (-261573) 16777216, degreeTerms% "02592 1;02593 -1;08250 -1;09810 -1;09878 -1;13039 -1;10365 -1;11087 -1;13470 -1;13844 -1;10388 -1;13506 -1;11157 -1;13882 -1;14657 -1;14731 -1;14774 -1;15060 -1"⟩
 
 noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02593 P000.0000;08250 P000.0017;09810 P000.0018;09878 P000.0019;13039 P000.0020;10365 P000.0021;11087 P000.0022;13470 P000.0023;13844 P000.0024;10388 P000.0009;13506 P000.0045;11157 P000.0011;13882 P000.0012;14657 P003.1155;14731 P000.0014;14774 P000.0015;15060 P000.0016"
 
@@ -1298,7 +1298,7 @@ theorem sizeOK8 : size pattern8 ≤ 6 := sizeOK5
 
 theorem witnessOK8 :
     degreeRowCachedMasksOK pattern8 sizeOK8 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex4 witnesses8 row8 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1309,7 +1309,7 @@ theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern9 : Pattern := pattern5
 
-noncomputable def row9 : WeightedRow := ⟨mkRat (-2328271) 67108864, degreeTerms% "02592 1;02594 -1;06356 -1;12532 -1;09634 -1;12846 -1;07744 -1;12857 -1;10455 -1;13645 -1;10388 -1;14657 -1;13506 -1;14731 -1;11157 -1;14774 -1;13882 -1;15060 -1"⟩
+noncomputable def row9 : WeightedRow := ⟨mkRat (-2328271) 67108864, degreeTerms% "02592 1;02594 -1;06356 -1;09634 -1;07744 -1;10455 -1;12532 -1;12846 -1;12857 -1;13645 -1;10388 -1;13506 -1;11157 -1;13882 -1;14657 -1;14731 -1;14774 -1;15060 -1"⟩
 
 noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02594 P000.0000;06356 P000.0001;09634 P003.1154;07744 R004.1543;10455 P000.0004;12532 P000.0005;12846 P000.0006;12857 R004.1542;13645 P000.0008;10388 P000.0009;13506 P000.0045;11157 P000.0011;13882 P000.0012;14657 P003.1155;14731 P000.0014;14774 P000.0015;15060 P000.0016"
 
@@ -1317,7 +1317,7 @@ theorem sizeOK9 : size pattern9 ≤ 6 := sizeOK5
 
 theorem witnessOK9 :
     degreeRowCachedMasksOK pattern9 sizeOK9 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex3 witnesses9 row9 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1489,7 +1489,7 @@ noncomputable def pattern0 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨221, (0, 1), (0, 3), #[0, 0, 1, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02571 (by decide +kernel))
 
-noncomputable def row0 : WeightedRow := ⟨mkRat (-947637) 16777216, degreeTerms% "02571 1;02574 -1;06353 -1;07728 -1;09642 -1;10429 -1;10386 -1;11133 -1;13477 -1;13851 -1;12525 -1;12840 -1;12851 -1;13638 -1;14663 -1;14738 -1;14760 -1;15053 -1"⟩
+noncomputable def row0 : WeightedRow := ⟨mkRat (-947637) 16777216, degreeTerms% "02571 1;02574 -1;06353 -1;07728 -1;09642 -1;10429 -1;12525 -1;12840 -1;12851 -1;13638 -1;10386 -1;11133 -1;13477 -1;13851 -1;14663 -1;14738 -1;14760 -1;15053 -1"⟩
 
 noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02574 P000.0000;06353 P000.0032;07728 P000.0027;09642 P000.0030;10429 P000.0028;12525 P000.0005;12840 P000.0006;12851 R004.1542;13638 P000.0008;10386 P000.0021;11133 P000.0022;13477 P000.0023;13851 P000.0024;14663 P003.1155;14738 P000.0014;14760 P000.0015;15053 P000.0016"
 
@@ -1497,7 +1497,7 @@ theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
 
 theorem witnessOK0 :
     degreeRowCachedMasksOK pattern0 sizeOK0 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex2 witnesses0 row0 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1508,7 +1508,7 @@ theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern1 : Pattern := pattern0
 
-noncomputable def row1 : WeightedRow := ⟨mkRat (-1811063) 33554432, degreeTerms% "02571 1;02583 -1;05501 -1;07728 -1;07634 -1;10429 -1;09866 -1;11133 -1;13045 -1;13851 -1;09621 -1;12840 -1;10441 -1;13638 -1;13480 -1;14738 -1;13854 -1;15053 -1"⟩
+noncomputable def row1 : WeightedRow := ⟨mkRat (-1811063) 33554432, degreeTerms% "02571 1;02583 -1;05501 -1;07634 -1;07728 -1;10429 -1;09621 -1;10441 -1;12840 -1;13638 -1;09866 -1;13045 -1;11133 -1;13851 -1;13480 -1;13854 -1;14738 -1;15053 -1"⟩
 
 noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02583 P000.0000;05501 P000.0025;07634 P000.0026;07728 P000.0027;10429 P000.0028;09621 P003.1154;10441 P000.0004;12840 P000.0006;13638 P000.0008;09866 P000.0018;13045 P000.0020;11133 P000.0022;13851 P000.0024;13480 P000.0045;13854 P000.0012;14738 P000.0014;15053 P000.0016"
 
@@ -1516,7 +1516,7 @@ theorem sizeOK1 : size pattern1 ≤ 6 := sizeOK0
 
 theorem witnessOK1 :
     degreeRowCachedMasksOK pattern1 sizeOK1 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex0 witnesses1 row1 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1527,7 +1527,7 @@ theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern2 : Pattern := pattern0
 
-noncomputable def row2 : WeightedRow := ⟨mkRat (-3122925) 67108864, degreeTerms% "02571 1;02578 -1;05521 -1;09642 -1;07634 -1;10429 -1;09892 -1;13477 -1;13045 -1;13851 -1;07731 -1;12851 -1;10441 -1;13638 -1;11136 -1;14760 -1;13854 -1;15053 -1"⟩
+noncomputable def row2 : WeightedRow := ⟨mkRat (-3122925) 67108864, degreeTerms% "02571 1;02578 -1;05521 -1;07634 -1;09642 -1;10429 -1;07731 -1;10441 -1;12851 -1;13638 -1;09892 -1;13045 -1;13477 -1;13851 -1;11136 -1;13854 -1;14760 -1;15053 -1"⟩
 
 noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02578 P000.0000;05521 P000.0029;07634 P000.0026;09642 P000.0030;10429 P000.0028;07731 R004.1543;10441 P000.0004;12851 R004.1542;13638 P000.0008;09892 P000.0019;13045 P000.0020;13477 P000.0023;13851 P000.0024;11136 P000.0011;13854 P000.0012;14760 P000.0015;15053 P000.0016"
 
@@ -1535,7 +1535,7 @@ theorem sizeOK2 : size pattern2 ≤ 6 := sizeOK0
 
 theorem witnessOK2 :
     degreeRowCachedMasksOK pattern2 sizeOK2 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex1 witnesses2 row2 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1546,7 +1546,7 @@ theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern3 : Pattern := pattern0
 
-noncomputable def row3 : WeightedRow := ⟨mkRat (-2107663) 67108864, degreeTerms% "02571 1;02572 -1;08305 -1;10386 -1;09866 -1;11133 -1;09892 -1;13477 -1;13045 -1;13851 -1;10294 -1;14663 -1;13480 -1;14738 -1;11136 -1;14760 -1;13854 -1;15053 -1"⟩
+noncomputable def row3 : WeightedRow := ⟨mkRat (-2107663) 67108864, degreeTerms% "02571 1;02572 -1;08305 -1;09866 -1;09892 -1;13045 -1;10386 -1;11133 -1;13477 -1;13851 -1;10294 -1;13480 -1;11136 -1;13854 -1;14663 -1;14738 -1;14760 -1;15053 -1"⟩
 
 noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02572 P000.0000;08305 P000.0017;09866 P000.0018;09892 P000.0019;13045 P000.0020;10386 P000.0021;11133 P000.0022;13477 P000.0023;13851 P000.0024;10294 P000.0009;13480 P000.0045;11136 P000.0011;13854 P000.0012;14663 P003.1155;14738 P000.0014;14760 P000.0015;15053 P000.0016"
 
@@ -1554,7 +1554,7 @@ theorem sizeOK3 : size pattern3 ≤ 6 := sizeOK0
 
 theorem witnessOK3 :
     degreeRowCachedMasksOK pattern3 sizeOK3 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex4 witnesses3 row3 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1565,7 +1565,7 @@ theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern4 : Pattern := pattern0
 
-noncomputable def row4 : WeightedRow := ⟨mkRat (-4166429) 67108864, degreeTerms% "02571 1;02573 -1;06230 -1;12525 -1;09621 -1;12840 -1;07731 -1;12851 -1;10441 -1;13638 -1;10294 -1;14663 -1;13480 -1;14738 -1;11136 -1;14760 -1;13854 -1;15053 -1"⟩
+noncomputable def row4 : WeightedRow := ⟨mkRat (-4166429) 67108864, degreeTerms% "02571 1;02573 -1;06230 -1;09621 -1;07731 -1;10441 -1;12525 -1;12840 -1;12851 -1;13638 -1;10294 -1;13480 -1;11136 -1;13854 -1;14663 -1;14738 -1;14760 -1;15053 -1"⟩
 
 noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02573 P000.0000;06230 P000.0001;09621 P003.1154;07731 R004.1543;10441 P000.0004;12525 P000.0005;12840 P000.0006;12851 R004.1542;13638 P000.0008;10294 P000.0009;13480 P000.0045;11136 P000.0011;13854 P000.0012;14663 P003.1155;14738 P000.0014;14760 P000.0015;15053 P000.0016"
 
@@ -1573,7 +1573,7 @@ theorem sizeOK4 : size pattern4 ≤ 6 := sizeOK0
 
 theorem witnessOK4 :
     degreeRowCachedMasksOK pattern4 sizeOK4 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex3 witnesses4 row4 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1702,7 +1702,7 @@ noncomputable def pattern11 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨221, (0, 1), (0, 4), #[0, 0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02589 (by decide +kernel))
 
-noncomputable def row11 : WeightedRow := ⟨mkRat (-1733509) 67108864, degreeTerms% "02589 1;02591 -1;06360 -1;07747 -1;09635 -1;10457 -1;10391 -1;11161 -1;13510 -1;13886 -1;12531 -1;12858 -1;12845 -1;13644 -1;14655 -1;14777 -1;14728 -1;15059 -1"⟩
+noncomputable def row11 : WeightedRow := ⟨mkRat (-1733509) 67108864, degreeTerms% "02589 1;02591 -1;06360 -1;09635 -1;07747 -1;10457 -1;12531 -1;12845 -1;12858 -1;13644 -1;10391 -1;13510 -1;11161 -1;13886 -1;14655 -1;14728 -1;14777 -1;15059 -1"⟩
 
 noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02591 P000.0000;06360 P000.0001;09635 P003.1154;07747 P000.0003;10457 P000.0004;12531 P000.0005;12845 R004.1538;12858 P000.0007;13644 P000.0008;10391 P000.0009;13510 P000.0045;11161 P000.0011;13886 P000.0012;14655 P000.0033;14728 P000.0014;14777 P000.0015;15059 P000.0016"
 
@@ -1710,7 +1710,7 @@ theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
 
 theorem witnessOK11 :
     degreeRowCachedMasksOK pattern11 sizeOK11 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex3 witnesses11 row11 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1721,7 +1721,7 @@ theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern12 : Pattern := pattern11
 
-noncomputable def row12 : WeightedRow := ⟨mkRat (-1338617) 67108864, degreeTerms% "02589 1;02598 -1;05529 -1;07747 -1;07640 -1;10457 -1;09880 -1;11161 -1;13035 -1;13886 -1;09648 -1;12858 -1;10434 -1;13644 -1;13466 -1;14777 -1;13840 -1;15059 -1"⟩
+noncomputable def row12 : WeightedRow := ⟨mkRat (-1338617) 67108864, degreeTerms% "02589 1;02598 -1;05529 -1;07640 -1;09648 -1;10434 -1;07747 -1;10457 -1;12858 -1;13644 -1;09880 -1;13035 -1;13466 -1;13840 -1;11161 -1;13886 -1;14777 -1;15059 -1"⟩
 
 noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02598 P000.0000;05529 P000.0029;07640 P000.0026;09648 P000.0030;10434 P000.0028;07747 P000.0003;10457 P000.0004;12858 P000.0007;13644 P000.0008;09880 P000.0019;13035 P000.0020;13466 P000.0023;13840 P000.0024;11161 P000.0011;13886 P000.0012;14777 P000.0015;15059 P000.0016"
 
@@ -1729,7 +1729,7 @@ theorem sizeOK12 : size pattern12 ≤ 6 := sizeOK11
 
 theorem witnessOK12 :
     degreeRowCachedMasksOK pattern12 sizeOK12 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex1 witnesses12 row12 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1740,7 +1740,7 @@ theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern13 : Pattern := pattern11
 
-noncomputable def row13 : WeightedRow := ⟨mkRat (-1007975) 67108864, degreeTerms% "02589 1;02603 -1;05507 -1;09635 -1;07640 -1;10457 -1;09808 -1;13510 -1;13035 -1;13886 -1;07718 -1;12845 -1;10434 -1;13644 -1;11083 -1;14728 -1;13840 -1;15059 -1"⟩
+noncomputable def row13 : WeightedRow := ⟨mkRat (-1007975) 67108864, degreeTerms% "02589 1;02603 -1;05507 -1;07640 -1;07718 -1;10434 -1;09635 -1;10457 -1;12845 -1;13644 -1;09808 -1;13035 -1;11083 -1;13840 -1;13510 -1;13886 -1;14728 -1;15059 -1"⟩
 
 noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02603 P000.0000;05507 P000.0025;07640 P000.0026;07718 R004.1539;10434 P000.0028;09635 P003.1154;10457 P000.0004;12845 R004.1538;13644 P000.0008;09808 P000.0018;13035 P000.0020;11083 P000.0022;13840 P000.0024;13510 P000.0045;13886 P000.0012;14728 P000.0014;15059 P000.0016"
 
@@ -1748,7 +1748,7 @@ theorem sizeOK13 : size pattern13 ≤ 6 := sizeOK11
 
 theorem witnessOK13 :
     degreeRowCachedMasksOK pattern13 sizeOK13 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex0 witnesses13 row13 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1759,7 +1759,7 @@ theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern14 : Pattern := pattern11
 
-noncomputable def row14 : WeightedRow := ⟨mkRat (-2431593) 67108864, degreeTerms% "02589 1;02590 -1;08248 -1;10391 -1;09880 -1;11161 -1;09808 -1;13510 -1;13035 -1;13886 -1;10360 -1;14655 -1;13466 -1;14777 -1;11083 -1;14728 -1;13840 -1;15059 -1"⟩
+noncomputable def row14 : WeightedRow := ⟨mkRat (-2431593) 67108864, degreeTerms% "02589 1;02590 -1;08248 -1;09808 -1;09880 -1;13035 -1;10360 -1;11083 -1;13466 -1;13840 -1;10391 -1;13510 -1;11161 -1;13886 -1;14655 -1;14728 -1;14777 -1;15059 -1"⟩
 
 noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02590 P000.0000;08248 P000.0017;09808 P000.0018;09880 P000.0019;13035 P000.0020;10360 P000.0021;11083 P000.0022;13466 P000.0023;13840 P000.0024;10391 P000.0009;13510 P000.0045;11161 P000.0011;13886 P000.0012;14655 P000.0033;14728 P000.0014;14777 P000.0015;15059 P000.0016"
 
@@ -1767,7 +1767,7 @@ theorem sizeOK14 : size pattern14 ≤ 6 := sizeOK11
 
 theorem witnessOK14 :
     degreeRowCachedMasksOK pattern14 sizeOK14 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex4 witnesses14 row14 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1778,7 +1778,7 @@ theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern15 : Pattern := pattern11
 
-noncomputable def row15 : WeightedRow := ⟨mkRat (-301075) 8388608, degreeTerms% "02589 1;02594 -1;06342 -1;12531 -1;09648 -1;12858 -1;07718 -1;12845 -1;10434 -1;13644 -1;10360 -1;14655 -1;13466 -1;14777 -1;11083 -1;14728 -1;13840 -1;15059 -1"⟩
+noncomputable def row15 : WeightedRow := ⟨mkRat (-301075) 8388608, degreeTerms% "02589 1;02594 -1;06342 -1;07718 -1;09648 -1;10434 -1;12531 -1;12845 -1;12858 -1;13644 -1;10360 -1;11083 -1;13466 -1;13840 -1;14655 -1;14728 -1;14777 -1;15059 -1"⟩
 
 noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02594 P000.0000;06342 P000.0032;07718 R004.1539;09648 P000.0030;10434 P000.0028;12531 P000.0005;12845 R004.1538;12858 P000.0007;13644 P000.0008;10360 P000.0021;11083 P000.0022;13466 P000.0023;13840 P000.0024;14655 P000.0033;14728 P000.0014;14777 P000.0015;15059 P000.0016"
 
@@ -1786,7 +1786,7 @@ theorem sizeOK15 : size pattern15 ≤ 6 := sizeOK11
 
 theorem witnessOK15 :
     degreeRowCachedMasksOK pattern15 sizeOK15 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex2 witnesses15 row15 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1955,7 +1955,7 @@ noncomputable def pattern6 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨221, (0, 4), (0, 4), #[0, 0, 1, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02723 (by decide +kernel))
 
-noncomputable def row6 : WeightedRow := ⟨mkRat (-2646671) 67108864, degreeTerms% "02723 1;02726 -1;06367 -1;07753 -1;09736 -1;10583 -1;10358 -1;11080 -1;13524 -1;13899 -1;12570 -1;12932 -1;12987 -1;13772 -1;14653 -1;14784 -1;14871 -1;15105 -1"⟩
+noncomputable def row6 : WeightedRow := ⟨mkRat (-2646671) 67108864, degreeTerms% "02723 1;02726 -1;06367 -1;07753 -1;09736 -1;10583 -1;12570 -1;12932 -1;12987 -1;13772 -1;10358 -1;11080 -1;13524 -1;13899 -1;14653 -1;14784 -1;14871 -1;15105 -1"⟩
 
 noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02726 P000.0000;06367 P000.0032;07753 P000.0027;09736 P000.0030;10583 P000.0028;12570 P000.0005;12932 P000.0006;12987 R004.1542;13772 P000.0008;10358 P000.0021;11080 P000.0022;13524 P000.0023;13899 P000.0024;14653 P000.0044;14784 P000.0014;14871 P000.0031;15105 P000.0016"
 
@@ -1963,7 +1963,7 @@ theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
 
 theorem witnessOK6 :
     degreeRowCachedMasksOK pattern6 sizeOK6 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex2 witnesses6 row6 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1974,7 +1974,7 @@ theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern7 : Pattern := pattern6
 
-noncomputable def row7 : WeightedRow := ⟨mkRat (262513) 67108864, degreeTerms% "02723 1;02735 -1;05585 -1;07753 -1;07682 -1;10583 -1;09803 -1;11080 -1;13060 -1;13899 -1;09669 -1;12932 -1;10686 -1;13772 -1;13600 -1;14784 -1;14039 -1;15105 -1"⟩
+noncomputable def row7 : WeightedRow := ⟨mkRat (262513) 67108864, degreeTerms% "02723 1;02735 -1;05585 -1;07682 -1;07753 -1;10583 -1;09669 -1;10686 -1;12932 -1;13772 -1;09803 -1;13060 -1;11080 -1;13899 -1;13600 -1;14039 -1;14784 -1;15105 -1"⟩
 
 noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02735 P000.0000;05585 P000.0025;07682 P000.0026;07753 P000.0027;10583 P000.0028;09669 P000.0002;10686 P000.0004;12932 P000.0006;13772 P000.0008;09803 P000.0018;13060 P000.0020;11080 P000.0022;13899 P000.0024;13600 P000.0010;14039 P000.0012;14784 P000.0014;15105 P000.0016"
 
@@ -1982,7 +1982,7 @@ theorem sizeOK7 : size pattern7 ≤ 6 := sizeOK6
 
 theorem witnessOK7 :
     degreeRowCachedMasksOK pattern7 sizeOK7 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex0 witnesses7 row7 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
@@ -1993,7 +1993,7 @@ theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern8 : Pattern := pattern6
 
-noncomputable def row8 : WeightedRow := ⟨mkRat (1463949) 67108864, degreeTerms% "02723 1;02730 -1;05668 -1;09736 -1;07682 -1;10583 -1;09983 -1;13524 -1;13060 -1;13899 -1;07862 -1;12987 -1;10686 -1;13772 -1;11244 -1;14871 -1;14039 -1;15105 -1"⟩
+noncomputable def row8 : WeightedRow := ⟨mkRat (1463949) 67108864, degreeTerms% "02723 1;02730 -1;05668 -1;07682 -1;09736 -1;10583 -1;07862 -1;10686 -1;12987 -1;13772 -1;09983 -1;13060 -1;13524 -1;13899 -1;11244 -1;14039 -1;14871 -1;15105 -1"⟩
 
 noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02730 P000.0000;05668 P000.0029;07682 P000.0026;09736 P000.0030;10583 P000.0028;07862 R004.1543;10686 P000.0004;12987 R004.1542;13772 P000.0008;09983 P000.0019;13060 P000.0020;13524 P000.0023;13899 P000.0024;11244 P000.0011;14039 P000.0012;14871 P000.0031;15105 P000.0016"
 
@@ -2001,7 +2001,7 @@ theorem sizeOK8 : size pattern8 ≤ 6 := sizeOK6
 
 theorem witnessOK8 :
     degreeRowCachedMasksOK pattern8 sizeOK8 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex1 witnesses8 row8 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2012,7 +2012,7 @@ theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern9 : Pattern := pattern6
 
-noncomputable def row9 : WeightedRow := ⟨mkRat (-87347) 16777216, degreeTerms% "02723 1;02724 -1;08231 -1;10358 -1;09803 -1;11080 -1;09983 -1;13524 -1;13060 -1;13899 -1;10375 -1;14653 -1;13600 -1;14784 -1;11244 -1;14871 -1;14039 -1;15105 -1"⟩
+noncomputable def row9 : WeightedRow := ⟨mkRat (-87347) 16777216, degreeTerms% "02723 1;02724 -1;08231 -1;09803 -1;09983 -1;13060 -1;10358 -1;11080 -1;13524 -1;13899 -1;10375 -1;13600 -1;11244 -1;14039 -1;14653 -1;14784 -1;14871 -1;15105 -1"⟩
 
 noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02724 P000.0000;08231 P000.0017;09803 P000.0018;09983 P000.0019;13060 P000.0020;10358 P000.0021;11080 P000.0022;13524 P000.0023;13899 P000.0024;10375 P000.0034;13600 P000.0010;11244 P000.0011;14039 P000.0012;14653 P000.0044;14784 P000.0014;14871 P000.0031;15105 P000.0016"
 
@@ -2020,7 +2020,7 @@ theorem sizeOK9 : size pattern9 ≤ 6 := sizeOK6
 
 theorem witnessOK9 :
     degreeRowCachedMasksOK pattern9 sizeOK9 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex4 witnesses9 row9 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2031,7 +2031,7 @@ theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern10 : Pattern := pattern6
 
-noncomputable def row10 : WeightedRow := ⟨mkRat (-916925) 33554432, degreeTerms% "02723 1;02725 -1;06398 -1;12570 -1;09669 -1;12932 -1;07862 -1;12987 -1;10686 -1;13772 -1;10375 -1;14653 -1;13600 -1;14784 -1;11244 -1;14871 -1;14039 -1;15105 -1"⟩
+noncomputable def row10 : WeightedRow := ⟨mkRat (-916925) 33554432, degreeTerms% "02723 1;02725 -1;06398 -1;09669 -1;07862 -1;10686 -1;12570 -1;12932 -1;12987 -1;13772 -1;10375 -1;13600 -1;11244 -1;14039 -1;14653 -1;14784 -1;14871 -1;15105 -1"⟩
 
 noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02725 P000.0000;06398 P000.0001;09669 P000.0002;07862 R004.1543;10686 P000.0004;12570 P000.0005;12932 P000.0006;12987 R004.1542;13772 P000.0008;10375 P000.0034;13600 P000.0010;11244 P000.0011;14039 P000.0012;14653 P000.0044;14784 P000.0014;14871 P000.0031;15105 P000.0016"
 
@@ -2039,7 +2039,7 @@ theorem sizeOK10 : size pattern10 ≤ 6 := sizeOK6
 
 theorem witnessOK10 :
     degreeRowCachedMasksOK pattern10 sizeOK10 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex3 witnesses10 row10 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2208,7 +2208,7 @@ noncomputable def pattern1 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨221, (0, 3), (0, 4), #[0, 0, 1, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02647 (by decide +kernel))
 
-noncomputable def row1 : WeightedRow := ⟨mkRat (-1177359) 67108864, degreeTerms% "02647 1;02650 -1;06374 -1;07760 -1;09717 -1;10541 -1;10372 -1;11093 -1;13531 -1;13905 -1;12553 -1;12891 -1;12968 -1;13732 -1;14664 -1;14791 -1;14864 -1;15079 -1"⟩
+noncomputable def row1 : WeightedRow := ⟨mkRat (-1177359) 67108864, degreeTerms% "02647 1;02650 -1;06374 -1;07760 -1;09717 -1;10541 -1;12553 -1;12891 -1;12968 -1;13732 -1;10372 -1;11093 -1;13531 -1;13905 -1;14664 -1;14791 -1;14864 -1;15079 -1"⟩
 
 noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02650 P000.0000;06374 P000.0032;07760 P000.0027;09717 P000.0030;10541 P000.0028;12553 P000.0005;12891 P000.0006;12968 R004.1542;13732 P000.0008;10372 P000.0021;11093 P000.0022;13531 P000.0023;13905 P000.0024;14664 P000.0033;14791 P000.0014;14864 P000.0031;15079 P000.0016"
 
@@ -2216,7 +2216,7 @@ theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
 
 theorem witnessOK1 :
     degreeRowCachedMasksOK pattern1 sizeOK1 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex2 witnesses1 row1 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2227,7 +2227,7 @@ theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern2 : Pattern := pattern1
 
-noncomputable def row2 : WeightedRow := ⟨mkRat (-1823155) 67108864, degreeTerms% "02647 1;02659 -1;05550 -1;07760 -1;07658 -1;10541 -1;09817 -1;11093 -1;13073 -1;13905 -1;09627 -1;12891 -1;10637 -1;13732 -1;13499 -1;14791 -1;13993 -1;15079 -1"⟩
+noncomputable def row2 : WeightedRow := ⟨mkRat (-1823155) 67108864, degreeTerms% "02647 1;02659 -1;05550 -1;07658 -1;07760 -1;10541 -1;09627 -1;10637 -1;12891 -1;13732 -1;09817 -1;13073 -1;11093 -1;13905 -1;13499 -1;13993 -1;14791 -1;15079 -1"⟩
 
 noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02659 P000.0000;05550 P000.0025;07658 P000.0026;07760 P000.0027;10541 P000.0028;09627 P000.0002;10637 P000.0004;12891 P000.0006;13732 P000.0008;09817 P000.0018;13073 P000.0020;11093 P000.0022;13905 P000.0024;13499 P000.0010;13993 P000.0012;14791 P000.0014;15079 P000.0016"
 
@@ -2235,7 +2235,7 @@ theorem sizeOK2 : size pattern2 ≤ 6 := sizeOK1
 
 theorem witnessOK2 :
     degreeRowCachedMasksOK pattern2 sizeOK2 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex0 witnesses2 row2 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2246,7 +2246,7 @@ theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern3 : Pattern := pattern1
 
-noncomputable def row3 : WeightedRow := ⟨mkRat (-1135189) 33554432, degreeTerms% "02647 1;02654 -1;05654 -1;09717 -1;07658 -1;10541 -1;09997 -1;13531 -1;13073 -1;13905 -1;07836 -1;12968 -1;10637 -1;13732 -1;11217 -1;14864 -1;13993 -1;15079 -1"⟩
+noncomputable def row3 : WeightedRow := ⟨mkRat (-1135189) 33554432, degreeTerms% "02647 1;02654 -1;05654 -1;07658 -1;09717 -1;10541 -1;07836 -1;10637 -1;12968 -1;13732 -1;09997 -1;13073 -1;13531 -1;13905 -1;11217 -1;13993 -1;14864 -1;15079 -1"⟩
 
 noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02654 P000.0000;05654 P000.0029;07658 P000.0026;09717 P000.0030;10541 P000.0028;07836 R004.1543;10637 P000.0004;12968 R004.1542;13732 P000.0008;09997 P000.0019;13073 P000.0020;13531 P000.0023;13905 P000.0024;11217 P000.0011;13993 P000.0012;14864 P000.0031;15079 P000.0016"
 
@@ -2254,7 +2254,7 @@ theorem sizeOK3 : size pattern3 ≤ 6 := sizeOK1
 
 theorem witnessOK3 :
     degreeRowCachedMasksOK pattern3 sizeOK3 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex1 witnesses3 row3 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2265,7 +2265,7 @@ theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern4 : Pattern := pattern1
 
-noncomputable def row4 : WeightedRow := ⟨mkRat (102633) 67108864, degreeTerms% "02647 1;02648 -1;08257 -1;10372 -1;09817 -1;11093 -1;09997 -1;13531 -1;13073 -1;13905 -1;10295 -1;14664 -1;13499 -1;14791 -1;11217 -1;14864 -1;13993 -1;15079 -1"⟩
+noncomputable def row4 : WeightedRow := ⟨mkRat (102633) 67108864, degreeTerms% "02647 1;02648 -1;08257 -1;09817 -1;09997 -1;13073 -1;10372 -1;11093 -1;13531 -1;13905 -1;10295 -1;13499 -1;11217 -1;13993 -1;14664 -1;14791 -1;14864 -1;15079 -1"⟩
 
 noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02648 P000.0000;08257 P000.0017;09817 P000.0018;09997 P000.0019;13073 P000.0020;10372 P000.0021;11093 P000.0022;13531 P000.0023;13905 P000.0024;10295 P000.0034;13499 P000.0010;11217 P000.0011;13993 P000.0012;14664 P000.0033;14791 P000.0014;14864 P000.0031;15079 P000.0016"
 
@@ -2273,7 +2273,7 @@ theorem sizeOK4 : size pattern4 ≤ 6 := sizeOK1
 
 theorem witnessOK4 :
     degreeRowCachedMasksOK pattern4 sizeOK4 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex4 witnesses4 row4 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2284,7 +2284,7 @@ theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern5 : Pattern := pattern1
 
-noncomputable def row5 : WeightedRow := ⟨mkRat (-40501) 8388608, degreeTerms% "02647 1;02649 -1;06251 -1;12553 -1;09627 -1;12891 -1;07836 -1;12968 -1;10637 -1;13732 -1;10295 -1;14664 -1;13499 -1;14791 -1;11217 -1;14864 -1;13993 -1;15079 -1"⟩
+noncomputable def row5 : WeightedRow := ⟨mkRat (-40501) 8388608, degreeTerms% "02647 1;02649 -1;06251 -1;09627 -1;07836 -1;10637 -1;12553 -1;12891 -1;12968 -1;13732 -1;10295 -1;13499 -1;11217 -1;13993 -1;14664 -1;14791 -1;14864 -1;15079 -1"⟩
 
 noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02649 P000.0000;06251 P000.0001;09627 P000.0002;07836 R004.1543;10637 P000.0004;12553 P000.0005;12891 P000.0006;12968 R004.1542;13732 P000.0008;10295 P000.0034;13499 P000.0010;11217 P000.0011;13993 P000.0012;14664 P000.0033;14791 P000.0014;14864 P000.0031;15079 P000.0016"
 
@@ -2292,7 +2292,7 @@ theorem sizeOK5 : size pattern5 ≤ 6 := sizeOK1
 
 theorem witnessOK5 :
     degreeRowCachedMasksOK pattern5 sizeOK5 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex3 witnesses5 row5 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2421,7 +2421,7 @@ noncomputable def pattern12 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨221, (0, 4), (1, 4), #[0, 0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02741 (by decide +kernel))
 
-noncomputable def row12 : WeightedRow := ⟨mkRat (-919231) 33554432, degreeTerms% "02741 1;02743 -1;06381 -1;07779 -1;09704 -1;10604 -1;10365 -1;11113 -1;13557 -1;13931 -1;12576 -1;12944 -1;12943 -1;13778 -1;14657 -1;14823 -1;14820 -1;15111 -1"⟩
+noncomputable def row12 : WeightedRow := ⟨mkRat (-919231) 33554432, degreeTerms% "02741 1;02743 -1;06381 -1;09704 -1;07779 -1;10604 -1;12576 -1;12943 -1;12944 -1;13778 -1;10365 -1;13557 -1;11113 -1;13931 -1;14657 -1;14820 -1;14823 -1;15111 -1"⟩
 
 noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02743 P000.0000;06381 P000.0001;09704 P000.0002;07779 P000.0003;10604 P000.0004;12576 P000.0005;12943 R004.1538;12944 P000.0007;13778 P000.0008;10365 P000.0034;13557 P000.0045;11113 P000.0011;13931 P000.0012;14657 P000.0044;14820 P000.0014;14823 P000.0015;15111 P000.0016"
 
@@ -2429,7 +2429,7 @@ theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
 
 theorem witnessOK12 :
     degreeRowCachedMasksOK pattern12 sizeOK12 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex3 witnesses12 row12 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2440,7 +2440,7 @@ theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern13 : Pattern := pattern12
 
-noncomputable def row13 : WeightedRow := ⟨mkRat (-729781) 67108864, degreeTerms% "02741 1;02747 -1;05606 -1;07779 -1;07694 -1;10604 -1;09831 -1;11113 -1;13090 -1;13931 -1;09702 -1;12944 -1;10602 -1;13778 -1;13553 -1;14823 -1;13927 -1;15111 -1"⟩
+noncomputable def row13 : WeightedRow := ⟨mkRat (-729781) 67108864, degreeTerms% "02741 1;02747 -1;05606 -1;07694 -1;09702 -1;10602 -1;07779 -1;10604 -1;12944 -1;13778 -1;09831 -1;13090 -1;13553 -1;13927 -1;11113 -1;13931 -1;14823 -1;15111 -1"⟩
 
 noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02747 P000.0000;05606 P000.0029;07694 P000.0026;09702 P000.0036;10602 P000.0028;07779 P000.0003;10604 P000.0004;12944 P000.0007;13778 P000.0008;09831 P000.0019;13090 P000.0020;13553 P000.0023;13927 P000.0024;11113 P000.0011;13931 P000.0012;14823 P000.0015;15111 P000.0016"
 
@@ -2448,7 +2448,7 @@ theorem sizeOK13 : size pattern13 ≤ 6 := sizeOK12
 
 theorem witnessOK13 :
     degreeRowCachedMasksOK pattern13 sizeOK13 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex1 witnesses13 row13 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2459,7 +2459,7 @@ theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern14 : Pattern := pattern12
 
-noncomputable def row14 : WeightedRow := ⟨mkRat (-35545) 8388608, degreeTerms% "02741 1;02748 -1;05605 -1;09704 -1;07694 -1;10604 -1;09829 -1;13557 -1;13090 -1;13931 -1;07776 -1;12943 -1;10602 -1;13778 -1;11109 -1;14820 -1;13927 -1;15111 -1"⟩
+noncomputable def row14 : WeightedRow := ⟨mkRat (-35545) 8388608, degreeTerms% "02741 1;02748 -1;05605 -1;07694 -1;07776 -1;10602 -1;09704 -1;10604 -1;12943 -1;13778 -1;09829 -1;13090 -1;11109 -1;13927 -1;13557 -1;13931 -1;14820 -1;15111 -1"⟩
 
 noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02748 P000.0035;05605 P000.0025;07694 P000.0026;07776 R004.1539;10602 P000.0028;09704 P000.0002;10604 P000.0004;12943 R004.1538;13778 P000.0008;09829 P000.0018;13090 P000.0020;11109 P000.0022;13927 P000.0024;13557 P000.0045;13931 P000.0012;14820 P000.0014;15111 P000.0016"
 
@@ -2467,7 +2467,7 @@ theorem sizeOK14 : size pattern14 ≤ 6 := sizeOK12
 
 theorem witnessOK14 :
     degreeRowCachedMasksOK pattern14 sizeOK14 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex0 witnesses14 row14 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2478,7 +2478,7 @@ theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern15 : Pattern := pattern12
 
-noncomputable def row15 : WeightedRow := ⟨mkRat (165497) 33554432, degreeTerms% "02741 1;02742 -1;08236 -1;10365 -1;09831 -1;11113 -1;09829 -1;13557 -1;13090 -1;13931 -1;10361 -1;14657 -1;13553 -1;14823 -1;11109 -1;14820 -1;13927 -1;15111 -1"⟩
+noncomputable def row15 : WeightedRow := ⟨mkRat (165497) 33554432, degreeTerms% "02741 1;02742 -1;08236 -1;09829 -1;09831 -1;13090 -1;10361 -1;11109 -1;13553 -1;13927 -1;10365 -1;13557 -1;11113 -1;13931 -1;14657 -1;14820 -1;14823 -1;15111 -1"⟩
 
 noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02742 P000.0000;08236 P000.0017;09829 P000.0018;09831 P000.0019;13090 P000.0020;10361 P000.0040;11109 P000.0022;13553 P000.0023;13927 P000.0024;10365 P000.0034;13557 P000.0045;11113 P000.0011;13931 P000.0012;14657 P000.0044;14820 P000.0014;14823 P000.0015;15111 P000.0016"
 
@@ -2486,7 +2486,7 @@ theorem sizeOK15 : size pattern15 ≤ 6 := sizeOK12
 
 theorem witnessOK15 :
     degreeRowCachedMasksOK pattern15 sizeOK15 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex4 witnesses15 row15 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2537,7 +2537,7 @@ set_option maxHeartbeats 20000000
 
 noncomputable def pattern0 : Pattern := EN.Certificate.ReplayDegreeRows.Rows07264.pattern12
 
-noncomputable def row0 : WeightedRow := ⟨mkRat (214943) 67108864, degreeTerms% "02741 1;02744 -1;06377 -1;12576 -1;09702 -1;12944 -1;07776 -1;12943 -1;10602 -1;13778 -1;10361 -1;14657 -1;13553 -1;14823 -1;11109 -1;14820 -1;13927 -1;15111 -1"⟩
+noncomputable def row0 : WeightedRow := ⟨mkRat (214943) 67108864, degreeTerms% "02741 1;02744 -1;06377 -1;07776 -1;09702 -1;10602 -1;12576 -1;12943 -1;12944 -1;13778 -1;10361 -1;11109 -1;13553 -1;13927 -1;14657 -1;14820 -1;14823 -1;15111 -1"⟩
 
 noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02744 P000.0000;06377 P000.0032;07776 R004.1539;09702 P000.0036;10602 P000.0028;12576 P000.0005;12943 R004.1538;12944 P000.0007;13778 P000.0008;10361 P000.0040;11109 P000.0022;13553 P000.0023;13927 P000.0024;14657 P000.0044;14820 P000.0014;14823 P000.0015;15111 P000.0016"
 
@@ -2545,7 +2545,7 @@ theorem sizeOK0 : size pattern0 ≤ 6 := EN.Certificate.ReplayDegreeRows.Rows072
 
 theorem witnessOK0 :
     degreeRowCachedMasksOK pattern0 sizeOK0 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex2 witnesses0 row0 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2674,7 +2674,7 @@ noncomputable def pattern7 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨221, (0, 3), (0, 3), #[0, 0, 1, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02626 (by decide +kernel))
 
-noncomputable def row7 : WeightedRow := ⟨mkRat (-255213) 16777216, degreeTerms% "02626 1;02629 -1;06388 -1;07786 -1;09710 -1;10534 -1;10405 -1;11174 -1;13571 -1;13937 -1;12548 -1;12878 -1;12962 -1;13725 -1;14680 -1;14830 -1;14859 -1;15072 -1"⟩
+noncomputable def row7 : WeightedRow := ⟨mkRat (-255213) 16777216, degreeTerms% "02626 1;02629 -1;06388 -1;07786 -1;09710 -1;10534 -1;12548 -1;12878 -1;12962 -1;13725 -1;10405 -1;11174 -1;13571 -1;13937 -1;14680 -1;14830 -1;14859 -1;15072 -1"⟩
 
 noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02629 P000.0000;06388 P000.0032;07786 P000.0027;09710 P000.0030;10534 P000.0028;12548 P000.0005;12878 P000.0006;12962 R004.1542;13725 P000.0008;10405 P000.0021;11174 P000.0022;13571 P000.0023;13937 P000.0024;14680 R004.1544;14830 P000.0014;14859 P000.0015;15072 P000.0016"
 
@@ -2682,7 +2682,7 @@ theorem sizeOK7 : size pattern7 ≤ 6 := by decide +kernel
 
 theorem witnessOK7 :
     degreeRowCachedMasksOK pattern7 sizeOK7 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex2 witnesses7 row7 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2693,7 +2693,7 @@ theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern8 : Pattern := pattern7
 
-noncomputable def row8 : WeightedRow := ⟨mkRat (-3317787) 67108864, degreeTerms% "02626 1;02638 -1;05543 -1;07786 -1;07651 -1;10534 -1;09908 -1;11174 -1;13109 -1;13937 -1;09615 -1;12878 -1;10623 -1;13725 -1;13459 -1;14830 -1;13966 -1;15072 -1"⟩
+noncomputable def row8 : WeightedRow := ⟨mkRat (-3317787) 67108864, degreeTerms% "02626 1;02638 -1;05543 -1;07651 -1;07786 -1;10534 -1;09615 -1;10623 -1;12878 -1;13725 -1;09908 -1;13109 -1;11174 -1;13937 -1;13459 -1;13966 -1;14830 -1;15072 -1"⟩
 
 noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02638 P000.0000;05543 P000.0025;07651 P000.0026;07786 P000.0027;10534 P000.0028;09615 P000.0002;10623 P000.0004;12878 P000.0006;13725 P000.0008;09908 P000.0018;13109 P000.0020;11174 P000.0022;13937 P000.0024;13459 P000.0010;13966 P000.0012;14830 P000.0014;15072 P000.0016"
 
@@ -2701,7 +2701,7 @@ theorem sizeOK8 : size pattern8 ≤ 6 := sizeOK7
 
 theorem witnessOK8 :
     degreeRowCachedMasksOK pattern8 sizeOK8 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex0 witnesses8 row8 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2712,7 +2712,7 @@ theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern9 : Pattern := pattern7
 
-noncomputable def row9 : WeightedRow := ⟨mkRat (-4148965) 67108864, degreeTerms% "02626 1;02633 -1;05647 -1;09710 -1;07651 -1;10534 -1;10032 -1;13571 -1;13109 -1;13937 -1;07823 -1;12962 -1;10623 -1;13725 -1;11197 -1;14859 -1;13966 -1;15072 -1"⟩
+noncomputable def row9 : WeightedRow := ⟨mkRat (-4148965) 67108864, degreeTerms% "02626 1;02633 -1;05647 -1;07651 -1;09710 -1;10534 -1;07823 -1;10623 -1;12962 -1;13725 -1;10032 -1;13109 -1;13571 -1;13937 -1;11197 -1;13966 -1;14859 -1;15072 -1"⟩
 
 noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02633 P000.0000;05647 P000.0029;07651 P000.0026;09710 P000.0030;10534 P000.0028;07823 R004.1543;10623 P000.0004;12962 R004.1542;13725 P000.0008;10032 P000.0019;13109 P000.0020;13571 P000.0023;13937 P000.0024;11197 P000.0011;13966 P000.0012;14859 P000.0015;15072 P000.0016"
 
@@ -2720,7 +2720,7 @@ theorem sizeOK9 : size pattern9 ≤ 6 := sizeOK7
 
 theorem witnessOK9 :
     degreeRowCachedMasksOK pattern9 sizeOK9 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex1 witnesses9 row9 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2731,7 +2731,7 @@ theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern10 : Pattern := pattern7
 
-noncomputable def row10 : WeightedRow := ⟨mkRat (-172365) 4194304, degreeTerms% "02626 1;02627 -1;08317 -1;10405 -1;09908 -1;11174 -1;10032 -1;13571 -1;13109 -1;13937 -1;10277 -1;14680 -1;13459 -1;14830 -1;11197 -1;14859 -1;13966 -1;15072 -1"⟩
+noncomputable def row10 : WeightedRow := ⟨mkRat (-172365) 4194304, degreeTerms% "02626 1;02627 -1;08317 -1;09908 -1;10032 -1;13109 -1;10405 -1;11174 -1;13571 -1;13937 -1;10277 -1;13459 -1;11197 -1;13966 -1;14680 -1;14830 -1;14859 -1;15072 -1"⟩
 
 noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02627 P000.0000;08317 P000.0017;09908 P000.0018;10032 P000.0019;13109 P000.0020;10405 P000.0021;11174 P000.0022;13571 P000.0023;13937 P000.0024;10277 P000.0009;13459 P000.0010;11197 P000.0011;13966 P000.0012;14680 R004.1544;14830 P000.0014;14859 P000.0015;15072 P000.0016"
 
@@ -2739,7 +2739,7 @@ theorem sizeOK10 : size pattern10 ≤ 6 := sizeOK7
 
 theorem witnessOK10 :
     degreeRowCachedMasksOK pattern10 sizeOK10 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex4 witnesses10 row10 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2750,7 +2750,7 @@ theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern11 : Pattern := pattern7
 
-noncomputable def row11 : WeightedRow := ⟨mkRat (4817) 1048576, degreeTerms% "02626 1;02628 -1;06209 -1;12548 -1;09615 -1;12878 -1;07823 -1;12962 -1;10623 -1;13725 -1;10277 -1;14680 -1;13459 -1;14830 -1;11197 -1;14859 -1;13966 -1;15072 -1"⟩
+noncomputable def row11 : WeightedRow := ⟨mkRat (4817) 1048576, degreeTerms% "02626 1;02628 -1;06209 -1;09615 -1;07823 -1;10623 -1;12548 -1;12878 -1;12962 -1;13725 -1;10277 -1;13459 -1;11197 -1;13966 -1;14680 -1;14830 -1;14859 -1;15072 -1"⟩
 
 noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02628 P000.0000;06209 P000.0001;09615 P000.0002;07823 R004.1543;10623 P000.0004;12548 P000.0005;12878 P000.0006;12962 R004.1542;13725 P000.0008;10277 P000.0009;13459 P000.0010;11197 P000.0011;13966 P000.0012;14680 R004.1544;14830 P000.0014;14859 P000.0015;15072 P000.0016"
 
@@ -2758,7 +2758,7 @@ theorem sizeOK11 : size pattern11 ≤ 6 := sizeOK7
 
 theorem witnessOK11 :
     degreeRowCachedMasksOK pattern11 sizeOK11 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex3 witnesses11 row11 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2933,7 +2933,7 @@ noncomputable def pattern2 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨221, (0, 3), (1, 4), #[0, 0, 1, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02681 (by decide +kernel))
 
-noncomputable def row2 : WeightedRow := ⟨mkRat (-2207469) 16777216, degreeTerms% "02681 1;02684 -1;06395 -1;07820 -1;09697 -1;10562 -1;10398 -1;11194 -1;13590 -1;13963 -1;12563 -1;12905 -1;12937 -1;13744 -1;14671 -1;14855 -1;14806 -1;15091 -1"⟩
+noncomputable def row2 : WeightedRow := ⟨mkRat (-2207469) 16777216, degreeTerms% "02681 1;02684 -1;06395 -1;07820 -1;09697 -1;10562 -1;12563 -1;12905 -1;12937 -1;13744 -1;10398 -1;11194 -1;13590 -1;13963 -1;14671 -1;14855 -1;14806 -1;15091 -1"⟩
 
 noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02684 P000.0000;06395 P000.0032;07820 P000.0027;09697 P000.0036;10562 P000.0028;12563 P000.0005;12905 P000.0006;12937 R004.1542;13744 P000.0008;10398 P000.0040;11194 P000.0022;13590 P000.0023;13963 P000.0024;14671 R004.1545;14855 P000.0014;14806 P000.0015;15091 P000.0016"
 
@@ -2941,7 +2941,7 @@ theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
 
 theorem witnessOK2 :
     degreeRowCachedMasksOK pattern2 sizeOK2 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex2 witnesses2 row2 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2952,7 +2952,7 @@ theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern3 : Pattern := pattern2
 
-noncomputable def row3 : WeightedRow := ⟨mkRat (-197663) 8388608, degreeTerms% "02681 1;02693 -1;05571 -1;07820 -1;07669 -1;10562 -1;09922 -1;11194 -1;13076 -1;13963 -1;09662 -1;12905 -1;10588 -1;13744 -1;13485 -1;14855 -1;13908 -1;15091 -1"⟩
+noncomputable def row3 : WeightedRow := ⟨mkRat (-197663) 8388608, degreeTerms% "02681 1;02693 -1;05571 -1;07669 -1;07820 -1;10562 -1;09662 -1;10588 -1;12905 -1;13744 -1;09922 -1;13076 -1;11194 -1;13963 -1;13485 -1;13908 -1;14855 -1;15091 -1"⟩
 
 noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02693 P000.0000;05571 P000.0025;07669 P000.0026;07820 P000.0027;10562 P000.0028;09662 P000.0002;10588 P000.0004;12905 P000.0006;13744 P000.0008;09922 P000.0018;13076 P000.0039;11194 P000.0022;13963 P000.0024;13485 P000.0010;13908 P000.0012;14855 P000.0014;15091 P000.0016"
 
@@ -2960,7 +2960,7 @@ theorem sizeOK3 : size pattern3 ≤ 6 := sizeOK2
 
 theorem witnessOK3 :
     degreeRowCachedMasksOK pattern3 sizeOK3 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex0 witnesses3 row3 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2971,7 +2971,7 @@ theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern4 : Pattern := pattern2
 
-noncomputable def row4 : WeightedRow := ⟨mkRat (-30239) 33554432, degreeTerms% "02681 1;02688 -1;05598 -1;09697 -1;07669 -1;10562 -1;09843 -1;13590 -1;13076 -1;13963 -1;07763 -1;12937 -1;10588 -1;13744 -1;11096 -1;14806 -1;13908 -1;15091 -1"⟩
+noncomputable def row4 : WeightedRow := ⟨mkRat (-30239) 33554432, degreeTerms% "02681 1;02688 -1;05598 -1;07669 -1;09697 -1;10562 -1;07763 -1;10588 -1;12937 -1;13744 -1;09843 -1;13076 -1;13590 -1;13963 -1;11096 -1;13908 -1;14806 -1;15091 -1"⟩
 
 noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02688 P000.0000;05598 P000.0029;07669 P000.0026;09697 P000.0036;10562 P000.0028;07763 R004.1543;10588 P000.0004;12937 R004.1542;13744 P000.0008;09843 P000.0019;13076 P000.0039;13590 P000.0023;13963 P000.0024;11096 P000.0011;13908 P000.0012;14806 P000.0015;15091 P000.0016"
 
@@ -2979,7 +2979,7 @@ theorem sizeOK4 : size pattern4 ≤ 6 := sizeOK2
 
 theorem witnessOK4 :
     degreeRowCachedMasksOK pattern4 sizeOK4 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex1 witnesses4 row4 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
@@ -2990,7 +2990,7 @@ theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern5 : Pattern := pattern2
 
-noncomputable def row5 : WeightedRow := ⟨mkRat (1681481) 67108864, degreeTerms% "02681 1;02682 -1;08262 -1;10398 -1;09922 -1;11194 -1;09843 -1;13590 -1;13076 -1;13963 -1;10289 -1;14671 -1;13485 -1;14855 -1;11096 -1;14806 -1;13908 -1;15091 -1"⟩
+noncomputable def row5 : WeightedRow := ⟨mkRat (1681481) 67108864, degreeTerms% "02681 1;02682 -1;08262 -1;09922 -1;09843 -1;13076 -1;10398 -1;11194 -1;13590 -1;13963 -1;10289 -1;13485 -1;11096 -1;13908 -1;14671 -1;14855 -1;14806 -1;15091 -1"⟩
 
 noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02682 P000.0000;08262 P000.0042;09922 P000.0018;09843 P000.0019;13076 P000.0039;10398 P000.0040;11194 P000.0022;13590 P000.0023;13963 P000.0024;10289 P000.0009;13485 P000.0010;11096 P000.0011;13908 P000.0012;14671 R004.1545;14855 P000.0014;14806 P000.0015;15091 P000.0016"
 
@@ -2998,7 +2998,7 @@ theorem sizeOK5 : size pattern5 ≤ 6 := sizeOK2
 
 theorem witnessOK5 :
     degreeRowCachedMasksOK pattern5 sizeOK5 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex4 witnesses5 row5 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3009,7 +3009,7 @@ theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern6 : Pattern := pattern2
 
-noncomputable def row6 : WeightedRow := ⟨mkRat (1085515) 67108864, degreeTerms% "02681 1;02683 -1;06237 -1;12563 -1;09662 -1;12905 -1;07763 -1;12937 -1;10588 -1;13744 -1;10289 -1;14671 -1;13485 -1;14855 -1;11096 -1;14806 -1;13908 -1;15091 -1"⟩
+noncomputable def row6 : WeightedRow := ⟨mkRat (1085515) 67108864, degreeTerms% "02681 1;02683 -1;06237 -1;09662 -1;07763 -1;10588 -1;12563 -1;12905 -1;12937 -1;13744 -1;10289 -1;13485 -1;11096 -1;13908 -1;14671 -1;14855 -1;14806 -1;15091 -1"⟩
 
 noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02683 P000.0000;06237 P000.0001;09662 P000.0002;07763 R004.1543;10588 P000.0004;12563 P000.0005;12905 P000.0006;12937 R004.1542;13744 P000.0008;10289 P000.0009;13485 P000.0010;11096 P000.0011;13908 P000.0012;14671 R004.1545;14855 P000.0014;14806 P000.0015;15091 P000.0016"
 
@@ -3017,7 +3017,7 @@ theorem sizeOK6 : size pattern6 ≤ 6 := sizeOK2
 
 theorem witnessOK6 :
     degreeRowCachedMasksOK pattern6 sizeOK6 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex3 witnesses6 row6 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3146,7 +3146,7 @@ noncomputable def pattern13 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨221, (0, 4), (0, 4), #[0, 0, 0, 1, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02720 (by decide +kernel))
 
-noncomputable def row13 : WeightedRow := ⟨mkRat (-261743) 8388608, degreeTerms% "02720 1;02722 -1;06402 -1;07865 -1;09671 -1;10688 -1;10379 -1;11248 -1;13605 -1;14043 -1;12569 -1;12988 -1;12931 -1;13771 -1;14650 -1;14872 -1;14781 -1;15104 -1"⟩
+noncomputable def row13 : WeightedRow := ⟨mkRat (-261743) 8388608, degreeTerms% "02720 1;02722 -1;06402 -1;09671 -1;07865 -1;10688 -1;12569 -1;12931 -1;12988 -1;13771 -1;10379 -1;13605 -1;11248 -1;14043 -1;14650 -1;14781 -1;14872 -1;15104 -1"⟩
 
 noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02722 P000.0000;06402 P000.0001;09671 P000.0002;07865 P000.0003;10688 P000.0004;12569 P000.0005;12931 R004.1538;12988 P000.0007;13771 P000.0008;10379 P000.0034;13605 P000.0010;11248 P000.0011;14043 P000.0012;14650 P000.0033;14781 P000.0014;14872 P000.0031;15104 P000.0016"
 
@@ -3154,7 +3154,7 @@ theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
 
 theorem witnessOK13 :
     degreeRowCachedMasksOK pattern13 sizeOK13 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex3 witnesses13 row13 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3165,7 +3165,7 @@ theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern14 : Pattern := pattern13
 
-noncomputable def row14 : WeightedRow := ⟨mkRat (-193593) 33554432, degreeTerms% "02720 1;02729 -1;05669 -1;07865 -1;07681 -1;10688 -1;09985 -1;11248 -1;13056 -1;14043 -1;09735 -1;12988 -1;10581 -1;13771 -1;13520 -1;14872 -1;13896 -1;15104 -1"⟩
+noncomputable def row14 : WeightedRow := ⟨mkRat (-193593) 33554432, degreeTerms% "02720 1;02729 -1;05669 -1;07681 -1;09735 -1;10581 -1;07865 -1;10688 -1;12988 -1;13771 -1;09985 -1;13056 -1;13520 -1;13896 -1;11248 -1;14043 -1;14872 -1;15104 -1"⟩
 
 noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02729 P000.0000;05669 P000.0029;07681 P000.0026;09735 P000.0030;10581 P000.0028;07865 P000.0003;10688 P000.0004;12988 P000.0007;13771 P000.0008;09985 P000.0019;13056 P000.0020;13520 P000.0023;13896 P000.0024;11248 P000.0011;14043 P000.0012;14872 P000.0031;15104 P000.0016"
 
@@ -3173,7 +3173,7 @@ theorem sizeOK14 : size pattern14 ≤ 6 := sizeOK13
 
 theorem witnessOK14 :
     degreeRowCachedMasksOK pattern14 sizeOK14 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex1 witnesses14 row14 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3184,7 +3184,7 @@ theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern15 : Pattern := pattern13
 
-noncomputable def row15 : WeightedRow := ⟨mkRat (-349891) 16777216, degreeTerms% "02720 1;02734 -1;05584 -1;09671 -1;07681 -1;10688 -1;09801 -1;13605 -1;13056 -1;14043 -1;07750 -1;12931 -1;10581 -1;13771 -1;11077 -1;14781 -1;13896 -1;15104 -1"⟩
+noncomputable def row15 : WeightedRow := ⟨mkRat (-349891) 16777216, degreeTerms% "02720 1;02734 -1;05584 -1;07681 -1;07750 -1;10581 -1;09671 -1;10688 -1;12931 -1;13771 -1;09801 -1;13056 -1;11077 -1;13896 -1;13605 -1;14043 -1;14781 -1;15104 -1"⟩
 
 noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02734 P000.0000;05584 P000.0025;07681 P000.0026;07750 R004.1539;10581 P000.0028;09671 P000.0002;10688 P000.0004;12931 R004.1538;13771 P000.0008;09801 P000.0018;13056 P000.0020;11077 P000.0022;13896 P000.0024;13605 P000.0010;14043 P000.0012;14781 P000.0014;15104 P000.0016"
 
@@ -3192,7 +3192,7 @@ theorem sizeOK15 : size pattern15 ≤ 6 := sizeOK13
 
 theorem witnessOK15 :
     degreeRowCachedMasksOK pattern15 sizeOK15 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex0 witnesses15 row15 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3243,7 +3243,7 @@ set_option maxHeartbeats 20000000
 
 noncomputable def pattern0 : Pattern := EN.Certificate.ReplayDegreeRows.Rows07296.pattern13
 
-noncomputable def row0 : WeightedRow := ⟨mkRat (-516815) 67108864, degreeTerms% "02720 1;02721 -1;08229 -1;10379 -1;09985 -1;11248 -1;09801 -1;13605 -1;13056 -1;14043 -1;10355 -1;14650 -1;13520 -1;14872 -1;11077 -1;14781 -1;13896 -1;15104 -1"⟩
+noncomputable def row0 : WeightedRow := ⟨mkRat (-516815) 67108864, degreeTerms% "02720 1;02721 -1;08229 -1;09801 -1;09985 -1;13056 -1;10355 -1;11077 -1;13520 -1;13896 -1;10379 -1;13605 -1;11248 -1;14043 -1;14650 -1;14781 -1;14872 -1;15104 -1"⟩
 
 noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02721 P000.0000;08229 P000.0017;09801 P000.0018;09985 P000.0019;13056 P000.0020;10355 P000.0021;11077 P000.0022;13520 P000.0023;13896 P000.0024;10379 P000.0034;13605 P000.0010;11248 P000.0011;14043 P000.0012;14650 P000.0033;14781 P000.0014;14872 P000.0031;15104 P000.0016"
 
@@ -3251,7 +3251,7 @@ theorem sizeOK0 : size pattern0 ≤ 6 := EN.Certificate.ReplayDegreeRows.Rows072
 
 theorem witnessOK0 :
     degreeRowCachedMasksOK pattern0 sizeOK0 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex4 witnesses0 row0 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3262,7 +3262,7 @@ theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern1 : Pattern := EN.Certificate.ReplayDegreeRows.Rows07296.pattern13
 
-noncomputable def row1 : WeightedRow := ⟨mkRat (-2642385) 67108864, degreeTerms% "02720 1;02725 -1;06363 -1;12569 -1;09735 -1;12988 -1;07750 -1;12931 -1;10581 -1;13771 -1;10355 -1;14650 -1;13520 -1;14872 -1;11077 -1;14781 -1;13896 -1;15104 -1"⟩
+noncomputable def row1 : WeightedRow := ⟨mkRat (-2642385) 67108864, degreeTerms% "02720 1;02725 -1;06363 -1;07750 -1;09735 -1;10581 -1;12569 -1;12931 -1;12988 -1;13771 -1;10355 -1;11077 -1;13520 -1;13896 -1;14650 -1;14781 -1;14872 -1;15104 -1"⟩
 
 noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02725 P000.0000;06363 P000.0032;07750 R004.1539;09735 P000.0030;10581 P000.0028;12569 P000.0005;12931 R004.1538;12988 P000.0007;13771 P000.0008;10355 P000.0021;11077 P000.0022;13520 P000.0023;13896 P000.0024;14650 P000.0033;14781 P000.0014;14872 P000.0031;15104 P000.0016"
 
@@ -3270,7 +3270,7 @@ theorem sizeOK1 : size pattern1 ≤ 6 := EN.Certificate.ReplayDegreeRows.Rows072
 
 theorem witnessOK1 :
     degreeRowCachedMasksOK pattern1 sizeOK1 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00221.vertex2 witnesses1 row1 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3437,7 +3437,7 @@ theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern10 : Pattern := pattern8
 
-noncomputable def row10 : WeightedRow := ⟨mkRat (-269489) 67108864, degreeTerms% "02795 1;02798 -1;06589 -1;10220 -1;07914 -1;10731 -1;12591 -1;13627 -1;13143 -1;14055 -1;10659 -1;13665 -1;11343 -1;14106 -1;14782 -1;15130 -1;14958 -1;15292 -1"⟩
+noncomputable def row10 : WeightedRow := ⟨mkRat (-269489) 67108864, degreeTerms% "02795 1;02798 -1;06589 -1;07914 -1;10220 -1;10731 -1;12591 -1;13143 -1;13627 -1;14055 -1;10659 -1;11343 -1;13665 -1;14106 -1;14782 -1;14958 -1;15130 -1;15292 -1"⟩
 
 noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02798 P000.0048;06589 P000.0073;07914 P000.0051;10220 P000.0066;10731 P000.0052;12591 P000.0074;13143 P000.0055;13627 P000.0068;14055 P000.0056;10659 P000.0075;11343 P000.0059;13665 P000.0070;14106 P000.0060;14782 P000.0076;14958 P000.0063;15130 P000.0072;15292 P000.0064"
 
@@ -3445,7 +3445,7 @@ theorem sizeOK10 : size pattern10 ≤ 6 := sizeOK8
 
 theorem witnessOK10 :
     degreeRowCachedMasksOK pattern10 sizeOK10 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex2 witnesses10 row10 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3456,7 +3456,7 @@ theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern11 : Pattern := pattern8
 
-noncomputable def row11 : WeightedRow := ⟨mkRat (-534621) 67108864, degreeTerms% "02795 1;02797 -1;08807 -1;10417 -1;10056 -1;11260 -1;12591 -1;13627 -1;13143 -1;14055 -1;13602 -1;14687 -1;14603 -1;14885 -1;14782 -1;15130 -1;14958 -1;15292 -1"⟩
+noncomputable def row11 : WeightedRow := ⟨mkRat (-534621) 67108864, degreeTerms% "02795 1;02797 -1;08807 -1;10056 -1;10417 -1;11260 -1;12591 -1;13143 -1;13627 -1;14055 -1;13602 -1;14603 -1;14687 -1;14885 -1;14782 -1;14958 -1;15130 -1;15292 -1"⟩
 
 noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02797 P000.0048;08807 P000.0077;10056 P000.0053;10417 P000.0067;11260 P000.0054;12591 P000.0074;13143 P000.0055;13627 P000.0068;14055 P000.0056;13602 P000.0078;14603 P000.0061;14687 P000.0071;14885 P000.0062;14782 P000.0076;14958 P000.0063;15130 P000.0072;15292 P000.0064"
 
@@ -3464,7 +3464,7 @@ theorem sizeOK11 : size pattern11 ≤ 6 := sizeOK8
 
 theorem witnessOK11 :
     degreeRowCachedMasksOK pattern11 sizeOK11 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex3 witnesses11 row11 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3475,7 +3475,7 @@ theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern12 : Pattern := pattern8
 
-noncomputable def row12 : WeightedRow := ⟨mkRat (-254103) 67108864, degreeTerms% "02795 1;02796 -1;08841 -1;12649 -1;10114 -1;13192 -1;10659 -1;13665 -1;11343 -1;14106 -1;13602 -1;14687 -1;14603 -1;14885 -1;14782 -1;15130 -1;14958 -1;15292 -1"⟩
+noncomputable def row12 : WeightedRow := ⟨mkRat (-254103) 67108864, degreeTerms% "02795 1;02796 -1;08841 -1;10114 -1;12649 -1;13192 -1;10659 -1;11343 -1;13665 -1;14106 -1;13602 -1;14603 -1;14687 -1;14885 -1;14782 -1;14958 -1;15130 -1;15292 -1"⟩
 
 noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02796 P000.0048;08841 P000.0079;10114 P000.0057;12649 P000.0069;13192 P000.0058;10659 P000.0075;11343 P000.0059;13665 P000.0070;14106 P000.0060;13602 P000.0078;14603 P000.0061;14687 P000.0071;14885 P000.0062;14782 P000.0076;14958 P000.0063;15130 P000.0072;15292 P000.0064"
 
@@ -3483,7 +3483,7 @@ theorem sizeOK12 : size pattern12 ≤ 6 := sizeOK8
 
 theorem witnessOK12 :
     degreeRowCachedMasksOK pattern12 sizeOK12 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex4 witnesses12 row12 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3690,7 +3690,7 @@ theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern5 : Pattern := pattern3
 
-noncomputable def row5 : WeightedRow := ⟨mkRat (-874535) 67108864, degreeTerms% "02871 1;02874 -1;06484 -1;10225 -1;07933 -1;10764 -1;12619 -1;13634 -1;13168 -1;14081 -1;10505 -1;13685 -1;11363 -1;14133 -1;14796 -1;15180 -1;14998 -1;15342 -1"⟩
+noncomputable def row5 : WeightedRow := ⟨mkRat (-874535) 67108864, degreeTerms% "02871 1;02874 -1;06484 -1;07933 -1;10225 -1;10764 -1;12619 -1;13168 -1;13634 -1;14081 -1;10505 -1;11363 -1;13685 -1;14133 -1;14796 -1;14998 -1;15180 -1;15342 -1"⟩
 
 noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02874 P000.0048;06484 P000.0073;07933 P000.0051;10225 P000.0087;10764 P000.0052;12619 P000.0074;13168 P000.0055;13634 P000.0088;14081 P000.0056;10505 P000.0075;11363 P000.0059;13685 P000.0070;14133 P000.0060;14796 P000.0076;14998 P000.0063;15180 P000.0072;15342 P000.0064"
 
@@ -3698,7 +3698,7 @@ theorem sizeOK5 : size pattern5 ≤ 6 := sizeOK3
 
 theorem witnessOK5 :
     degreeRowCachedMasksOK pattern5 sizeOK5 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex2 witnesses5 row5 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3709,7 +3709,7 @@ theorem rowOK5 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern6 : Pattern := pattern3
 
-noncomputable def row6 : WeightedRow := ⟨mkRat (-488415) 67108864, degreeTerms% "02871 1;02873 -1;08828 -1;10424 -1;10089 -1;11286 -1;12619 -1;13634 -1;13168 -1;14081 -1;13614 -1;14708 -1;14620 -1;14925 -1;14796 -1;15180 -1;14998 -1;15342 -1"⟩
+noncomputable def row6 : WeightedRow := ⟨mkRat (-488415) 67108864, degreeTerms% "02871 1;02873 -1;08828 -1;10089 -1;10424 -1;11286 -1;12619 -1;13168 -1;13634 -1;14081 -1;13614 -1;14620 -1;14708 -1;14925 -1;14796 -1;14998 -1;15180 -1;15342 -1"⟩
 
 noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02873 P000.0048;08828 P000.0077;10089 P000.0053;10424 P000.0067;11286 P000.0054;12619 P000.0074;13168 P000.0055;13634 P000.0088;14081 P000.0056;13614 P000.0078;14620 P000.0081;14708 P000.0090;14925 P000.0062;14796 P000.0076;14998 P000.0063;15180 P000.0072;15342 P000.0064"
 
@@ -3717,7 +3717,7 @@ theorem sizeOK6 : size pattern6 ≤ 6 := sizeOK3
 
 theorem witnessOK6 :
     degreeRowCachedMasksOK pattern6 sizeOK6 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex3 witnesses6 row6 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3728,7 +3728,7 @@ theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern7 : Pattern := pattern3
 
-noncomputable def row7 : WeightedRow := ⟨mkRat (-44053) 8388608, degreeTerms% "02871 1;02872 -1;08855 -1;12656 -1;10127 -1;13211 -1;10505 -1;13685 -1;11363 -1;14133 -1;13614 -1;14708 -1;14620 -1;14925 -1;14796 -1;15180 -1;14998 -1;15342 -1"⟩
+noncomputable def row7 : WeightedRow := ⟨mkRat (-44053) 8388608, degreeTerms% "02871 1;02872 -1;08855 -1;10127 -1;12656 -1;13211 -1;10505 -1;11363 -1;13685 -1;14133 -1;13614 -1;14620 -1;14708 -1;14925 -1;14796 -1;14998 -1;15180 -1;15342 -1"⟩
 
 noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02872 P000.0048;08855 P000.0079;10127 P000.0057;12656 P000.0089;13211 P000.0058;10505 P000.0075;11363 P000.0059;13685 P000.0070;14133 P000.0060;13614 P000.0078;14620 P000.0081;14708 P000.0090;14925 P000.0062;14796 P000.0076;14998 P000.0063;15180 P000.0072;15342 P000.0064"
 
@@ -3736,7 +3736,7 @@ theorem sizeOK7 : size pattern7 ≤ 6 := sizeOK3
 
 theorem witnessOK7 :
     degreeRowCachedMasksOK pattern7 sizeOK7 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex4 witnesses7 row7 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3943,7 +3943,7 @@ set_option maxHeartbeats 20000000
 
 noncomputable def pattern0 : Pattern := EN.Certificate.ReplayDegreeRows.Rows07328.pattern14
 
-noncomputable def row0 : WeightedRow := ⟨mkRat (-121549) 33554432, degreeTerms% "02892 1;02895 -1;06610 -1;10239 -1;07946 -1;10778 -1;12626 -1;13648 -1;13174 -1;14087 -1;10673 -1;13712 -1;11384 -1;14161 -1;14821 -1;15187 -1;15012 -1;15349 -1"⟩
+noncomputable def row0 : WeightedRow := ⟨mkRat (-121549) 33554432, degreeTerms% "02892 1;02895 -1;06610 -1;07946 -1;10239 -1;10778 -1;12626 -1;13174 -1;13648 -1;14087 -1;10673 -1;11384 -1;13712 -1;14161 -1;14821 -1;15012 -1;15187 -1;15349 -1"⟩
 
 noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02895 P000.0048;06610 P000.0073;07946 P000.0051;10239 P000.0087;10778 P000.0052;12626 P000.0074;13174 P000.0055;13648 P000.0088;14087 P000.0056;10673 P000.0075;11384 P000.0059;13712 P000.0070;14161 P000.0060;14821 P000.0076;15012 P000.0063;15187 P000.0072;15349 P000.0064"
 
@@ -3951,7 +3951,7 @@ theorem sizeOK0 : size pattern0 ≤ 6 := EN.Certificate.ReplayDegreeRows.Rows073
 
 theorem witnessOK0 :
     degreeRowCachedMasksOK pattern0 sizeOK0 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex2 witnesses0 row0 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3962,7 +3962,7 @@ theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern1 : Pattern := EN.Certificate.ReplayDegreeRows.Rows07328.pattern14
 
-noncomputable def row1 : WeightedRow := ⟨mkRat (-15737) 4194304, degreeTerms% "02892 1;02894 -1;08835 -1;10438 -1;10096 -1;11292 -1;12626 -1;13648 -1;13174 -1;14087 -1;13554 -1;14701 -1;14620 -1;14932 -1;14821 -1;15187 -1;15012 -1;15349 -1"⟩
+noncomputable def row1 : WeightedRow := ⟨mkRat (-15737) 4194304, degreeTerms% "02892 1;02894 -1;08835 -1;10096 -1;10438 -1;11292 -1;12626 -1;13174 -1;13648 -1;14087 -1;13554 -1;14620 -1;14701 -1;14932 -1;14821 -1;15012 -1;15187 -1;15349 -1"⟩
 
 noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02894 P000.0048;08835 P000.0077;10096 P000.0053;10438 P000.0067;11292 P000.0054;12626 P000.0074;13174 P000.0055;13648 P000.0088;14087 P000.0056;13554 P000.0086;14620 P000.0061;14701 P000.0090;14932 P000.0062;14821 P000.0076;15012 P000.0063;15187 P000.0072;15349 P000.0064"
 
@@ -3970,7 +3970,7 @@ theorem sizeOK1 : size pattern1 ≤ 6 := EN.Certificate.ReplayDegreeRows.Rows073
 
 theorem witnessOK1 :
     degreeRowCachedMasksOK pattern1 sizeOK1 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex3 witnesses1 row1 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
@@ -3981,7 +3981,7 @@ theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern2 : Pattern := EN.Certificate.ReplayDegreeRows.Rows07328.pattern14
 
-noncomputable def row2 : WeightedRow := ⟨mkRat (49173) 67108864, degreeTerms% "02892 1;02893 -1;08736 -1;12599 -1;10127 -1;13224 -1;10673 -1;13712 -1;11384 -1;14161 -1;13554 -1;14701 -1;14620 -1;14932 -1;14821 -1;15187 -1;15012 -1;15349 -1"⟩
+noncomputable def row2 : WeightedRow := ⟨mkRat (49173) 67108864, degreeTerms% "02892 1;02893 -1;08736 -1;10127 -1;12599 -1;13224 -1;10673 -1;11384 -1;13712 -1;14161 -1;13554 -1;14620 -1;14701 -1;14932 -1;14821 -1;15012 -1;15187 -1;15349 -1"⟩
 
 noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02893 P000.0048;08736 P000.0079;10127 P000.0083;12599 P000.0089;13224 P000.0058;10673 P000.0075;11384 P000.0059;13712 P000.0070;14161 P000.0060;13554 P000.0086;14620 P000.0061;14701 P000.0090;14932 P000.0062;14821 P000.0076;15012 P000.0063;15187 P000.0072;15349 P000.0064"
 
@@ -3989,7 +3989,7 @@ theorem sizeOK2 : size pattern2 ≤ 6 := EN.Certificate.ReplayDegreeRows.Rows073
 
 theorem witnessOK2 :
     degreeRowCachedMasksOK pattern2 sizeOK2 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex4 witnesses2 row2 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
@@ -4234,7 +4234,7 @@ noncomputable def pattern15 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨223, (0, 1), (0, 2), #[0, 0, 1, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v02810 (by decide +kernel))
 
-noncomputable def row15 : WeightedRow := ⟨mkRat (31195) 33554432, degreeTerms% "02810 1;02813 -1;06437 -1;07877 -1;10224 -1;10736 -1;10452 -1;11273 -1;13633 -1;14062 -1;12597 -1;13148 -1;13632 -1;14061 -1;14700 -1;14904 -1;15135 -1;15297 -1"⟩
+noncomputable def row15 : WeightedRow := ⟨mkRat (31195) 33554432, degreeTerms% "02810 1;02813 -1;06437 -1;07877 -1;10224 -1;10736 -1;12597 -1;13148 -1;13632 -1;14061 -1;10452 -1;11273 -1;13633 -1;14062 -1;14700 -1;14904 -1;15135 -1;15297 -1"⟩
 
 noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02813 P000.0048;06437 P000.0073;07877 P000.0051;10224 P000.0066;10736 P000.0052;12597 P000.0074;13148 P000.0055;13632 P000.0068;14061 P000.0056;10452 P000.0075;11273 P000.0059;13633 P000.0070;14062 P000.0060;14700 P000.0076;14904 P000.0082;15135 P000.0072;15297 P000.0064"
 
@@ -4242,7 +4242,7 @@ theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
 
 theorem witnessOK15 :
     degreeRowCachedMasksOK pattern15 sizeOK15 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex2 witnesses15 row15 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
@@ -4296,7 +4296,7 @@ set_option maxHeartbeats 20000000
 
 noncomputable def pattern0 : Pattern := EN.Certificate.ReplayDegreeRows.Rows07344.pattern15
 
-noncomputable def row0 : WeightedRow := ⟨mkRat (-128989) 8388608, degreeTerms% "02810 1;02817 -1;05696 -1;07877 -1;07876 -1;10736 -1;10068 -1;11273 -1;13149 -1;14062 -1;10066 -1;13148 -1;11271 -1;14061 -1;14612 -1;14904 -1;14901 -1;15297 -1"⟩
+noncomputable def row0 : WeightedRow := ⟨mkRat (-128989) 8388608, degreeTerms% "02810 1;02817 -1;05696 -1;07876 -1;07877 -1;10736 -1;10066 -1;11271 -1;13148 -1;14061 -1;10068 -1;13149 -1;11273 -1;14062 -1;14612 -1;14901 -1;14904 -1;15297 -1"⟩
 
 noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02817 P000.0048;05696 P000.0049;07876 P000.0050;07877 P000.0051;10736 P000.0052;10066 P000.0053;11271 P000.0054;13148 P000.0055;14061 P000.0056;10068 P000.0057;13149 P000.0058;11273 P000.0059;14062 P000.0060;14612 P000.0081;14901 P000.0062;14904 P000.0082;15297 P000.0064"
 
@@ -4304,7 +4304,7 @@ theorem sizeOK0 : size pattern0 ≤ 6 := EN.Certificate.ReplayDegreeRows.Rows073
 
 theorem witnessOK0 :
     degreeRowCachedMasksOK pattern0 sizeOK0 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex0 witnesses0 row0 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
@@ -4315,7 +4315,7 @@ theorem rowOK0 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern1 : Pattern := EN.Certificate.ReplayDegreeRows.Rows07344.pattern15
 
-noncomputable def row1 : WeightedRow := ⟨mkRat (-100531) 33554432, degreeTerms% "02810 1;02814 -1;06435 -1;10224 -1;07876 -1;10736 -1;12598 -1;13633 -1;13149 -1;14062 -1;10449 -1;13632 -1;11271 -1;14061 -1;14697 -1;15135 -1;14901 -1;15297 -1"⟩
+noncomputable def row1 : WeightedRow := ⟨mkRat (-100531) 33554432, degreeTerms% "02810 1;02814 -1;06435 -1;07876 -1;10224 -1;10736 -1;10449 -1;11271 -1;13632 -1;14061 -1;12598 -1;13149 -1;13633 -1;14062 -1;14697 -1;14901 -1;15135 -1;15297 -1"⟩
 
 noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02814 P000.0080;06435 P000.0065;07876 P000.0050;10224 P000.0066;10736 P000.0052;10449 P000.0067;11271 P000.0054;13632 P000.0068;14061 P000.0056;12598 P000.0069;13149 P000.0058;13633 P000.0070;14062 P000.0060;14697 P000.0071;14901 P000.0062;15135 P000.0072;15297 P000.0064"
 
@@ -4323,7 +4323,7 @@ theorem sizeOK1 : size pattern1 ≤ 6 := EN.Certificate.ReplayDegreeRows.Rows073
 
 theorem witnessOK1 :
     degreeRowCachedMasksOK pattern1 sizeOK1 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex1 witnesses1 row1 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
@@ -4334,7 +4334,7 @@ theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern2 : Pattern := EN.Certificate.ReplayDegreeRows.Rows07344.pattern15
 
-noncomputable def row2 : WeightedRow := ⟨mkRat (-24785) 4194304, degreeTerms% "02810 1;02811 -1;08814 -1;10452 -1;10068 -1;11273 -1;12598 -1;13633 -1;13149 -1;14062 -1;13608 -1;14700 -1;14612 -1;14904 -1;14697 -1;15135 -1;14901 -1;15297 -1"⟩
+noncomputable def row2 : WeightedRow := ⟨mkRat (-24785) 4194304, degreeTerms% "02810 1;02811 -1;08814 -1;10068 -1;12598 -1;13149 -1;10452 -1;11273 -1;13633 -1;14062 -1;13608 -1;14612 -1;14697 -1;14901 -1;14700 -1;14904 -1;15135 -1;15297 -1"⟩
 
 noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02811 P000.0048;08814 P000.0079;10068 P000.0057;12598 P000.0069;13149 P000.0058;10452 P000.0075;11273 P000.0059;13633 P000.0070;14062 P000.0060;13608 P000.0078;14612 P000.0081;14697 P000.0071;14901 P000.0062;14700 P000.0076;14904 P000.0082;15135 P000.0072;15297 P000.0064"
 
@@ -4342,7 +4342,7 @@ theorem sizeOK2 : size pattern2 ≤ 6 := EN.Certificate.ReplayDegreeRows.Rows073
 
 theorem witnessOK2 :
     degreeRowCachedMasksOK pattern2 sizeOK2 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex4 witnesses2 row2 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
@@ -4353,7 +4353,7 @@ theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern3 : Pattern := EN.Certificate.ReplayDegreeRows.Rows07344.pattern15
 
-noncomputable def row3 : WeightedRow := ⟨mkRat (-49525) 16777216, degreeTerms% "02810 1;02812 -1;08813 -1;12597 -1;10066 -1;13148 -1;10449 -1;13632 -1;11271 -1;14061 -1;13608 -1;14700 -1;14612 -1;14904 -1;14697 -1;15135 -1;14901 -1;15297 -1"⟩
+noncomputable def row3 : WeightedRow := ⟨mkRat (-49525) 16777216, degreeTerms% "02810 1;02812 -1;08813 -1;10066 -1;10449 -1;11271 -1;12597 -1;13148 -1;13632 -1;14061 -1;13608 -1;14612 -1;14697 -1;14901 -1;14700 -1;14904 -1;15135 -1;15297 -1"⟩
 
 noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02812 P000.0048;08813 P000.0077;10066 P000.0053;10449 P000.0067;11271 P000.0054;12597 P000.0074;13148 P000.0055;13632 P000.0068;14061 P000.0056;13608 P000.0078;14612 P000.0081;14697 P000.0071;14901 P000.0062;14700 P000.0076;14904 P000.0082;15135 P000.0072;15297 P000.0064"
 
@@ -4361,7 +4361,7 @@ theorem sizeOK3 : size pattern3 ≤ 6 := EN.Certificate.ReplayDegreeRows.Rows073
 
 theorem witnessOK3 :
     degreeRowCachedMasksOK pattern3 sizeOK3 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex3 witnesses3 row3 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
@@ -4528,7 +4528,7 @@ theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern12 : Pattern := pattern10
 
-noncomputable def row12 : WeightedRow := ⟨mkRat (-36003) 33554432, degreeTerms% "02829 1;02832 -1;06603 -1;10231 -1;07927 -1;10750 -1;12605 -1;13640 -1;13156 -1;14068 -1;10666 -1;13679 -1;11356 -1;14126 -1;14789 -1;15142 -1;14970 -1;15304 -1"⟩
+noncomputable def row12 : WeightedRow := ⟨mkRat (-36003) 33554432, degreeTerms% "02829 1;02832 -1;06603 -1;07927 -1;10231 -1;10750 -1;12605 -1;13156 -1;13640 -1;14068 -1;10666 -1;11356 -1;13679 -1;14126 -1;14789 -1;14970 -1;15142 -1;15304 -1"⟩
 
 noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02832 P000.0048;06603 P000.0073;07927 P000.0051;10231 P000.0066;10750 P000.0052;12605 P000.0074;13156 P000.0055;13640 P000.0068;14068 P000.0056;10666 P000.0075;11356 P000.0059;13679 P000.0070;14126 P000.0060;14789 P000.0076;14970 P000.0063;15142 P000.0072;15304 P000.0064"
 
@@ -4536,7 +4536,7 @@ theorem sizeOK12 : size pattern12 ≤ 6 := sizeOK10
 
 theorem witnessOK12 :
     degreeRowCachedMasksOK pattern12 sizeOK12 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex2 witnesses12 row12 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
@@ -4547,7 +4547,7 @@ theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern13 : Pattern := pattern10
 
-noncomputable def row13 : WeightedRow := ⟨mkRat (-876791) 67108864, degreeTerms% "02829 1;02831 -1;08681 -1;10445 -1;10061 -1;11266 -1;12605 -1;13640 -1;13156 -1;14068 -1;13501 -1;14693 -1;14608 -1;14897 -1;14789 -1;15142 -1;14970 -1;15304 -1"⟩
+noncomputable def row13 : WeightedRow := ⟨mkRat (-876791) 67108864, degreeTerms% "02829 1;02831 -1;08681 -1;10061 -1;10445 -1;11266 -1;12605 -1;13156 -1;13640 -1;14068 -1;13501 -1;14608 -1;14693 -1;14897 -1;14789 -1;14970 -1;15142 -1;15304 -1"⟩
 
 noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02831 P000.0048;08681 P000.0077;10061 P000.0091;10445 P000.0067;11266 P000.0054;12605 P000.0074;13156 P000.0055;13640 P000.0068;14068 P000.0056;13501 P000.0078;14608 P000.0084;14693 P000.0071;14897 P000.0062;14789 P000.0076;14970 P000.0063;15142 P000.0072;15304 P000.0064"
 
@@ -4555,7 +4555,7 @@ theorem sizeOK13 : size pattern13 ≤ 6 := sizeOK10
 
 theorem witnessOK13 :
     degreeRowCachedMasksOK pattern13 sizeOK13 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex3 witnesses13 row13 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
@@ -4566,7 +4566,7 @@ theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern14 : Pattern := pattern10
 
-noncomputable def row14 : WeightedRow := ⟨mkRat (-435503) 33554432, degreeTerms% "02829 1;02830 -1;08848 -1;12661 -1;10120 -1;13205 -1;10666 -1;13679 -1;11356 -1;14126 -1;13501 -1;14693 -1;14608 -1;14897 -1;14789 -1;15142 -1;14970 -1;15304 -1"⟩
+noncomputable def row14 : WeightedRow := ⟨mkRat (-435503) 33554432, degreeTerms% "02829 1;02830 -1;08848 -1;10120 -1;12661 -1;13205 -1;10666 -1;11356 -1;13679 -1;14126 -1;13501 -1;14608 -1;14693 -1;14897 -1;14789 -1;14970 -1;15142 -1;15304 -1"⟩
 
 noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02830 P000.0048;08848 P000.0079;10120 P000.0083;12661 P000.0069;13205 P000.0058;10666 P000.0075;11356 P000.0059;13679 P000.0070;14126 P000.0060;13501 P000.0078;14608 P000.0084;14693 P000.0071;14897 P000.0062;14789 P000.0076;14970 P000.0063;15142 P000.0072;15304 P000.0064"
 
@@ -4574,7 +4574,7 @@ theorem sizeOK14 : size pattern14 ≤ 6 := sizeOK10
 
 theorem witnessOK14 :
     degreeRowCachedMasksOK pattern14 sizeOK14 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex4 witnesses14 row14 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
@@ -4781,7 +4781,7 @@ theorem rowOK6 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern7 : Pattern := pattern5
 
-noncomputable def row7 : WeightedRow := ⟨mkRat (-3177) 16777216, degreeTerms% "02850 1;02853 -1;06596 -1;10238 -1;07920 -1;10757 -1;12612 -1;13647 -1;13162 -1;14074 -1;10631 -1;13672 -1;11310 -1;14119 -1;14729 -1;15149 -1;14964 -1;15311 -1"⟩
+noncomputable def row7 : WeightedRow := ⟨mkRat (-3177) 16777216, degreeTerms% "02850 1;02853 -1;06596 -1;07920 -1;10238 -1;10757 -1;12612 -1;13162 -1;13647 -1;14074 -1;10631 -1;11310 -1;13672 -1;14119 -1;14729 -1;14964 -1;15149 -1;15311 -1"⟩
 
 noncomputable def witnesses7 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02853 P000.0048;06596 P000.0073;07920 P000.0051;10238 P000.0066;10757 P000.0052;12612 P000.0074;13162 P000.0055;13647 P000.0068;14074 P000.0056;10631 P000.0075;11310 P000.0059;13672 P000.0070;14119 P000.0060;14729 P000.0076;14964 P000.0082;15149 P000.0072;15311 P000.0064"
 
@@ -4789,7 +4789,7 @@ theorem sizeOK7 : size pattern7 ≤ 6 := sizeOK5
 
 theorem witnessOK7 :
     degreeRowCachedMasksOK pattern7 sizeOK7 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex2 witnesses7 row7 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
@@ -4800,7 +4800,7 @@ theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern8 : Pattern := pattern5
 
-noncomputable def row8 : WeightedRow := ⟨mkRat (-1044809) 67108864, degreeTerms% "02850 1;02852 -1;08821 -1;10459 -1;10082 -1;11279 -1;12612 -1;13647 -1;13162 -1;14074 -1;13507 -1;14707 -1;14612 -1;14911 -1;14729 -1;15149 -1;14964 -1;15311 -1"⟩
+noncomputable def row8 : WeightedRow := ⟨mkRat (-1044809) 67108864, degreeTerms% "02850 1;02852 -1;08821 -1;10082 -1;10459 -1;11279 -1;12612 -1;13162 -1;13647 -1;14074 -1;13507 -1;14612 -1;14707 -1;14911 -1;14729 -1;14964 -1;15149 -1;15311 -1"⟩
 
 noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02852 P000.0048;08821 P000.0077;10082 P000.0053;10459 P000.0067;11279 P000.0054;12612 P000.0074;13162 P000.0055;13647 P000.0068;14074 P000.0056;13507 P000.0086;14612 P000.0085;14707 P000.0071;14911 P000.0062;14729 P000.0076;14964 P000.0082;15149 P000.0072;15311 P000.0064"
 
@@ -4808,7 +4808,7 @@ theorem sizeOK8 : size pattern8 ≤ 6 := sizeOK5
 
 theorem witnessOK8 :
     degreeRowCachedMasksOK pattern8 sizeOK8 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex3 witnesses8 row8 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
@@ -4819,7 +4819,7 @@ theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern9 : Pattern := pattern5
 
-noncomputable def row9 : WeightedRow := ⟨mkRat (-11213) 4194304, degreeTerms% "02850 1;02851 -1;08687 -1;12654 -1;10066 -1;13199 -1;10631 -1;13672 -1;11310 -1;14119 -1;13507 -1;14707 -1;14612 -1;14911 -1;14729 -1;15149 -1;14964 -1;15311 -1"⟩
+noncomputable def row9 : WeightedRow := ⟨mkRat (-11213) 4194304, degreeTerms% "02850 1;02851 -1;08687 -1;10066 -1;12654 -1;13199 -1;10631 -1;11310 -1;13672 -1;14119 -1;13507 -1;14612 -1;14707 -1;14911 -1;14729 -1;14964 -1;15149 -1;15311 -1"⟩
 
 noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02851 P000.0048;08687 P000.0079;10066 P000.0083;12654 P000.0069;13199 P000.0058;10631 P000.0075;11310 P000.0059;13672 P000.0070;14119 P000.0060;13507 P000.0086;14612 P000.0085;14707 P000.0071;14911 P000.0062;14729 P000.0076;14964 P000.0082;15149 P000.0072;15311 P000.0064"
 
@@ -4827,7 +4827,7 @@ theorem sizeOK9 : size pattern9 ≤ 6 := sizeOK5
 
 theorem witnessOK9 :
     degreeRowCachedMasksOK pattern9 sizeOK9 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex4 witnesses9 row9 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
@@ -5034,7 +5034,7 @@ theorem rowOK1 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern2 : Pattern := pattern0
 
-noncomputable def row2 : WeightedRow := ⟨mkRat (-739679) 67108864, degreeTerms% "02913 1;02916 -1;06526 -1;10246 -1;07940 -1;10792 -1;12630 -1;13655 -1;13181 -1;14100 -1;10596 -1;13698 -1;11377 -1;14147 -1;14802 -1;15194 -1;15005 -1;15356 -1"⟩
+noncomputable def row2 : WeightedRow := ⟨mkRat (-739679) 67108864, degreeTerms% "02913 1;02916 -1;06526 -1;07940 -1;10246 -1;10792 -1;12630 -1;13181 -1;13655 -1;14100 -1;10596 -1;11377 -1;13698 -1;14147 -1;14802 -1;15005 -1;15194 -1;15356 -1"⟩
 
 noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02916 P000.0048;06526 P000.0073;07940 P000.0051;10246 P000.0087;10792 P000.0052;12630 P000.0095;13181 P000.0055;13655 P000.0088;14100 P000.0056;10596 P000.0075;11377 P000.0059;13698 P000.0070;14147 P000.0060;14802 P000.0096;15005 P000.0063;15194 P000.0072;15356 P000.0064"
 
@@ -5042,7 +5042,7 @@ theorem sizeOK2 : size pattern2 ≤ 6 := sizeOK0
 
 theorem witnessOK2 :
     degreeRowCachedMasksOK pattern2 sizeOK2 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex2 witnesses2 row2 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
@@ -5053,7 +5053,7 @@ theorem rowOK2 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern3 : Pattern := pattern0
 
-noncomputable def row3 : WeightedRow := ⟨mkRat (-74879) 16777216, degreeTerms% "02913 1;02915 -1;08730 -1;10466 -1;10103 -1;11299 -1;12630 -1;13655 -1;13181 -1;14100 -1;13548 -1;14719 -1;14632 -1;14953 -1;14802 -1;15194 -1;15005 -1;15356 -1"⟩
+noncomputable def row3 : WeightedRow := ⟨mkRat (-74879) 16777216, degreeTerms% "02913 1;02915 -1;08730 -1;10103 -1;10466 -1;11299 -1;12630 -1;13181 -1;13655 -1;14100 -1;13548 -1;14632 -1;14719 -1;14953 -1;14802 -1;15005 -1;15194 -1;15356 -1"⟩
 
 noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02915 P000.0048;08730 P000.0077;10103 P000.0053;10466 P000.0067;11299 P000.0054;12630 P000.0095;13181 P000.0055;13655 P000.0088;14100 P000.0056;13548 P000.0078;14632 P000.0061;14719 P000.0090;14953 P000.0062;14802 P000.0096;15005 P000.0063;15194 P000.0072;15356 P000.0064"
 
@@ -5061,7 +5061,7 @@ theorem sizeOK3 : size pattern3 ≤ 6 := sizeOK0
 
 theorem witnessOK3 :
     degreeRowCachedMasksOK pattern3 sizeOK3 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex3 witnesses3 row3 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
@@ -5072,7 +5072,7 @@ theorem rowOK3 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern4 : Pattern := pattern0
 
-noncomputable def row4 : WeightedRow := ⟨mkRat (-589081) 67108864, degreeTerms% "02913 1;02914 -1;08862 -1;12668 -1;10134 -1;13217 -1;10596 -1;13698 -1;11377 -1;14147 -1;13548 -1;14719 -1;14632 -1;14953 -1;14802 -1;15194 -1;15005 -1;15356 -1"⟩
+noncomputable def row4 : WeightedRow := ⟨mkRat (-589081) 67108864, degreeTerms% "02913 1;02914 -1;08862 -1;10134 -1;12668 -1;13217 -1;10596 -1;11377 -1;13698 -1;14147 -1;13548 -1;14632 -1;14719 -1;14953 -1;14802 -1;15005 -1;15194 -1;15356 -1"⟩
 
 noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "02914 P000.0048;08862 P000.0079;10134 P000.0057;12668 P000.0069;13217 P000.0058;10596 P000.0075;11377 P000.0059;13698 P000.0070;14147 P000.0060;13548 P000.0078;14632 P000.0061;14719 P000.0090;14953 P000.0062;14802 P000.0096;15005 P000.0063;15194 P000.0072;15356 P000.0064"
 
@@ -5080,7 +5080,7 @@ theorem sizeOK4 : size pattern4 ≤ 6 := sizeOK0
 
 theorem witnessOK4 :
     degreeRowCachedMasksOK pattern4 sizeOK4 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex4 witnesses4 row4 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK4 {V : Type*} [Fintype V] [DecidableEq V]
@@ -5209,7 +5209,7 @@ noncomputable def pattern11 : Pattern :=
   DegreeReuse.fromVerified 3 ⟨223, (1, 2), (1, 2), #[0, 0, 1, 0, 0]⟩
     (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v03025 (by decide +kernel))
 
-noncomputable def row11 : WeightedRow := ⟨mkRat (-162865) 33554432, degreeTerms% "03025 1;03028 -1;06465 -1;08026 -1;10220 -1;10875 -1;10480 -1;11426 -1;13667 -1;14246 -1;12677 -1;13322 -1;13665 -1;14245 -1;14832 -1;15074 -1;15242 -1;15404 -1"⟩
+noncomputable def row11 : WeightedRow := ⟨mkRat (-162865) 33554432, degreeTerms% "03025 1;03028 -1;06465 -1;08026 -1;10220 -1;10875 -1;12677 -1;13322 -1;13665 -1;14245 -1;10480 -1;11426 -1;13667 -1;14246 -1;14832 -1;15074 -1;15242 -1;15404 -1"⟩
 
 noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "03028 P000.0048;06465 P000.0073;08026 P000.0051;10220 P000.0093;10875 P000.0052;12677 P000.0095;13322 P000.0055;13665 P000.0088;14245 P000.0056;10480 P000.0075;11426 P000.0059;13667 P000.0094;14246 P000.0060;14832 P000.0096;15074 P000.0082;15242 P000.0072;15404 P000.0064"
 
@@ -5217,7 +5217,7 @@ theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
 
 theorem witnessOK11 :
     degreeRowCachedMasksOK pattern11 sizeOK11 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex2 witnesses11 row11 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
@@ -5228,7 +5228,7 @@ theorem rowOK11 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern12 : Pattern := pattern11
 
-noncomputable def row12 : WeightedRow := ⟨mkRat (-538911) 67108864, degreeTerms% "03025 1;03032 -1;05800 -1;08026 -1;08025 -1;10875 -1;10183 -1;11426 -1;13323 -1;14246 -1;10181 -1;13322 -1;11424 -1;14245 -1;14636 -1;15074 -1;15071 -1;15404 -1"⟩
+noncomputable def row12 : WeightedRow := ⟨mkRat (-538911) 67108864, degreeTerms% "03025 1;03032 -1;05800 -1;08025 -1;08026 -1;10875 -1;10181 -1;11424 -1;13322 -1;14245 -1;10183 -1;13323 -1;11426 -1;14246 -1;14636 -1;15071 -1;15074 -1;15404 -1"⟩
 
 noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "03032 P000.0048;05800 P000.0049;08025 P000.0050;08026 P000.0051;10875 P000.0052;10181 P000.0053;11424 P000.0054;13322 P000.0055;14245 P000.0056;10183 P000.0057;13323 P000.0058;11426 P000.0059;14246 P000.0060;14636 P000.0081;15071 P000.0062;15074 P000.0082;15404 P000.0064"
 
@@ -5236,7 +5236,7 @@ theorem sizeOK12 : size pattern12 ≤ 6 := sizeOK11
 
 theorem witnessOK12 :
     degreeRowCachedMasksOK pattern12 sizeOK12 0 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex0 witnesses12 row12 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
@@ -5247,7 +5247,7 @@ theorem rowOK12 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern13 : Pattern := pattern11
 
-noncomputable def row13 : WeightedRow := ⟨mkRat (-725531) 33554432, degreeTerms% "03025 1;03029 -1;06463 -1;10220 -1;08025 -1;10875 -1;12674 -1;13667 -1;13323 -1;14246 -1;10477 -1;13665 -1;11424 -1;14245 -1;14827 -1;15242 -1;15071 -1;15404 -1"⟩
+noncomputable def row13 : WeightedRow := ⟨mkRat (-725531) 33554432, degreeTerms% "03025 1;03029 -1;06463 -1;08025 -1;10220 -1;10875 -1;10477 -1;11424 -1;13665 -1;14245 -1;12674 -1;13323 -1;13667 -1;14246 -1;14827 -1;15071 -1;15242 -1;15404 -1"⟩
 
 noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "03029 P000.0080;06463 P000.0065;08025 P000.0050;10220 P000.0093;10875 P000.0052;10477 P000.0067;11424 P000.0054;13665 P000.0088;14245 P000.0056;12674 P000.0089;13323 P000.0058;13667 P000.0094;14246 P000.0060;14827 P000.0090;15071 P000.0062;15242 P000.0072;15404 P000.0064"
 
@@ -5255,7 +5255,7 @@ theorem sizeOK13 : size pattern13 ≤ 6 := sizeOK11
 
 theorem witnessOK13 :
     degreeRowCachedMasksOK pattern13 sizeOK13 1 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex1 witnesses13 row13 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
@@ -5266,7 +5266,7 @@ theorem rowOK13 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern14 : Pattern := pattern11
 
-noncomputable def row14 : WeightedRow := ⟨mkRat (-353585) 33554432, degreeTerms% "03025 1;03026 -1;08891 -1;10480 -1;10183 -1;11426 -1;12674 -1;13667 -1;13323 -1;14246 -1;13620 -1;14832 -1;14636 -1;15074 -1;14827 -1;15242 -1;15071 -1;15404 -1"⟩
+noncomputable def row14 : WeightedRow := ⟨mkRat (-353585) 33554432, degreeTerms% "03025 1;03026 -1;08891 -1;10183 -1;12674 -1;13323 -1;10480 -1;11426 -1;13667 -1;14246 -1;13620 -1;14636 -1;14827 -1;15071 -1;14832 -1;15074 -1;15242 -1;15404 -1"⟩
 
 noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "03026 P000.0048;08891 P000.0079;10183 P000.0057;12674 P000.0089;13323 P000.0058;10480 P000.0075;11426 P000.0059;13667 P000.0094;14246 P000.0060;13620 P000.0078;14636 P000.0081;14827 P000.0090;15071 P000.0062;14832 P000.0096;15074 P000.0082;15242 P000.0072;15404 P000.0064"
 
@@ -5274,7 +5274,7 @@ theorem sizeOK14 : size pattern14 ≤ 6 := sizeOK11
 
 theorem witnessOK14 :
     degreeRowCachedMasksOK pattern14 sizeOK14 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex4 witnesses14 row14 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
@@ -5285,7 +5285,7 @@ theorem rowOK14 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern15 : Pattern := pattern11
 
-noncomputable def row15 : WeightedRow := ⟨mkRat (-120185) 33554432, degreeTerms% "03025 1;03027 -1;08890 -1;12677 -1;10181 -1;13322 -1;10477 -1;13665 -1;11424 -1;14245 -1;13620 -1;14832 -1;14636 -1;15074 -1;14827 -1;15242 -1;15071 -1;15404 -1"⟩
+noncomputable def row15 : WeightedRow := ⟨mkRat (-120185) 33554432, degreeTerms% "03025 1;03027 -1;08890 -1;10181 -1;10477 -1;11424 -1;12677 -1;13322 -1;13665 -1;14245 -1;13620 -1;14636 -1;14827 -1;15071 -1;14832 -1;15074 -1;15242 -1;15404 -1"⟩
 
 noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "03027 P000.0048;08890 P000.0077;10181 P000.0053;10477 P000.0067;11424 P000.0054;12677 P000.0095;13322 P000.0055;13665 P000.0088;14245 P000.0056;13620 P000.0078;14636 P000.0081;14827 P000.0090;15071 P000.0062;14832 P000.0096;15074 P000.0082;15242 P000.0072;15404 P000.0064"
 
@@ -5293,7 +5293,7 @@ theorem sizeOK15 : size pattern15 ≤ 6 := sizeOK11
 
 theorem witnessOK15 :
     degreeRowCachedMasksOK pattern15 sizeOK15 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex3 witnesses15 row15 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK15 {V : Type*} [Fintype V] [DecidableEq V]
@@ -5500,7 +5500,7 @@ theorem rowOK7 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern8 : Pattern := pattern6
 
-noncomputable def row8 : WeightedRow := ⟨mkRat (-1525847) 67108864, degreeTerms% "03044 1;03047 -1;06505 -1;10232 -1;08038 -1;10889 -1;12706 -1;13681 -1;13329 -1;14259 -1;10519 -1;13705 -1;11444 -1;14272 -1;14845 -1;15248 -1;15097 -1;15410 -1"⟩
+noncomputable def row8 : WeightedRow := ⟨mkRat (-1525847) 67108864, degreeTerms% "03044 1;03047 -1;06505 -1;08038 -1;10232 -1;10889 -1;12706 -1;13329 -1;13681 -1;14259 -1;10519 -1;11444 -1;13705 -1;14272 -1;14845 -1;15097 -1;15248 -1;15410 -1"⟩
 
 noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "03047 P000.0048;06505 P000.0073;08038 P000.0051;10232 P000.0093;10889 P000.0052;12706 P000.0095;13329 P000.0055;13681 P000.0088;14259 P000.0056;10519 P000.0075;11444 P000.0059;13705 P000.0094;14272 P000.0060;14845 P000.0096;15097 P000.0082;15248 P000.0072;15410 P000.0064"
 
@@ -5508,7 +5508,7 @@ theorem sizeOK8 : size pattern8 ≤ 6 := sizeOK6
 
 theorem witnessOK8 :
     degreeRowCachedMasksOK pattern8 sizeOK8 2 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex2 witnesses8 row8 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
@@ -5519,7 +5519,7 @@ theorem rowOK8 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern9 : Pattern := pattern6
 
-noncomputable def row9 : WeightedRow := ⟨mkRat (-2482619) 67108864, degreeTerms% "03044 1;03046 -1;08898 -1;10494 -1;10190 -1;11439 -1;12706 -1;13681 -1;13329 -1;14259 -1;13561 -1;14793 -1;14642 -1;15081 -1;14845 -1;15248 -1;15097 -1;15410 -1"⟩
+noncomputable def row9 : WeightedRow := ⟨mkRat (-2482619) 67108864, degreeTerms% "03044 1;03046 -1;08898 -1;10190 -1;10494 -1;11439 -1;12706 -1;13329 -1;13681 -1;14259 -1;13561 -1;14642 -1;14793 -1;15081 -1;14845 -1;15097 -1;15248 -1;15410 -1"⟩
 
 noncomputable def witnesses9 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "03046 P000.0048;08898 P000.0077;10190 P000.0053;10494 P000.0067;11439 P000.0054;12706 P000.0095;13329 P000.0055;13681 P000.0088;14259 P000.0056;13561 P000.0086;14642 P000.0061;14793 P000.0090;15081 P000.0062;14845 P000.0096;15097 P000.0082;15248 P000.0072;15410 P000.0064"
 
@@ -5527,7 +5527,7 @@ theorem sizeOK9 : size pattern9 ≤ 6 := sizeOK6
 
 theorem witnessOK9 :
     degreeRowCachedMasksOK pattern9 sizeOK9 3 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex3 witnesses9 row9 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
@@ -5538,7 +5538,7 @@ theorem rowOK9 {V : Type*} [Fintype V] [DecidableEq V]
 
 noncomputable def pattern10 : Pattern := pattern6
 
-noncomputable def row10 : WeightedRow := ⟨mkRat (-564243) 67108864, degreeTerms% "03044 1;03045 -1;08750 -1;12606 -1;10194 -1;13335 -1;10519 -1;13705 -1;11444 -1;14272 -1;13561 -1;14793 -1;14642 -1;15081 -1;14845 -1;15248 -1;15097 -1;15410 -1"⟩
+noncomputable def row10 : WeightedRow := ⟨mkRat (-564243) 67108864, degreeTerms% "03044 1;03045 -1;08750 -1;10194 -1;12606 -1;13335 -1;10519 -1;11444 -1;13705 -1;14272 -1;13561 -1;14642 -1;14793 -1;15081 -1;14845 -1;15097 -1;15248 -1;15410 -1"⟩
 
 noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := degreeWitnesses% "03045 P000.0048;08750 P000.0079;10194 P000.0057;12606 P000.0089;13335 P000.0058;10519 P000.0075;11444 P000.0059;13705 P000.0094;14272 P000.0060;13561 P000.0086;14642 P000.0061;14793 P000.0090;15081 P000.0062;14845 P000.0096;15097 P000.0082;15248 P000.0072;15410 P000.0064"
 
@@ -5546,7 +5546,7 @@ theorem sizeOK10 : size pattern10 ≤ 6 := sizeOK6
 
 theorem witnessOK10 :
     degreeRowCachedMasksOK pattern10 sizeOK10 4 EN.Certificate.ReplayDegreeMaskRows.Size5Mask00223.vertex4 witnesses10 row10 = true := by
-  apply DegreeReuse.collectedTerms
+  apply DegreeReuse.exactTerms
   checked_eq
 
 theorem rowOK10 {V : Type*} [Fintype V] [DecidableEq V]
